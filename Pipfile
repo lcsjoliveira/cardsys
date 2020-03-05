@@ -13,7 +13,6 @@ authlib = {git = "ssh://git@github.com/gypz/authdotpy",ref = "develop"}
 
 [packages]
 starlette = "*"
-logging = "*"
 uvicorn = "*"
 
 [requires]
