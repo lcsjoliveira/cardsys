@@ -8,7 +8,6 @@ utilslib = {git = "ssh://git@github.com/gypz/utilslibpy",ref = "develop"}
 pytest = "*"
 pytest-sugar = "*"
 autopep8 = "*"
-authdo = {git = "ssh://git@github.com/gypz/authdotpy",ref = "develop"}
 authlib = {git = "ssh://git@github.com/gypz/authdotpy",ref = "develop"}
 
 [packages]
