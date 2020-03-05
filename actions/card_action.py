@@ -20,7 +20,7 @@ class CardAction:
             card_interface = CardService()
             customer_cards_retrieved = card_interface.get_customer_cards_by_tax_id(tax_id=tax_id)
 
-            return response_generator.generate(customer_cards_retrieved, [],
+            return response_generator.generate({"cards": customer_cards_retrieved}, [],
                                     token=account_data["token"])
 
         except RetrieveCardFailedException as ex:
