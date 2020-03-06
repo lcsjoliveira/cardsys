@@ -1,3 +1,5 @@
+""" Logging configuration, to store all steps in software. """
+
 from starlette.applications import Starlette
 import uvicorn
 import logging
