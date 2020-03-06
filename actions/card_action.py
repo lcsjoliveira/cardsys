@@ -11,6 +11,7 @@ LOGGER = logging.getLogger('sLogger')
 
 
 class CardAction:
+    """CardAction has methods to handle HTTP requests to cards actions"""
     
     @require_authentication
     async def search_customer_cards(self, request, account_data):
