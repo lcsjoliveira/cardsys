@@ -17,13 +17,16 @@ class CardService(External):
             tax_id {str} -- customer tax id to retr
 
         Raises:
-            RetrieveCardFailedException: raise if external call fails
+            RetrieveCardFailedException: raise if external call fails or tax_id retrieved from token is invalid
 
         Returns:
             list -- list of cards
         """
 
         try:
+            if not type(tax_id) is str or not str.isdigit(tax_id):
+                raise RetrieveCardFailedException
+
             response =  self.complexity_general_request(
                 link_target=f'{settings.DM_CARD_HOST}/DMCard/Test/ContaDigital/api/v1/associados/{tax_id}/cartoes',
                 http_verb='get'
