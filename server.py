@@ -8,8 +8,6 @@ import os
 from router import Router
 from logging.config import fileConfig
 
-""" Logging configuration, to store all steps in software. """
-
 fileConfig('config/logging_config.ini')
 LOGGER = logging.getLogger('sLogger')
 
