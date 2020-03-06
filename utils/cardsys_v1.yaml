@@ -4,9 +4,18 @@ info:
   title: CardSys
 schemes:
   - http
+  - https
+securityDefinitions:
+  Bearer:
+    type: apiKey
+    name: Authorization
+    in: header
+      
 paths:
   '/card/v1/cards':
     get:
+      security:
+        - Bearer: []
       tags:
         - search customer cards
       operationId: search_customer_cards
