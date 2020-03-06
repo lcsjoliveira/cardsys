@@ -4,7 +4,6 @@ from starlette.applications import Starlette
 import uvicorn
 import logging
 import settings
-import os
 from router import Router
 from logging.config import fileConfig
 
