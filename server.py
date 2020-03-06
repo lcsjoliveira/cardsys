@@ -16,8 +16,8 @@ def main():
 
     LOGGER.info(f'###### CardSys - Initialized  #####')
 
-    APP = Starlette(debug=True, routes=Router.get_routes())
-    uvicorn.run(APP, host=settings.SERVICE_HOST, port=settings.SERVICE_PORT)
+    app = Starlette(debug=True, routes=Router.get_routes())
+    uvicorn.run(app, host=settings.SERVICE_HOST, port=settings.SERVICE_PORT)
 
 
 if __name__ == '__main__':
