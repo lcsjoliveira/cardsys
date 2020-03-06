@@ -9,12 +9,12 @@ from logging.config import fileConfig
 """ Logging configuration, to store all steps in software. """
 
 fileConfig('config/logging_config.ini')
-logger = logging.getLogger('sLogger')
+LOGGER = logging.getLogger('sLogger')
 
 
 def main():
-    logger.info(f'###### CardSys - Initialized  #####')
-    logger.info(f'###### CardSys #####')
+
+    LOGGER.info(f'###### CardSys - Initialized  #####')
 
     APP = Starlette(debug=True, routes=Router.get_routes())
     uvicorn.run(APP, host=settings.SERVICE_HOST, port=settings.SERVICE_PORT)
