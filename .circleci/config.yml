@@ -1,0 +1,140 @@
+#Python CircleCI 2.0 configuration file
+#
+# Check https://circleci.com/docs/2.0/language-python/ for more details
+version: 2.1
+
+orbs:
+  aws-ecr: circleci/aws-ecr@6.5.0
+  aws-eks: circleci/aws-eks@0.2.6
+
+defaults: &defaults
+    docker:
+      # specify the version you desire here
+      # use `-browsers` prefix for selenium tests, e.g. `3.6.1-browsers`
+      - image: 879473356390.dkr.ecr.sa-east-1.amazonaws.com/gypz-python:3.7
+        environment:
+          PIPENV_VENV_IN_PROJECT: true      
+
+      # Specify service dependencies here if necessary
+      # CircleCI maintains a library of pre-built images
+      # documented at https://circleci.com/docs/2.0/circleci-images/
+      # - image: circleci/postgres:9.4
+
+    working_directory: ~/repo
+
+jobs: 
+  lint:
+    <<: *defaults
+    steps:
+      - checkout
+      - run:
+          name: run lint
+          command: |
+            touch ~/repo/__init__.py
+            pipenv run pylint -j 4 ~/repo/ >> /tmp/output.txt || pipenv run pylint-exit $?
+            rm -f ~/repo/__init__.py
+      - store_artifacts:
+          path: /tmp/output.txt
+          destination: pylint-output
+
+  unit-tests:
+    <<: *defaults
+    steps:
+      - checkout
+      - run:
+          name: run pytest
+          command: |
+            mkdir test-reports
+            pipenv run pytest -vv --durations=10 --junitxml=test-reports/junit.xml >> test-reports/output.txt
+      - store_test_results: # Upload test results for display in Test Summary: https://circleci.com/docs/2.0/collect-test-data/
+          path: test-reports
+      - store_artifacts: # Upload test summary for display in Artifacts: https://circleci.com/docs/2.0/artifacts/
+          path: test-reports/output.txt
+          destination: pytest-output
+
+  coverage:
+    <<: *defaults
+    steps:
+      - checkout
+      - run:
+          name: run pycov
+          command: |
+            mkdir test-reports
+            pipenv run pytest --cov-report html:cov_html --cov=tests/
+      - store_artifacts: # Upload test summary for display in Artifacts: https://circleci.com/docs/2.0/artifacts/
+          path: cov_html/
+          destination: coverage
+
+  deploy-staging:
+    docker:
+      - image: docker:17.05.0-ce-git
+    steps:
+      - add_ssh_keys:
+          fingerprints:
+            - "e0:5b:96:1d:ca:67:b7:10:c5:24:a9:30:8b:86:a8:a6"
+      - setup_remote_docker
+      - run:
+          name: Add the keys to keys to the know hosts
+          command: |
+            ssh-keyscan -H ${PROPOSAL_HOST} >> /root/.ssh/know_hosts
+      - run:
+          name: Executing the Deploy - Staging environment
+          command: |
+            ssh -A -o "StrictHostKeyChecking no" ${USER}@${PROPOSAL_HOST} "./deploy.sh"
+
+workflows:
+  lint-test-publishImage-deploy:
+    jobs: 
+      - lint:
+          context: AWS
+      - unit-tests:
+          context: AWS
+          requires:
+            - lint
+      - coverage:
+          context: AWS
+          requires:
+            - lint
+      - aws-ecr/build-and-push-image:
+          requires: 
+            - unit-tests
+            - coverage
+          filters:
+            branches:
+              only:
+                - develop
+                - master 
+          context: AWS
+          account-url: AWS_ECR_ACCOUNT_URL
+          aws-access-key-id: AWS_ACCESS_KEY_ID
+          aws-secret-access-key: AWS_SECRET_ACCESS_KEY
+          profile-name: ${ECR_BUILD_PROFILE}
+          region: AWS_REGION
+          repo: "proposal"
+          tag: "${CIRCLE_SHA1},$(if [ ${CIRCLE_BRANCH} == 'develop' ]; then echo 'staging'; else echo 'latest'; fi)"
+      - deploy-staging:
+          requires:
+            - aws-ecr/build-and-push-image
+            - unit-tests
+            - coverage
+          filters:
+            branches:
+              only:
+                - develop
+          context: DEPLOY_STAGING
+      - aws-eks/update-container-image:
+          requires: 
+            - aws-ecr/build-and-push-image
+          filters:
+            branches:
+              only:
+                - master 
+          context: AWS_EKS
+          aws-profile: ${AWS_PROFILE}
+          aws-region: ${AWS_REGION}
+          cluster-name: ${EKS_CLUSTER_NAME}
+          container-image-updates: "proposal=${ECR_ACCOUNT_URL}/proposal:${CIRCLE_SHA1}"
+          get-rollout-status: true
+          namespace: "default"
+          resource-name: "deployment/proposal"
+          show-kubectl-command: true
