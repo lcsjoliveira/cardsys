@@ -1,0 +1,133 @@
+"""Module to handler requests to card actions"""
+import logging
+import traceback
+
+from services.api.card_service import CardService, RetrieveCardFailedException
+from authlib.authlib import require_authentication
+from utilslib import response_generator
+from utils.system_messages import CRITICAL_ERROR, PROBLEM_RETRIEVING_CARDS
+
+LOGGER = logging.getLogger('sLogger')
+
+
+class CardAction:
+    """CardAction has methods to handle HTTP requests to cards actions"""
+
+    @require_authentication
+    async def search_customer_cards(self, request, account_data):
+        """
+        '/card/v1/cards':
+        get:
+          tags:
+            - search customer cards
+          operationId: search_customer_cards
+          consumes: []
+          produces:
+            - application/json
+        
+          responses:
+            '200':
+              description: OK
+              schema:
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      cards: 
+                        $ref: '#/definitions/cards'
+                  message:
+                    items:
+                      type: object
+                    type: array
+                  notice:
+                    items:
+                      type: object
+                    type: array
+                  token:
+                        type: string
+                        
+            '500':
+              description: Error on processing request
+              schema:
+                properties:
+                  data:
+                  type: object
+                  
+                  message:
+                    $ref: '#/definitions/message'
+                  
+                  notice:
+                    items:
+                      type: object
+                    type: array
+                  
+                  token:
+                      type: string
+                
+        definitions:
+        message:
+            type: array
+            items: 
+            type: object
+            properties:
+                code: 
+                    type: string
+                message:
+                    type: string
+            example: 
+                - code: E077
+                message: Not possible retrieve customer's cards
+                - code: C000
+                message: Unknown error
+            
+        cards:
+            type: array
+            items:
+            type: object
+            properties:
+                card:
+                description: card number
+                type: string
+                bettershopday:
+                description: best day to buy
+                type: number
+                totallimit:
+                description: card total limit
+                type: string
+                usedlimit:
+                description: card limit already used
+                type: string
+                companyid:
+                description: company id that the belongs to
+                type: number
+                companyname:
+                description: company name that the belongs to
+                type: string
+                status:
+                description: status B means blocked and status L means that the card is not blocked
+                type: string
+        """
+        try:
+            tax_id = account_data["account"]["tax_id"]
+
+            card_interface = CardService()
+            customer_cards_retrieved = card_interface.get_customer_cards_by_tax_id(tax_id=tax_id)
+
+            return response_generator.generate({"cards": customer_cards_retrieved}, [],
+                                    token=account_data["token"])
+
+        except RetrieveCardFailedException as ex:
+            LOGGER.debug(traceback.format_exc())
+            LOGGER.critical(ex)
+            
+            return response_generator.generate({}, [PROBLEM_RETRIEVING_CARDS],
+                                    status_code=500,
+                                    token=account_data["token"])
+
+        except Exception as ex:
+            LOGGER.debug(traceback.format_exc())
+            LOGGER.critical(ex)
+
+            return response_generator.generate({}, [CRITICAL_ERROR],
+                                    status_code=500,
+                                    token=account_data["token"])

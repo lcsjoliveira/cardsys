@@ -76,11 +76,11 @@ jobs:
       - run:
           name: Add the keys to keys to the know hosts
           command: |
-            ssh-keyscan -H ${PROPOSAL_HOST} >> /root/.ssh/know_hosts
+            ssh-keyscan -H ${DIGITAL_ACCOUNT_HOST} >> /root/.ssh/know_hosts
       - run:
           name: Executing the Deploy - Staging environment
           command: |
-            ssh -A -o "StrictHostKeyChecking no" ${USER}@${PROPOSAL_HOST} "./deploy.sh"
+            ssh -A -o "StrictHostKeyChecking no" ${USER}@${DIGITAL_ACCOUNT_HOST} "./deploy.sh"
 
 workflows:
   lint-test-publishImage-deploy:
@@ -110,7 +110,7 @@ workflows:
           aws-secret-access-key: AWS_SECRET_ACCESS_KEY
           profile-name: ${ECR_BUILD_PROFILE}
           region: AWS_REGION
-          repo: "proposal"
+          repo: "card"
           tag: "${CIRCLE_SHA1},$(if [ ${CIRCLE_BRANCH} == 'develop' ]; then echo 'staging'; else echo 'latest'; fi)"
       - deploy-staging:
           requires:
@@ -133,8 +133,8 @@ workflows:
           aws-profile: ${AWS_PROFILE}
           aws-region: ${AWS_REGION}
           cluster-name: ${EKS_CLUSTER_NAME}
-          container-image-updates: "proposal=${ECR_ACCOUNT_URL}/proposal:${CIRCLE_SHA1}"
+          container-image-updates: "card=${ECR_ACCOUNT_URL}/card:${CIRCLE_SHA1}"
           get-rollout-status: true
           namespace: "default"
-          resource-name: "deployment/proposal"
+          resource-name: "deployment/card"
           show-kubectl-command: true

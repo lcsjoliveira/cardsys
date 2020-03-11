@@ -1,0 +1,106 @@
+swagger: '2.0'
+info:
+  version: v1
+  title: CardSys
+schemes:
+  - http
+  - https
+securityDefinitions:
+  Bearer:
+    type: apiKey
+    name: Authorization
+    in: header
+      
+paths:
+  '/card/v1/cards':
+    get:
+      security:
+        - Bearer: []
+      tags:
+        - search customer cards
+      operationId: search_customer_cards
+      consumes: []
+      produces:
+        - application/json
+    
+      responses:
+        '200':
+          description: OK
+          schema:
+            properties:
+              data:
+                type: object
+                properties:
+                  cards: 
+                    $ref: '#/definitions/cards'
+              message:
+                items:
+                  type: object
+                type: array
+              notice:
+                items:
+                  type: object
+                type: array
+              token:
+                    type: string
+                    
+        '500':
+          description: Error on processing request
+          schema:
+            properties:
+              data:
+               type: object
+              
+              message:
+                $ref: '#/definitions/message'
+              
+              notice:
+                items:
+                  type: object
+                type: array
+              
+              token:
+                  type: string
+             
+definitions:
+  message:
+    type: array
+    items: 
+      type: object
+      properties:
+          code: 
+            type: string
+          message:
+            type: string
+    example: 
+        - code: E077
+          message: Not possible retrieve customer's cards
+        - code: C000
+          message: Unknown error
+      
+  cards:
+    type: array
+    items:
+      type: object
+      properties:
+        card:
+          description: card number
+          type: string
+        bettershopday:
+          description: best day to buy
+          type: number
+        totallimit:
+          description: card total limit
+          type: string
+        usedlimit:
+          description: card limit already used
+          type: string
+        companyid:
+          description: company id that the belongs to
+          type: number
+        companyname:
+          description: company name that the belongs to
+          type: string
+        status:
+          description: status B means blocked and status L means that the card is not blocked
+          type: string
