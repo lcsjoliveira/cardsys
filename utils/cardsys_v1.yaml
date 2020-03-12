@@ -12,7 +12,7 @@ securityDefinitions:
     in: header
       
 paths:
-  '/card/v1/cards':
+  '/cards/v1/cards':
     get:
       security:
         - Bearer: []

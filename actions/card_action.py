@@ -16,7 +16,7 @@ class CardAction:
     @require_authentication
     async def search_customer_cards(self, request, account_data):
         """
-        '/card/v1/cards':
+        '/cards/v1/cards':
         get:
           tags:
             - search customer cards
