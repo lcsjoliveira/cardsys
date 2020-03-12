@@ -3,7 +3,7 @@ from starlette.routing import Route
 from actions.card_action import CardAction
 import settings
 
-BASE_PATH = '/card/v1'
+BASE_PATH = '/cards/v1'
 
 class Router:
     """Class to represent server routes"""
