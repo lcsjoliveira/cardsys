@@ -1,7 +1,6 @@
 #Python CircleCI 2.0 configuration file
 #
 # Check https://circleci.com/docs/2.0/language-python/ for more details
-#
 version: 2.1
 
 orbs:
@@ -9,51 +8,30 @@ orbs:
   aws-eks: circleci/aws-eks@0.2.6
 
 defaults: &defaults
-  docker:
-    # specify the version you desire here
-    # use `-browsers` prefix for selenium tests, e.g. `3.6.1-browsers`
-    - image: 879473356390.dkr.ecr.sa-east-1.amazonaws.com/gypz-python:3.7
-      aws_auth:
-        aws_access_key_id: $AWS_ACCESS_KEY_ID
-        aws_secret_access_key: $AWS_SECRET_ACCESS_KEY
-      environment:
-        ENVIRONMENT: 'development'
-        PIPENV_VENV_IN_PROJECT: true
+    docker:
+      # specify the version you desire here
+      # use `-browsers` prefix for selenium tests, e.g. `3.6.1-browsers`
+      - image: 879473356390.dkr.ecr.sa-east-1.amazonaws.com/gypz-python:3.7
+        environment:
+          PIPENV_VENV_IN_PROJECT: true      
 
-    # Specify service dependencies here if necessary
-    # CircleCI maintains a library of pre-built images
-    # documented at https://circleci.com/docs/2.0/circleci-images/
-    #- image: redis:latest
-    #- image: circleci/mongo
-    #  environment:
-    #      MONGODB_HOST: '0.0.0.0'
-    #      MONGODB_PORT: '27017'
-  working_directory: ~/repo
+      # Specify service dependencies here if necessary
+      # CircleCI maintains a library of pre-built images
+      # documented at https://circleci.com/docs/2.0/circleci-images/
+      # - image: circleci/postgres:9.4
 
-jobs:
+    working_directory: ~/repo
+
+jobs: 
   lint:
     <<: *defaults
     steps:
       - checkout
-      - restore_cache:
-      # Read about caching dependencies: https://circleci.com/docs/2.0/caching/
-          keys:
-            - deps-{{ .Branch }}-{{ checksum "Pipfile" }}
-      - run:
-          name: install dependencies
-          command: |
-            pipenv install --skip-lock --system
-      - save_cache: # cache Python dependencies using checksum of Pipfile as the cache-key
-          key: deps-{{ .Branch }}-{{ checksum "Pipfile" }}
-          paths:
-            - ".venv"
-            - "/usr/local/bin"
-            - "/usr/local/lib/python3.7/site-packages"
       - run:
           name: run lint
           command: |
             touch ~/repo/__init__.py
-            pylint -j 4 --rcfile=.pylintrc --output-format=colorized ~/repo/ || pylint-exit --error-fail $?
+            pipenv run pylint -j 4 ~/repo/ >> /tmp/output.txt || pipenv run pylint-exit $?
             rm -f ~/repo/__init__.py
       - store_artifacts:
           path: /tmp/output.txt
@@ -63,25 +41,11 @@ jobs:
     <<: *defaults
     steps:
       - checkout
-      - restore_cache:
-      # Read about caching dependencies: https://circleci.com/docs/2.0/caching/
-          keys:
-            - deps-{{ .Branch }}-{{ checksum "Pipfile" }}
       - run:
-          name: install dependencies
-          command: |
-            pipenv install --skip-lock --system
-      - save_cache: # cache Python dependencies using checksum of Pipfile as the cache-key
-          key: deps-{{ .Branch }}-{{ checksum "Pipfile" }}
-          paths:
-            - ".venv"
-            - "/usr/local/bin"
-            - "/usr/local/lib/python3.7/site-packages"
-      - run:
-          name: run tests
+          name: run pytest
           command: |
             mkdir test-reports
-            pytest -vv --durations=10 --junitxml=test-reports/junit.xml tests >> test-reports/output.txt
+            pipenv run pytest -vv --durations=10 --junitxml=test-reports/junit.xml >> test-reports/output.txt
       - store_test_results: # Upload test results for display in Test Summary: https://circleci.com/docs/2.0/collect-test-data/
           path: test-reports
       - store_artifacts: # Upload test summary for display in Artifacts: https://circleci.com/docs/2.0/artifacts/
@@ -92,29 +56,15 @@ jobs:
     <<: *defaults
     steps:
       - checkout
-      - restore_cache:
-      # Read about caching dependencies: https://circleci.com/docs/2.0/caching/
-          keys:
-            - deps-{{ .Branch }}-{{ checksum "Pipfile" }}
       - run:
-          name: install dependencies
-          command: |
-            pipenv install --skip-lock --system
-      - save_cache: # cache Python dependencies using checksum of Pipfile as the cache-key
-          key: deps-{{ .Branch }}-{{ checksum "Pipfile" }}
-          paths:
-            - ".venv"
-            - "/usr/local/bin"
-            - "/usr/local/lib/python3.7/site-packages"
-      - run:
-          name: run coverage
+          name: run pycov
           command: |
             mkdir test-reports
-            pytest --cov-report html:cov_html --cov=tests/
+            pipenv run pytest --cov-report html:cov_html --cov=tests/
       - store_artifacts: # Upload test summary for display in Artifacts: https://circleci.com/docs/2.0/artifacts/
           path: cov_html/
           destination: coverage
-
+          
   deploy-staging:
     docker:
       - image: docker:17.05.0-ce-git
