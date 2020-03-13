@@ -29,8 +29,8 @@ def mock_http_call():
 
 
 @patch.object(CardService, 'complexity_general_request')
-def test_should_return_a_list_of_cards(request_mock, mock_http_call_func):
-    request_mock.return_value = mock_http_call_func
+def test_should_return_a_list_of_cards(request_mock, mock_http_call): # pylint: disable=W0621
+    request_mock.return_value = mock_http_call
 
     tax_id = "42623529515"
     card_interface = CardService()
