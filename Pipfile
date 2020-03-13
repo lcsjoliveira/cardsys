@@ -4,11 +4,12 @@ url = "https://pypi.org/simple"
 verify_ssl = true
 
 [dev-packages]
-utilslib = {git = "ssh://git@github.com/gypz/utilslibpy",ref = "develop"}
-pytest = "*"
-pytest-sugar = "*"
+pylint = ">=2.4.3"
+pylint-exit = ">=1.1.0"
+pytest = ">=5.2.2"
+pytest-cov = ">=2.8.1"
 autopep8 = "*"
-authlib = {git = "ssh://git@github.com/gypz/authdotpy",ref = "develop"}
+pytest-asyncio = "*"
 
 [packages]
 starlette = "*"
