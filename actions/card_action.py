@@ -31,10 +31,7 @@ class CardAction:
               schema:
                 properties:
                   data:
-                    type: object
-                    properties:
-                      cards: 
-                        $ref: '#/definitions/cards'
+                    $ref: '#/definitions/cards'
                   message:
                     items:
                       type: object
@@ -88,19 +85,19 @@ class CardAction:
                 card:
                 description: card number
                 type: string
-                bettershopday:
+                better_shop_day:
                 description: best day to buy
                 type: number
-                totallimit:
+                total_limit:
                 description: card total limit
-                type: string
-                usedlimit:
+                type: number
+                used_limit:
                 description: card limit already used
-                type: string
-                companyid:
+                type: number
+                company_id:
                 description: company id that the belongs to
                 type: number
-                companyname:
+                company_name:
                 description: company name that the belongs to
                 type: string
                 status:
@@ -113,7 +110,7 @@ class CardAction:
             card_interface = CardService()
             customer_cards_retrieved = card_interface.get_customer_cards_by_tax_id(tax_id=tax_id)
 
-            return response_generator.generate({"cards": customer_cards_retrieved}, [],
+            return response_generator.generate(customer_cards_retrieved, [],
                                     token=account_data["token"])
 
         except RetrieveCardFailedException as ex:
