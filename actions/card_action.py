@@ -24,7 +24,7 @@ class CardAction:
           consumes: []
           produces:
             - application/json
-        
+
           responses:
             '200':
               description: OK
@@ -42,41 +42,41 @@ class CardAction:
                     type: array
                   token:
                         type: string
-                        
+
             '500':
               description: Error on processing request
               schema:
                 properties:
                   data:
                   type: object
-                  
+
                   message:
                     $ref: '#/definitions/message'
-                  
+
                   notice:
                     items:
                       type: object
                     type: array
-                  
+
                   token:
                       type: string
-                
+
         definitions:
         message:
             type: array
-            items: 
+            items:
             type: object
             properties:
-                code: 
+                code:
                     type: string
                 message:
                     type: string
-            example: 
+            example:
                 - code: E077
                 message: Not possible retrieve customer's cards
                 - code: C000
                 message: Unknown error
-            
+
         cards:
             type: array
             items:
@@ -111,20 +111,20 @@ class CardAction:
             customer_cards_retrieved = card_interface.get_customer_cards_by_tax_id(tax_id=tax_id)
 
             return response_generator.generate(customer_cards_retrieved, [],
-                                    token=account_data["token"])
+                                               token=account_data["token"])
 
         except RetrieveCardFailedException as ex:
             LOGGER.debug(traceback.format_exc())
             LOGGER.critical(ex)
-            
+
             return response_generator.generate({}, [PROBLEM_RETRIEVING_CARDS],
-                                    status_code=500,
-                                    token=account_data["token"])
+                                               status_code=500,
+                                               token=account_data["token"])
 
         except Exception as ex:
             LOGGER.debug(traceback.format_exc())
             LOGGER.critical(ex)
 
             return response_generator.generate({}, [CRITICAL_ERROR],
-                                    status_code=500,
-                                    token=account_data["token"])
+                                               status_code=500,
+                                               token=account_data["token"])

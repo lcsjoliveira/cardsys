@@ -16,4 +16,4 @@ DM_CARD_HOST = CONFIG('DM_CARD_HOST', default='https://api.sitdm.net')
 SERVICE_PORT = CONFIG('SERVICE_PORT', default=4000)
 SERVICE_HOST = CONFIG('SERVICE_HOST', default='0.0.0.0')
 
-ENVIRONMENT = CONFIG('ENVIRONMENT', default='staging')
+ENVIRONMENT = CONFIG('ENVIRONMENT', default='development')
