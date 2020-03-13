@@ -1,0 +1,10 @@
+[MESSAGES CONTROL]
+disable=W0703,W1202,C0114,C0115,C0116,R0123,R0201,R0903
+
+[REPORTS]
+# Tells whether to display a full report or only the messages.
+reports=no
+
+[FORMAT]
+# Maximum number of characters on a single line.
+max-line-length=120
