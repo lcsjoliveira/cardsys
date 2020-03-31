@@ -1,0 +1,18 @@
+[[source]]
+name = "pypi"
+url = "https://pypi.org/simple"
+verify_ssl = true
+
+[dev-packages]
+utilslib = {git = "ssh://git@github.com/gypz/utilslibpy",ref = "develop"}
+pytest = "*"
+pytest-sugar = "*"
+autopep8 = "*"
+authlib = {git = "ssh://git@github.com/gypz/authdotpy",ref = "develop"}
+
+[packages]
+starlette = "*"
+uvicorn = "*"
+
+[requires]
+python_version = "3.7"

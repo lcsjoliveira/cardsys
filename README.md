@@ -29,7 +29,7 @@ Before installing Docker you may need to run the apt-get update
 
 # Unit tests
 
-Unit tests will test Payment and Validate Class. They're responsible for validanting, searching the pill and pay it.
+Unit tests will test Cardsys and Validate Class. They're responsible for searching the user cards.
 ```
 pytest - s
 ```
