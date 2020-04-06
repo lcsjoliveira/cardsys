@@ -10,7 +10,9 @@ AUTH_URL = CONFIG('AUTH_HOST', default='http://localhost:3100')
 JWE_SECRET_KEY = CONFIG('JWE_SECRET_KEY', default='JWE_SECRET_KEY')
 
 # BLACKOPS API
-DM_CARD_HOST = CONFIG('DM_CARD_HOST', default='https://api.sitdm.net')
+DM_CARD_HOST = CONFIG('DM_CARD_HOST', default='http://10.40.4.176')
+DM_CARD_CONTEXT = CONFIG('DM_CARD_CONTEXT', default='DMCard/Test/ContaDigital/api')
+DM_CARD_VERSION = CONFIG('DM_CARD_VERSION', default='v1')
 
 # CardSys Stuff
 SERVICE_PORT = CONFIG('SERVICE_PORT', default=4000)
