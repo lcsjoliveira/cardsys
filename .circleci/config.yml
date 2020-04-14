@@ -13,9 +13,6 @@ defaults: &defaults
     # specify the version you desire here
     # use `-browsers` prefix for selenium tests, e.g. `3.6.1-browsers`
     - image: 879473356390.dkr.ecr.sa-east-1.amazonaws.com/gypz-python:3.7
-      aws_auth:
-        aws_access_key_id: $AWS_ACCESS_KEY_ID
-        aws_secret_access_key: $AWS_SECRET_ACCESS_KEY
       environment:
         MONGO_DB_URL: 'mongodb://127.0.0.1:27017/account'
         ENVIRONMENT: 'development'
@@ -46,7 +43,7 @@ jobs:
           name: run lint
           command: |
             touch ~/repo/__init__.py
-            pylint -j 4 --rcfile=.pylintrc --output-format=colorized ~/repo/ || pylint-exit --convention-fail $?
+            pylint -j 4 --rcfile=.pylintrc --output-format=colorized ~/repo/ || pylint-exit --error-fail --warn-fail --refactor-fail --convention-fail $?
             rm -f ~/repo/__init__.py
       - store_artifacts:
           path: /tmp/output.txt
@@ -124,10 +121,9 @@ jobs:
           name: Executing the Deploy - Staging environment
           command: |
             ssh -A -o "StrictHostKeyChecking no" ${USER}@${DIGITAL_ACCOUNT_HOST} "./deploy.sh staging card"
-
 workflows:
   lint-test-publishImage-deploy:
-    jobs: 
+    jobs:
       - lint:
           context: AWS
       - unit-tests:
@@ -155,14 +151,6 @@ workflows:
           region: AWS_REGION
           repo: "card"
           tag: "${CIRCLE_SHA1},$(if [ ${CIRCLE_BRANCH} == 'develop' ]; then echo 'staging'; else echo 'latest'; fi)"
-      - deploy-staging:
-          requires:
-            - aws-ecr/build-and-push-image
-          filters:
-            branches:
-              only:
-                - develop
-          context: DEPLOY_STAGING
       - deploy-approval:
           type: approval
           requires:
@@ -170,14 +158,23 @@ workflows:
           filters:
             branches:
               only:
+                - develop
                 - master
-      - aws-eks/update-container-image:
-          requires: 
+      - deploy-staging:
+          requires:
             - deploy-approval
           filters:
             branches:
               only:
-                - master 
+                - develop
+          context: DEPLOY_STAGING
+      - aws-eks/update-container-image:
+          requires:
+            - deploy-approval
+          filters:
+            branches:
+              only:
+                - master
           context: AWS_EKS
           aws-profile: ${AWS_PROFILE}
           aws-region: ${AWS_REGION}
