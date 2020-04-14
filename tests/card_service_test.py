@@ -6,6 +6,9 @@ from services.api.card_service import CardService, RetrieveCardFailedException
 
 @pytest.fixture
 def mock_http_call():
+    """
+    Mock dmcard api request
+    """
     return [
         {
             "card": "6048 **** **** 5777",
@@ -30,6 +33,9 @@ def mock_http_call():
 
 @patch.object(CardService, 'complexity_general_request')
 def test_should_return_a_list_of_cards(request_mock, mock_http_call): # pylint: disable=W0621
+    """
+    Test list of cards
+    """
     request_mock.return_value = mock_http_call
 
     tax_id = "42623529515"
@@ -55,6 +61,9 @@ def test_should_return_a_list_of_cards(request_mock, mock_http_call): # pylint: 
 
 
 def test_none_tax_id_should_raise_was_not_possible_retrieve_cards():
+    """
+    Test raise retrieve cards
+    """
     tax_id = None
     card_interface = CardService()
 
@@ -63,6 +72,9 @@ def test_none_tax_id_should_raise_was_not_possible_retrieve_cards():
 
 
 def test_invalid_tax_id_should_raise_was_not_possible_retrieve_cards():
+    """
+    Test invalid tax id
+    """
     tax_id = "invalid_tax_id_123"
     card_interface = CardService()
 

@@ -11,7 +11,9 @@ LOGGER = logging.getLogger('sLogger')
 
 
 def main():
-
+    """
+    Main application
+    """
     LOGGER.info(f'###### CardSys - Initialized  #####')
 
     app = Starlette(debug=True, routes=Router().get_routes())
