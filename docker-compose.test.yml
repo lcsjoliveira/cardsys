@@ -1,0 +1,23 @@
+version: '3.7'
+services:
+  card:
+    build: .
+    ports:
+      - '4000:${SERVICE_PORT}'
+    environment:
+      ENVIRONMENT: "${ENVIRONMENT}"
+      SERVICE_HOST: "${SERVICE_HOST}"
+      SERVICE_PORT: "${SERVICE_PORT}"
+      JWE_SECRET_KEY: "${JWE_SECRET_KEY}"
+      AUTH_HOST: "${AUTH_HOST}"
+      AUTH_URL: "${AUTH_URL}"
+      DM_CARD_HOST: "${DM_CARD_HOST}"
+    volumes:
+      - ./:/app
+      - ./logs:/app/logs
+    networks:
+      - card-network
+    restart: on-failure
+
+networks:
+  card-network:
