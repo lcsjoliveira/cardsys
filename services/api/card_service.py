@@ -23,9 +23,8 @@ class CardService(External):
         try:
             if not isinstance(tax_id, str) or not str.isdigit(tax_id):
                 raise RetrieveCardFailedException
-
-            response = self.complexity_general_request(
-                link_target=f'{settings.DM_CARD_HOST}/DMCard/Test/ContaDigital/api/v1/associados/{tax_id}/cartoes',
+            response =  self.complexity_general_request(
+                link_target=f'{settings.DM_CARD_HOST}/associados/{tax_id}/cartoes',
                 http_verb='get'
             )
 
