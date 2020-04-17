@@ -3,7 +3,6 @@ LABEL maintainer="Mateus Souza <mateus.souza@dmcard.com.br>"
 
 COPY . /app
 WORKDIR /app
-RUN mkdir logs || exit 0
 
 RUN pipenv install --skip-lock --system
 

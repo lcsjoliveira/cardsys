@@ -7,9 +7,6 @@ import settings
 class CardService(External):
     """Class service to external card service"""
 
-    def __init__(self):
-        super().__init__()
-
     def get_customer_cards_by_tax_id(self, tax_id: str) -> list:
         """try to get customer's cards
 
@@ -24,16 +21,17 @@ class CardService(External):
         """
 
         try:
-            if not type(tax_id) is str or not str.isdigit(tax_id):
+            if not isinstance(tax_id, str) or not str.isdigit(tax_id):
                 raise RetrieveCardFailedException
-            response =  self.complexity_general_request(
-                link_target=f'{settings.DM_CARD_HOST}/{settings.DM_CARD_CONTEXT}/{settings.DM_CARD_VERSION}/associados/{tax_id}/cartoes',
+            response = self.complexity_general_request(
+                link_target=f'{settings.DM_CARD_HOST}/associados/{tax_id}/cartoes',
                 http_verb='get'
             )
-            
+
             return response
-        except Exception as Ex:
+        except Exception:
             raise RetrieveCardFailedException
 
+
 class RetrieveCardFailedException(Exception):
-        """Raised when failed to communicate to card service external API"""
+    """Raised when failed to communicate to card service external API"""
