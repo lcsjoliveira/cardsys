@@ -113,6 +113,7 @@ class CardAction:
 
             LOGGER.debug('Cards obtained successfully, checking DMCard response')
             if type(customer_cards_retrieved) is not list:
+                # TODO: Business definition if fail
                 LOGGER.debug(f'Data returner to check: {customer_cards_retrieved}')
                 customer_cards_retrieved = []
 
