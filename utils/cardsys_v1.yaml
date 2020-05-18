@@ -46,7 +46,7 @@ paths:
           schema:
             properties:
               data:
-               type: object
+               example: []
               
               message:
                 $ref: '#/definitions/message'

@@ -105,26 +105,41 @@ class CardAction:
                 type: string
         """
         try:
+            LOGGER.debug(f'Retrieving cards data to account {account_data["account"]["id"]}')
             tax_id = account_data["account"]["tax_id"]
 
             card_interface = CardService()
             customer_cards_retrieved = card_interface.get_customer_cards_by_tax_id(tax_id=tax_id)
 
-            return response_generator.generate(customer_cards_retrieved, [],
-                                               token=account_data["token"])
+            LOGGER.debug('Cards obtained successfully, checking DMCard response')
+            if type(customer_cards_retrieved) is not list:
+                # TODO: Business definition if fail
+                LOGGER.debug(f'Data returner to check: {customer_cards_retrieved}')
+                customer_cards_retrieved = []
+
+            return response_generator.generate(
+                data=customer_cards_retrieved,
+                token=account_data["token"]
+            )
 
         except RetrieveCardFailedException as ex:
             LOGGER.debug(traceback.format_exc())
             LOGGER.critical(ex)
 
-            return response_generator.generate({}, [PROBLEM_RETRIEVING_CARDS],
-                                               status_code=500,
-                                               token=account_data["token"])
+            return response_generator.generate(
+                data=[],
+                message=[PROBLEM_RETRIEVING_CARDS],
+                status_code=500,
+                token=account_data["token"]
+            )
 
         except Exception as ex:
             LOGGER.debug(traceback.format_exc())
             LOGGER.critical(ex)
 
-            return response_generator.generate({}, [CRITICAL_ERROR],
-                                               status_code=500,
-                                               token=account_data["token"])
+            return response_generator.generate(
+                data=[],
+                message=[CRITICAL_ERROR],
+                status_code=500,
+                token=account_data["token"]
+            )
