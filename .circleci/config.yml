@@ -120,7 +120,7 @@ jobs:
       - run:
           name: Executing the Deploy - Staging environment
           command: |
-            ssh -A -o "StrictHostKeyChecking no" ${USER}@${DIGITAL_ACCOUNT_HOST} "./deploy.sh staging card"
+            ssh -A -o "StrictHostKeyChecking no" ${USER}@${DIGITAL_ACCOUNT_HOST} "/bin/bash -c 'cd env_config/staging && git checkout master && git pull && /bin/bash deploy.sh staging card services.info'"
 workflows:
   lint-test-publishImage-deploy:
     jobs:
