@@ -32,6 +32,45 @@ class CardService(External):
         except Exception:
             raise RetrieveCardFailedException
 
+    def get_card_transactions(self, tax_id, card_id: str, date: str) -> list:
+        """try to get customer's card transactions
+
+        Arguments:
+            tax_id {str} -- customer tax id
+            card_id {str} -- customer card id
+            date {str} -- date YYYYMM to make search
+
+        Raises:
+            RetrieveCardFailedException: raise if external call fails or tax_id retrieved from token is invalid
+
+        Returns:
+            list -- list of transactions
+        """
+
+        try:
+            link_target = f'{settings.DM_CARD_HOST}/associados/{tax_id}/cartoes/{card_id}/fatura?data={date}'
+            response = self.complexity_general_request(
+                link_target=link_target,
+                http_verb='get'
+            )
+
+            transactions = response.get('lancamentos')
+
+            parsed_response = []
+
+            if len(transactions) > 0:
+               for transaction in transactions:
+                  parsed_response.append({
+                     "type": transaction.get("tipoLancamento"),
+                     "description": transaction.get("descricao"),
+                     "value": transaction.get("valor"),
+                     "invoice_code": transaction.get("codigoFatura"),
+                     "date": transaction.get("dataLancamento")
+                  })
+
+            return parsed_response
+        except Exception:
+            raise RetrieveCardFailedException
 
 class RetrieveCardFailedException(Exception):
     """Raised when failed to communicate to card service external API"""
