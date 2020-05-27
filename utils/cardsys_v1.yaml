@@ -170,8 +170,8 @@ definitions:
     items:
       type: object
       properties:
-          card:
-              description: card number
+          type:
+              description: transaction type C or D
               type: string
           description:
               description: transaction description
@@ -185,6 +185,12 @@ definitions:
           date:
               description: transaction date
               type: string
+      example:
+        type: D
+        description: Compra Débito
+        value: 10
+        invoice_code: 123
+        date: 01/01/2020
       
   cards:
     type: array

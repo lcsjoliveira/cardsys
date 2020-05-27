@@ -236,8 +236,8 @@ class CardAction:
                 items:
                 type: object
                 properties:
-                    card:
-                        description: card number
+                    type:
+                        description: transaction type
                         type: string
                     description:
                         description: transaction description
@@ -259,14 +259,14 @@ class CardAction:
             card_interface = CardService()
             card_id = request.path_params['card_id']
 
-            date = datetime.now()
-            date = date.strftime("%Y%m")
+            year_and_month = datetime.now()
+            year_and_month = year_and_month.strftime("%Y%m")
 
             if "date" in request.query_params:
-                date = request.query_params["date"]
+                year_and_month = request.query_params["date"]
                 try:
-                    date = datetime.strptime(date, '%m/%Y')
-                    date = date.strftime("%Y%m")
+                    year_and_month = datetime.strptime(year_and_month, '%m/%Y')
+                    year_and_month = year_and_month.strftime("%Y%m")
                 except Exception as err:
                     LOGGER.debug(traceback.format_exc())
                     LOGGER.error(err)
@@ -277,7 +277,7 @@ class CardAction:
             customer_card_transactions = card_interface.get_card_transactions(
               tax_id=tax_id,
               card_id=card_id,
-              date=date
+              date=year_and_month
             )
 
             LOGGER.debug('Card transactions obtained successfully')
