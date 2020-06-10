@@ -58,7 +58,98 @@ paths:
               
               token:
                   type: string
-             
+  '/cards/v1/card/{card_id}/transactions':
+    get:
+      security:
+        - Bearer: []
+      tags:
+        - search customer cards
+      operationId: get_card_transactions
+      parameters:
+        - in: path
+          name: card_id
+          type: string
+          required: true
+          description: Card ID
+        - in: query
+          name: date
+          type: string
+          description: Month and year - 02/2019 - MM/YYYY
+      consumes: []
+      produces:
+        - application/json
+    
+      responses:
+        '200':
+          description: OK
+          schema:
+            properties:
+              data:
+                $ref: '#/definitions/card_transactions'
+              message:
+                items:
+                  type: object
+                type: array
+              notice:
+                items:
+                  type: object
+                type: array
+              token:
+                    type: string
+        '422':
+          description: Payload error
+          schema:
+            properties:
+              data:
+                type: object
+              message:
+                type: array
+                items: 
+                  type: object
+                  properties:
+                      code: 
+                        type: string
+                      message:
+                        type: string
+                example: 
+                    - code: E031
+                      message: Invalid date format
+              notice:
+                items:
+                  type: object
+                type: array
+              token:
+                    type: string
+        '500':
+          description: Error on processing request
+          schema:
+            properties:
+              data:
+               example: []
+              
+              message:
+                type: array
+                items: 
+                  type: object
+                  properties:
+                      code: 
+                        type: string
+                      message:
+                        type: string
+                example: 
+                    - code: E115
+                      message: Não foi possivel obter a fatura, tente novamente mais tarde
+                    - code: C000
+                      message: Unknown error
+              
+              notice:
+                items:
+                  type: object
+                type: array
+              
+              token:
+                  type: string
+  
 definitions:
   message:
     type: array
@@ -74,6 +165,32 @@ definitions:
           message: Not possible retrieve customer's cards
         - code: C000
           message: Unknown error
+  card_transactions:
+    type: array
+    items:
+      type: object
+      properties:
+          type:
+              description: transaction type C or D
+              type: string
+          description:
+              description: transaction description
+              type: string
+          value:
+              description: transaction value
+              type: number
+          invoice_code:
+              description: invoice id
+              type: string
+          date:
+              description: transaction date
+              type: string
+      example:
+        type: D
+        description: Compra Débito
+        value: 10
+        invoice_code: 123
+        date: 01/01/2020
       
   cards:
     type: array
