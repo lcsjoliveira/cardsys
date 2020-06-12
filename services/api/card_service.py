@@ -49,7 +49,8 @@ class CardService(External):
         """
 
         try:
-            link_target = f'{settings.DM_CARD_API_URL}/associados/{tax_id}/cartoes/{card_id}/fatura?data={year_and_month}'
+            dm_card_api_url = settings.DM_CARD_API_URL
+            link_target = f'{dm_card_api_url}/associados/{tax_id}/cartoes/{card_id}/fatura?data={year_and_month}'
             response = self.complexity_general_request(
                 link_target=link_target,
                 http_verb='get'
