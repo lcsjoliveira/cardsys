@@ -45,6 +45,9 @@ def load_variables():
 
 
 def load_from_dot_env_file():
+    """
+    Load vars from .env
+    """
     LOGGER.info('Loading environment variables from .env file')
     config = Config('.env')
     global AUTH_URL
@@ -57,7 +60,7 @@ def load_from_dot_env_file():
 
 def load_from_ssm():
     """
-    Load from local .env file
+    Load from local ssm
     """
     LOGGER.info('Loading environment variables from SSM')
     global AUTH_URL
