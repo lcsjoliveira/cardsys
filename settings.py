@@ -48,7 +48,10 @@ def load_from_dot_env_file():
     LOGGER.info('Loading environment variables from .env file')
     config = Config('.env')
     global AUTH_URL
+    global DM_CARD_API_URL
     AUTH_URL = config('AUTH_URL', default='http://127.0.0.1:8000/auth/v1/auth_token')
+    DM_CARD_API_URL = config('AUTH_URL', default='http://localhost')
+    JWE_SECRET_KEY = config('AUTH_URL', default='jwe-key')
 
 
 def load_from_ssm():
@@ -57,7 +60,11 @@ def load_from_ssm():
     """
     LOGGER.info('Loading environment variables from SSM')
     global AUTH_URL
+    global DM_CARD_API_URL
+    global JWE_SECRET_KEY
     AUTH_URL = None
+    DM_CARD_API_URL = None
+    JWE_SECRET_KEY = None
 
     process = threading.Thread(
         target=keep_update_variables,
