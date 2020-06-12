@@ -1,17 +1,90 @@
-"""Env vars"""
-
+import logging
+import os
+import threading
+import traceback
 from starlette.config import Config
+from time import sleep
+from utilslib.environment_variables import keep_update_variables
 
-CONFIG = Config(".env")
+LOGGER = logging.getLogger('sLogger')
+ENVIRONMENT = os.environ.get('ENVIRONMENT', 'development')
+VAR_PATH = f'/deploy_configs/{ENVIRONMENT}'
+SERVICE_PORT = os.environ.get('SERVICE_PORT', default=4000)
+SERVICE_HOST = os.environ.get('SERVICE_HOST', default='0.0.0.0')
+AWS_SSM_URL = os.environ.get('AWS_SSM_URL', default=None)
 
-AUTH_HOST = CONFIG('AUTH_HOST', default='http://localhost:3100')
-AUTH_URL = CONFIG('AUTH_HOST', default='http://localhost:3100')
-JWE_SECRET_KEY = CONFIG('JWE_SECRET_KEY', default='JWE_SECRET_KEY')
-DM_CARD_HOST = CONFIG('DM_CARD_HOST', default='http://dmcardhost')
-AWS_SSM_URL = CONFIG('AWS_SSM_URL', default=None)
 
-# CardSys Stuff
-SERVICE_PORT = CONFIG('SERVICE_PORT', default=4000)
-SERVICE_HOST = CONFIG('SERVICE_HOST', default='0.0.0.0')
+VARIABLES_NAME = [
+    f'{VAR_PATH}/AUTH_URL',
+    f'{VAR_PATH}/DM_CARD_API_URL',
+    f'{VAR_PATH}/JWE_SECRET_KEY',
+]
 
-ENVIRONMENT = CONFIG('ENVIRONMENT', default='development')
+
+def init():
+    """
+    Initialize loads
+    """
+    LOGGER.info(f'Environment {ENVIRONMENT}')
+    try:
+        load_variables()
+    except Exception as error:
+        LOGGER.debug(traceback.format_exc())
+        LOGGER.critical(error)
+        raise EnvironmentVariableException(error)
+
+
+def load_variables():
+    """
+    Identify the environment
+    """
+    if ENVIRONMENT == 'development':
+        load_from_dot_env_file()
+    elif ENVIRONMENT in ['production', 'staging']:
+        load_from_ssm()
+
+
+def load_from_dot_env_file():
+    LOGGER.info('Loading environment variables from .env file')
+    config = Config('.env')
+    global AUTH_URL
+    AUTH_URL = config('AUTH_URL', default='http://127.0.0.1:8000/auth/v1/auth_token')
+
+
+def load_from_ssm():
+    """
+    Load from local .env file
+    """
+    LOGGER.info('Loading environment variables from SSM')
+    global AUTH_URL
+    AUTH_URL = None
+
+    process = threading.Thread(
+        target=keep_update_variables,
+        args=(
+            VARIABLES_NAME,
+        ),
+        daemon=True
+    )
+
+    process.start()
+
+    for variable_name in VARIABLES_NAME:
+        variable_name = variable_name.split('/')[-1]
+        LOGGER.info(f'Loading before start {variable_name}')
+        while not globals().get(variable_name):
+            sleep(1)
+            if globals().get(variable_name):
+                break
+
+
+class EnvironmentVariableException(Exception):
+    """
+    Custom exception environment
+    """
+
+    def __init__(self, *args):
+        self.message = args[0]
+
+    def __str__(self):
+        return f'Environment variable exception {self.message}'
