@@ -2,6 +2,7 @@
 
 from utilslib.base_request import External
 import settings
+settings.init()
 
 
 class CardService(External):
