@@ -5,9 +5,35 @@ from services.api.card_service import CardService, RetrieveCardFailedException
 
 
 @pytest.fixture
-def mock_http_call():
+def mock_card_invoice_http_call():
     """
-    Mock dmcard api request
+    Mock dmcard api request with card transactions
+    """
+    return {
+        "lancamentos":[
+            {
+                "dataLancamento": "22/10/2019",
+                "descricao": "COMPRA NO PARCELADO (4/6)",
+                "valor": 179.8,
+                "cartao": "0148",
+                "tipoLancamento": "D",
+                "codigoFatura": "NULL"
+            },
+            {
+                "dataLancamento": "22/10/2019",
+                "descricao": "COMPRA NO PARCELADO (5/6)",
+                "valor": 179.8,
+                "cartao": "0148",
+                "tipoLancamento": "D",
+                "codigoFatura": "NULL"
+            }]
+    }
+
+
+@pytest.fixture
+def mock_card_list_http_call():
+    """
+    Mock dmcard api request with card list
     """
     return [
         {
@@ -30,13 +56,47 @@ def mock_http_call():
         }
     ]
 
+@patch.object(CardService, 'complexity_general_request')
+def test_should_return_a_list_of_card_transactions(request_mock, mock_card_invoice_http_call): # pylint: disable=W0621
+    """
+    Test list of card transactions
+    """
+    request_mock.return_value = mock_card_invoice_http_call
+
+    tax_id = "42623529515"
+    card_id = "0148"
+    date = "202001"
+
+    card_interface = CardService()
+
+    customer_cards = card_interface.get_card_transactions(tax_id, card_id, date)
+
+    assert customer_cards[0]["value"] == 179.8, "get customer cards isn't working properly"
+    assert customer_cards[0]["type"] == "D", "get customer cards isn't working properly"
+    assert customer_cards[0]["description"] == "COMPRA NO PARCELADO (4/6)", "get customer cards isn't working properly"
+    assert customer_cards[0]["invoice_code"] == "NULL", "get customer cards isn't working properly"
+    assert customer_cards[0]["date"] == "22/10/2019", "get customer cards isn't working properly"
+
+
+def test_none_tax_id_should_raise_was_not_possible_retrieve_card_transactions():
+    """
+    Test raise retrieve card transactions
+    """
+    tax_id = None
+    card_id = "0148"
+    date = "202001"
+    card_interface = CardService()
+
+    with pytest.raises(RetrieveCardFailedException):
+        card_interface.get_card_transactions(tax_id, card_id, date)
+
 
 @patch.object(CardService, 'complexity_general_request')
-def test_should_return_a_list_of_cards(request_mock, mock_http_call): # pylint: disable=W0621
+def test_should_return_a_list_of_cards(request_mock, mock_card_list_http_call): # pylint: disable=W0621
     """
     Test list of cards
     """
-    request_mock.return_value = mock_http_call
+    request_mock.return_value = mock_card_list_http_call
 
     tax_id = "42623529515"
     card_interface = CardService()

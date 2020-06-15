@@ -5,7 +5,9 @@ import traceback
 from services.api.card_service import CardService, RetrieveCardFailedException
 from authlib.authlib import require_authentication
 from utilslib import response_generator
-from utils.system_messages import CRITICAL_ERROR, PROBLEM_RETRIEVING_CARDS
+from utils.system_messages import CRITICAL_ERROR, \
+    PROBLEM_RETRIEVING_CARDS, PROBLEM_RETRIEVING_CARD_TRANSACTIONS, INVALID_DATE_FORMAT
+from datetime import datetime
 
 LOGGER = logging.getLogger('sLogger')
 
@@ -57,10 +59,8 @@ class CardAction:
                     items:
                       type: object
                     type: array
-
                   token:
                       type: string
-
         definitions:
         message:
             type: array
@@ -76,7 +76,6 @@ class CardAction:
                 message: Not possible retrieve customer's cards
                 - code: C000
                 message: Unknown error
-
         cards:
             type: array
             items:
@@ -143,3 +142,171 @@ class CardAction:
                 status_code=500,
                 token=account_data["token"]
             )
+
+
+    @require_authentication
+    async def get_card_transactions(self, request, account_data):
+        """
+        '/cards/v1/card/{card_id}/transactions':
+        get:
+          tags:
+            - get card transactions
+          operationId: get_card_transactions
+          consumes: []
+          produces:
+            - application/json
+
+          responses:
+            '200':
+              description: OK
+              schema:
+                properties:
+                  data:
+                    $ref: '#/definitions/card_transactions'
+                  message:
+                    items:
+                      type: object
+                    type: array
+                  notice:
+                    items:
+                      type: object
+                    type: array
+                  token:
+                        type: string
+            '500':
+              description: Error on processing request
+              schema:
+                properties:
+                  data:
+                  type: object
+
+                  message:
+                    $ref: '#/definitions/message'
+
+                  notice:
+                    items:
+                      type: object
+                    type: array
+
+                  token:
+                      type: string
+            '422':
+                description: Error on processing request
+                schema:
+                    properties:
+                        data:
+                            type: object
+                    message:
+                        $ref: '#/definitions/invalid_date_format'
+                    notice:
+                        items:
+                            type: object
+                            type: array
+                    token:
+                        type: string
+        definitions:
+            message:
+                type: array
+                items:
+                    type: object
+                    properties:
+                        code:
+                            type: string
+                        message:
+                            type: string
+                example:
+                    - code: E031
+                    message: Invalid date format
+            message:
+                type: array
+                items:
+                type: object
+                properties:
+                    code:
+                        type: string
+                    message:
+                        type: string
+                example:
+                    - code: E115
+                    message: Não foi possivel obter a fatura, tente novamente mais tarde
+                    - code: C000
+                    message: Unknown error
+            card_transactions:
+                type: array
+                items:
+                type: object
+                properties:
+                    type:
+                        description: transaction type
+                        type: string
+                    description:
+                        description: transaction description
+                        type: string
+                    value:
+                        description: transaction value
+                        type: number
+                    invoice_code:
+                        description: invoice id
+                        type: string
+                    date:
+                        description: transaction date
+                        type: string
+        """
+        try:
+            LOGGER.debug(f'Retrieving card transactions to account {account_data["account"]["id"]}')
+            tax_id = account_data["account"]["tax_id"]
+
+            card_interface = CardService()
+            card_id = request.path_params['card_id']
+
+            year_and_month = datetime.now()
+            year_and_month = year_and_month.strftime("%Y%m")
+
+            if "date" in request.query_params:
+                year_and_month = request.query_params["date"]
+                try:
+                    year_and_month = datetime.strptime(year_and_month, '%m/%Y')
+                    year_and_month = year_and_month.strftime("%Y%m")
+                except Exception as err:
+                    LOGGER.debug(traceback.format_exc())
+                    LOGGER.error(err)
+                    return response_generator.generate({}, [INVALID_DATE_FORMAT],
+                                                       422,
+                                                       token=account_data["token"])
+            
+            customer_card_transactions = card_interface.get_card_transactions(
+              tax_id=tax_id,
+              card_id=card_id,
+              date=year_and_month
+            )
+
+            LOGGER.debug('Card transactions obtained successfully')
+
+            return response_generator.generate(
+                data=customer_card_transactions,
+                token=account_data["token"]
+            )
+
+        except RetrieveCardFailedException as ex:
+            LOGGER.debug(traceback.format_exc())
+            LOGGER.critical(ex)
+
+            return response_generator.generate(
+                data=[],
+                message=[PROBLEM_RETRIEVING_CARD_TRANSACTIONS],
+                status_code=500,
+                token=account_data["token"]
+            )
+
+        except Exception as ex:
+            LOGGER.debug(traceback.format_exc())
+            LOGGER.critical(ex)
+
+            return response_generator.generate(
+                data=[],
+                message=[CRITICAL_ERROR],
+                status_code=500,
+                token=account_data["token"]
+            )
+
+

@@ -16,6 +16,10 @@ class Router:
         """
 
         return [
-            Route(f'{BASE_PATH}/cards',
-                  CardAction().search_customer_cards, methods=["GET"])
+            Route(f'{BASE_PATH}/cards', CardAction().search_customer_cards, methods=["GET"]),
+            Route(
+                f'{BASE_PATH}/card/' + '{card_id}' + '/transactions',
+                CardAction().get_card_transactions,
+                methods=["GET"]
+            )
         ]
