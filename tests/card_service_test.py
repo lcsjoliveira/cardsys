@@ -1,5 +1,7 @@
 from unittest.mock import patch
 import pytest
+import settings
+settings.init()
 
 from services.api.card_service import CardService, RetrieveCardFailedException
 
