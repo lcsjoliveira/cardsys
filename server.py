@@ -4,7 +4,6 @@ from logging.config import fileConfig
 import uvicorn
 from starlette.applications import Starlette
 import settings
-settings.init()
 from router import Router
 
 fileConfig('config/logging_config.ini')
@@ -22,4 +21,5 @@ def main():
 
 
 if __name__ == '__main__':
+    settings.init()
     main()
