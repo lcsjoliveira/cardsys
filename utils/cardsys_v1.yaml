@@ -171,7 +171,7 @@ definitions:
       type: object
       properties:
           type:
-              description: transaction type C or D
+              description: transaction type c or d
               type: string
           description:
               description: transaction description
@@ -186,7 +186,7 @@ definitions:
               description: transaction date
               type: string
       example:
-        type: D
+        type: d
         description: Compra Débito
         value: 10
         invoice_code: 123
