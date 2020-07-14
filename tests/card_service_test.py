@@ -74,7 +74,7 @@ def test_should_return_a_list_of_card_transactions(request_mock, mock_card_invoi
     customer_cards = card_interface.get_card_transactions(tax_id, card_id, date)
 
     assert customer_cards[0]["value"] == 179.8, "get customer cards isn't working properly"
-    assert customer_cards[0]["type"] == "D", "get customer cards isn't working properly"
+    assert customer_cards[0]["type"] == "d", "get customer cards isn't working properly"
     assert customer_cards[0]["description"] == "COMPRA NO PARCELADO (4/6)", "get customer cards isn't working properly"
     assert customer_cards[0]["invoice_code"] == "NULL", "get customer cards isn't working properly"
     assert customer_cards[0]["date"] == "22/10/2019", "get customer cards isn't working properly"
