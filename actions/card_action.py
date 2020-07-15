@@ -277,7 +277,7 @@ class CardAction:
             customer_card_transactions = card_interface.get_card_transactions(
               tax_id=tax_id,
               card_id=card_id,
-              date=year_and_month
+              year_and_month=year_and_month
             )
 
             LOGGER.debug('Card transactions obtained successfully')
