@@ -1,13 +1,15 @@
 """Module to handler requests to card actions"""
 import logging
 import traceback
+from datetime import datetime
+from dateutil.relativedelta import relativedelta
 
-from services.api.card_service import CardService, RetrieveCardFailedException
 from authlib.authlib import require_authentication
 from utilslib import response_generator
+
+from services.api.card_service import CardService, RetrieveCardFailedException
 from utils.system_messages import CRITICAL_ERROR, \
     PROBLEM_RETRIEVING_CARDS, PROBLEM_RETRIEVING_CARD_TRANSACTIONS, INVALID_DATE_FORMAT
-from datetime import datetime
 
 LOGGER = logging.getLogger('sLogger')
 
@@ -143,6 +145,19 @@ class CardAction:
                 token=account_data["token"]
             )
 
+    @staticmethod
+    def _return_view(view: str):
+        """
+
+        """
+        if view == 'month_year':
+            now = datetime.now()
+            months_and_years = [now.strftime('%m/%Y')]
+            for times in range(1, 12):
+                months_and_years.append(
+                    (now - relativedelta(months=times)).strftime('%m/%Y')
+                )
+            return months_and_years
 
     @require_authentication
     async def get_card_transactions(self, request, account_data):
@@ -255,6 +270,20 @@ class CardAction:
         try:
             LOGGER.debug(f'Retrieving card transactions to account {account_data["account"]["id"]}')
             tax_id = account_data["account"]["tax_id"]
+            view_name = request.query_params["view"]
+            if view_name:
+                view = self._return_view(view_name)
+                data = {}
+                if view:
+                    data = {
+                        'month_year': view
+                    }
+
+                return response_generator.generate(
+                    data=data,
+                    status_code=200,
+                    token=account_data["token"]
+                )
 
             card_interface = CardService()
             card_id = request.path_params['card_id']
@@ -273,11 +302,11 @@ class CardAction:
                     return response_generator.generate({}, [INVALID_DATE_FORMAT],
                                                        422,
                                                        token=account_data["token"])
-            
+
             customer_card_transactions = card_interface.get_card_transactions(
-              tax_id=tax_id,
-              card_id=card_id,
-              year_and_month=year_and_month
+                tax_id=tax_id,
+                card_id=card_id,
+                year_and_month=year_and_month
             )
 
             LOGGER.debug('Card transactions obtained successfully')
@@ -308,5 +337,3 @@ class CardAction:
                 status_code=500,
                 token=account_data["token"]
             )
-
-
