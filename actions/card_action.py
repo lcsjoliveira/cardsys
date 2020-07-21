@@ -167,6 +167,20 @@ class CardAction:
           tags:
             - get card transactions
           operationId: get_card_transactions
+          parameters:
+            - in: path
+              name: card_id
+              type: string
+              required: true
+              description: Card ID
+            - in: query
+              name: date
+              type: string
+              description: Month and year - 02/2019 - MM/YYYY
+            - in: query
+              name: view
+              type: string
+              description: Type of view
           consumes: []
           produces:
             - application/json
