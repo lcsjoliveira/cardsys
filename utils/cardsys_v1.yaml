@@ -75,6 +75,10 @@ paths:
           name: date
           type: string
           description: Month and year - 02/2019 - MM/YYYY
+        - in: query
+          name: view
+          type: string
+          description: Type of view
       consumes: []
       produces:
         - application/json
