@@ -113,7 +113,7 @@ class CardAction:
             customer_cards_retrieved = card_interface.get_customer_cards_by_tax_id(tax_id=tax_id)
 
             LOGGER.debug('Cards obtained successfully, checking DMCard response')
-            if type(customer_cards_retrieved) is not list:
+            if not isinstance(customer_cards_retrieved, list):
                 # TODO: Business definition if fail
                 LOGGER.debug(f'Data returner to check: {customer_cards_retrieved}')
                 customer_cards_retrieved = []
