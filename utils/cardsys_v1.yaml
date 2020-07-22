@@ -153,8 +153,56 @@ paths:
               
               token:
                   type: string
-  
+  '/cards/v1/card_invoice_month_year':
+    get:
+      security:
+        - Bearer: []
+      tags:
+        - search customer cards
+      operationId: get_card_transactions_month_year
+      responses:
+        '200':
+          description: Month and year to show in invoice
+          schema:
+            properties:
+              data:
+                $ref: '#/definitions/month_year'
+              message:
+                items:
+                  type: object
+                type: array
+              notice:
+                items:
+                  type: object
+                type: array
+              token:
+                    type: string
+
+        '500':
+          description: Error on processing request
+          schema:
+            properties:
+              data:
+               example: []
+
+              message:
+                type: array
+                items:
+                  type: object
+                  properties:
+                      code:
+                        type: string
+                      message:
+                        type: string
+                example:
+                    - code: C000
+                      message: Unknown error
 definitions:
+  month_year:
+    type: array
+    items:
+      type: string
+    example: ["06/2020","05/2020","04/2020"]
   message:
     type: array
     items: 

@@ -2,9 +2,9 @@
 import logging
 import traceback
 from datetime import datetime
-from dateutil.relativedelta import relativedelta
 
 from authlib.authlib import require_authentication
+from dateutil.relativedelta import relativedelta
 from utilslib import response_generator
 
 from services.api.card_service import CardService, RetrieveCardFailedException
@@ -146,18 +146,77 @@ class CardAction:
             )
 
     @staticmethod
-    def _return_view(view: str):
+    async def month_year_to_card_invoice(self, request, account_data):
         """
+        '/cards/v1/card_invoice_month_year':
+        get:
+          security:
+            - Bearer: []
+          tags:
+            - search customer cards
+          operationId: get_card_transactions_month_year
+          responses:
+            '200':
+              description: Month and year to show in invoice
+              schema:
+                properties:
+                  data:
+                    example: ["06/2020","05/2020","04/2020"]
+                  message:
+                    items:
+                      type: object
+                    type: array
+                  notice:
+                    items:
+                      type: object
+                    type: array
+                  token:
+                        type: string
 
+            '500':
+              description: Error on processing request
+              schema:
+                properties:
+                  data:
+                   example: []
+                  message:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                          code:
+                            type: string
+                          message:
+                            type: string
+                    example:
+                        - code: C000
+                          message: Unknown error
         """
-        if view == 'month_year':
+        LOGGER.debug('Returning last 12 months to front')
+        try:
             now = datetime.now()
             months_and_years = [now.strftime('%m/%Y')]
             for times in range(1, 12):
                 months_and_years.append(
                     (now - relativedelta(months=times)).strftime('%m/%Y')
                 )
-            return months_and_years
+
+            return response_generator.generate(
+                data=months_and_years,
+                status_code=200,
+                token=account_data["token"]
+            )
+
+        except Exception as exception:
+            LOGGER.debug(traceback.format_exc())
+            LOGGER.critical(exception)
+
+            return response_generator.generate(
+                data=[],
+                message=[CRITICAL_ERROR],
+                status_code=500,
+                token=account_data["token"]
+            )
 
     @require_authentication
     async def get_card_transactions(self, request, account_data):
@@ -177,10 +236,6 @@ class CardAction:
               name: date
               type: string
               description: Month and year - 02/2019 - MM/YYYY
-            - in: query
-              name: view
-              type: string
-              description: Type of view
           consumes: []
           produces:
             - application/json
@@ -284,20 +339,6 @@ class CardAction:
         try:
             LOGGER.debug(f'Retrieving card transactions to account {account_data["account"]["id"]}')
             tax_id = account_data["account"]["tax_id"]
-            view_name = request.query_params["view"]
-            if view_name:
-                view = self._return_view(view_name)
-                data = {}
-                if view:
-                    data = {
-                        'month_year': view
-                    }
-
-                return response_generator.generate(
-                    data=data,
-                    status_code=200,
-                    token=account_data["token"]
-                )
 
             card_interface = CardService()
             card_id = request.path_params['card_id']
