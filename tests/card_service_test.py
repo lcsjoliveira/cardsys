@@ -1,3 +1,4 @@
+from services.api.card_service import CardService, RetrieveCardFailedException
 from unittest.mock import patch
 
 import pytest
@@ -5,36 +6,33 @@ import settings
 from services.api.whitelist_service import WhiteListService
 settings.init()
 
-import settings
-from services.api.card_service import CardService, RetrieveCardFailedException
 
 EMPTY_RESPONSE = {
-  "message": [],
-  "notice": [],
-  "data": []
+    "message": [],
+    "notice": [],
+    "data": []
 }
 
 MOCK_CARD_RESPONSE = [
-        {
-            "card": "6048 **** **** 5777",
-            "better_shop_day": 14,
-            "total_limit": 550.00,
-            "used_limit": 27.89,
-            "company_id": 24,
-            "company_name": "FARMACONDE",
-            "status": "B"
-        },
-        {
-            "card": "6048 **** **** 3800",
-            "better_shop_day": 14,
-            "total_limit": 550.00,
-            "used_limit": 27.89,
-            "company_id": 24,
-            "company_name": "FARMACONDE",
-            "status": "L"
-        }
-    ]
-
+    {
+        "card": "6048 **** **** 5777",
+        "better_shop_day": 14,
+        "total_limit": 550.00,
+        "used_limit": 27.89,
+        "company_id": 24,
+        "company_name": "FARMACONDE",
+        "status": "B"
+    },
+    {
+        "card": "6048 **** **** 3800",
+        "better_shop_day": 14,
+        "total_limit": 550.00,
+        "used_limit": 27.89,
+        "company_id": 24,
+        "company_name": "FARMACONDE",
+        "status": "L"
+    }
+]
 
 
 @pytest.fixture
@@ -127,7 +125,7 @@ def test_none_tax_id_should_raise_was_not_possible_retrieve_card_transactions():
 
 @patch.object(WhiteListService, 'tax_id_in_whitelist')
 @patch.object(CardService, 'complexity_general_request')
-def test_should_return_a_list_of_cards(request_mock, whitelist_mock): # pylint: disable=W0621
+def test_should_return_a_list_of_cards(request_mock, whitelist_mock):  # pylint: disable=W0621
     """
     Test list of cards
     """
@@ -177,12 +175,11 @@ def test_invalid_tax_id_should_raise_was_not_possible_retrieve_cards():
         card_interface.get_customer_cards_by_tax_id(tax_id)
 
 
-
 @patch.object(CardService, 'complexity_general_request')
 @patch.object(WhiteListService, 'tax_id_in_whitelist')
-def test_tax_id_in_whitelist_should_return_a_list_of_cards(request_mock, whitelist_mock): # pylint: disable=W0621
+def test_tax_id_in_whitelist_should_return_a_list_of_cards(request_mock, whitelist_mock):  # pylint: disable=W0621
     """
-    Test list of cards
+    Test if tax id is in whitelist
     """
     request_mock.return_value = mock_card_list_http_call
     whitelist_mock.return_value = True
@@ -195,11 +192,10 @@ def test_tax_id_in_whitelist_should_return_a_list_of_cards(request_mock, whiteli
     assert customer_cards is not EMPTY_RESPONSE
 
 
-
 @patch.object(WhiteListService, 'tax_id_in_whitelist')
-def test_tax_id_not_in_whitelist_should_return_empty_response(whitelist_mock): # pylint: disable=W0621
+def test_tax_id_not_in_whitelist_should_return_empty_response(whitelist_mock):  # pylint: disable=W0621
     """
-    Test list of cards
+    Test if tax id is in whitelist
     """
     whitelist_mock.return_value = False
 

@@ -14,7 +14,6 @@ from utils.system_messages import CRITICAL_ERROR, \
 LOGGER = logging.getLogger('sLogger')
 
 
-
 class CardAction:
     """CardAction has methods to handle HTTP requests to cards actions"""
 

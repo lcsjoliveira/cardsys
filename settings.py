@@ -3,7 +3,7 @@ import os
 import threading
 import traceback
 from starlette.config import Config
-from time import sleep
+import time
 from utilslib.environment_variables import keep_update_variables
 from actions.call_lambda_function import invoke_lambda
 
@@ -14,14 +14,14 @@ SERVICE_PORT = os.environ.get('SERVICE_PORT', default=4000)
 SERVICE_HOST = os.environ.get('SERVICE_HOST', default='0.0.0.0')
 AWS_SSM_URL = os.environ.get('AWS_SSM_URL', default=None)
 TIME_INTERVAL_UPDATE_WHITELIST = 600
-WHITE_LIST_TABLE_NAME = ""
 WHITE_LIST = {}
 
 VARIABLES_NAME = [
     f'{VAR_PATH}/AUTH_URL',
     f'{VAR_PATH}/DM_CARD_API_URL',
     f'{VAR_PATH}/JWE_SECRET_KEY',
-    f'{VAR_PATH}/WHITE_LIST_TABLE_NAME'
+    f'{VAR_PATH}/WHITE_LIST_TABLE_NAME',
+    f'{VAR_PATH}/LAMBDA_ARN'
 ]
 
 
@@ -70,10 +70,13 @@ def load_from_ssm():
     global AUTH_URL
     global DM_CARD_API_URL
     global JWE_SECRET_KEY
+    global WHITE_LIST_TABLE_NAME
+    global LAMBDA_ARN
     AUTH_URL = None
     DM_CARD_API_URL = None
     JWE_SECRET_KEY = None
-    global WHITE_LIST_TABLE_NAME
+    WHITE_LIST_TABLE_NAME = None
+    LAMBDA_ARN = None
 
     process = threading.Thread(
         target=keep_update_variables,
@@ -95,7 +98,7 @@ def load_from_ssm():
         variable_name = variable_name.split('/')[-1]
         LOGGER.info(f'Loading before start {variable_name}')
         while not globals().get(variable_name):
-            sleep(1)
+            time.sleep(1)
             if globals().get(variable_name):
                 break
 
@@ -129,7 +132,7 @@ def start_updater_thread():
 
         WHITE_LIST = invoke_lambda(LAMBDA_ARN, lambda_payload)
 
-        threading.Timer(TIME_INTERVAL_UPDATE_WHITE_LIST, start_updater_thread).start()
-    except Exception as ex:
+        threading.Timer(TIME_INTERVAL_UPDATE_WHITELIST, start_updater_thread).start()
+    except Exception:
         LOGGER.debug(traceback.format_exc())
-        LOGGER.critical(f"error updating white list")
+        LOGGER.critical("error updating white list")

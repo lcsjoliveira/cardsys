@@ -5,11 +5,12 @@ import settings
 
 LOGGER = logging.getLogger('sLogger')
 
+
 def invoke_lambda(lambda_arn: str, payload: dict) -> dict:
     try:
-        lambda_resource = boto3.client('lambda')   
+        lambda_resource = boto3.client('lambda')
         LOGGER.info(f"Calling Lambda function --> arn: {lambda_arn}")
-        
+
         requisition_stream = lambda_resource.invoke(
             FunctionName=lambda_arn,
             InvocationType='RequestResponse',
@@ -17,7 +18,7 @@ def invoke_lambda(lambda_arn: str, payload: dict) -> dict:
         )
 
         response = json.loads(requisition_stream['Payload'].read())
-        LOGGER.info("Lambda function sucessfully executed")  
+        LOGGER.info("Lambda function sucessfully executed")
         return response or {}
 
     except Exception as error:
