@@ -192,7 +192,7 @@ class CardAction:
                         - code: C000
                           message: Unknown error
         """
-        LOGGER.debug('Returning last 12 months to front')
+        LOGGER.debug('Returning last 12 months')
         try:
             now = datetime.now()
             months_and_years = [now.strftime('%m/%Y')]
@@ -202,7 +202,7 @@ class CardAction:
                 )
 
             return response_generator.generate(
-                data=months_and_years,
+                data=months_and_years.reverse(),
                 status_code=200,
                 token=account_data["token"]
             )
