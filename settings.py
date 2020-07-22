@@ -20,7 +20,7 @@ VARIABLES_NAME = [
     f'{VAR_PATH}/AUTH_URL',
     f'{VAR_PATH}/DM_CARD_API_URL',
     f'{VAR_PATH}/JWE_SECRET_KEY',
-    f'{VAR_PATH}/WHITE_LIST_TABLE_NAME',
+    f'{VAR_PATH}/WHITELIST_DYNAMODB_TABLE',
     f'{VAR_PATH}/LAMBDA_ARN'
 ]
 
@@ -75,7 +75,7 @@ def load_from_ssm():
     AUTH_URL = None
     DM_CARD_API_URL = None
     JWE_SECRET_KEY = None
-    WHITE_LIST_TABLE_NAME = None
+    WHITELIST_DYNAMODB_TABLE = None
     LAMBDA_ARN = None
 
     process = threading.Thread(
@@ -111,15 +111,15 @@ def start_updater_thread():
     """start thread to update scammer list within 10 minutes interval
     """
     global WHITE_LIST
-    global WHITE_LIST_TABLE_NAME
+    global WHITELIST_DYNAMODB_TABLE
     global LAMBDA_ARN
 
     try:
-        while not WHITE_LIST_TABLE_NAME:
+        while not WHITELIST_DYNAMODB_TABLE:
             time.sleep(1)
 
         lambda_payload = {
-            "table_name": WHITE_LIST_TABLE_NAME
+            "table_name": WHITELIST_DYNAMODB_TABLE
         }
 
         WHITE_LIST = invoke_lambda(LAMBDA_ARN, lambda_payload)
