@@ -145,7 +145,7 @@ class CardAction:
                 token=account_data["token"]
             )
 
-    @staticmethod
+    @require_authentication
     async def month_year_to_card_invoice(self, request, account_data):
         """
         '/cards/v1/card_invoice_month_year':
