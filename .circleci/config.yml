@@ -1,109 +1,52 @@
-#Python CircleCI 2.0 configuration file
-#
-# Check https://circleci.com/docs/2.0/language-python/ for more details
-#
 version: 2.1
 
 orbs:
   aws-ecr: circleci/aws-ecr@6.5.0
   aws-eks: circleci/aws-eks@0.2.6
 
-defaults: &defaults
+docker: &docker
+  working_directory: ~/card
   docker:
-    # specify the version you desire here
-    # use `-browsers` prefix for selenium tests, e.g. `3.6.1-browsers`
-    - image: 879473356390.dkr.ecr.sa-east-1.amazonaws.com/gypz-python:3.7
-      environment:
-        MONGO_DB_URL: 'mongodb://127.0.0.1:27017/account'
-        ENVIRONMENT: 'development'
-        PIPENV_VENV_IN_PROJECT: true
-
-  working_directory: ~/repo
+    - image: jailsondias/docker-compose:git-awscli
 
 jobs:
-  lint:
-    <<: *defaults
+  base-tests:
+    <<: *docker
     steps:
       - checkout
-      - restore_cache:
-      # Read about caching dependencies: https://circleci.com/docs/2.0/caching/
-          keys:
-            - deps-{{ .Branch }}-{{ checksum "Pipfile" }}
+      - setup_remote_docker
       - run:
-          name: install dependencies
+          name: Build card
           command: |
-            pipenv install --skip-lock --system
-      - save_cache: # cache Python dependencies using checksum of Pipfile as the cache-key
-          key: deps-{{ .Branch }}-{{ checksum "Pipfile" }}
-          paths:
-            - ".venv"
-            - "/usr/local/bin"
-            - "/usr/local/lib/python3.7/site-packages"
+            make update-images
+            make build DEV=false
+            make up ARGS="card" DEV=false UP_RABBIT=false
+
       - run:
-          name: run lint
+          name: Run make fix
           command: |
-            touch ~/repo/__init__.py
-            pylint -j 4 --rcfile=.pylintrc --output-format=colorized ~/repo/ || pylint-exit --error-fail --warn-fail --refactor-fail --convention-fail $?
-            rm -f ~/repo/__init__.py
+            make fix DEV=false
+            if docker-compose -f docker-compose.yml exec card git status | grep -i modified; then
+                echo "Run make fix before continue"
+                exit 1
+            fi
+
+      - run:
+          name: Run lint
+          command: make lint DEV=false
+
+      - run:
+          name: Run coverage
+          command: |
+            make coverage DEV=false
+            docker cp $(docker-compose -f docker-compose.yml ps -q card):/app/cov_html/ /tmp/coverage/
       - store_artifacts:
-          path: /tmp/output.txt
-          destination: pylint-output
-
-  unit-tests:
-    <<: *defaults
-    steps:
-      - checkout
-      - restore_cache:
-      # Read about caching dependencies: https://circleci.com/docs/2.0/caching/
-          keys:
-            - deps-{{ .Branch }}-{{ checksum "Pipfile" }}
-      - run:
-          name: install dependencies
-          command: |
-            pipenv install --skip-lock --system
-      - save_cache: # cache Python dependencies using checksum of Pipfile as the cache-key
-          key: deps-{{ .Branch }}-{{ checksum "Pipfile" }}
-          paths:
-            - ".venv"
-            - "/usr/local/bin"
-            - "/usr/local/lib/python3.7/site-packages"
-      - run:
-          name: run tests
-          command: |
-            mkdir test-reports
-            pytest -vv --durations=10 --junitxml=test-reports/junit.xml tests >> test-reports/output.txt
-      - store_test_results: # Upload test results for display in Test Summary: https://circleci.com/docs/2.0/collect-test-data/
-          path: test-reports
-      - store_artifacts: # Upload test summary for display in Artifacts: https://circleci.com/docs/2.0/artifacts/
-          path: test-reports/output.txt
-          destination: pytest-output
-
-  coverage:
-    <<: *defaults
-    steps:
-      - checkout
-      - restore_cache:
-      # Read about caching dependencies: https://circleci.com/docs/2.0/caching/
-          keys:
-            - deps-{{ .Branch }}-{{ checksum "Pipfile" }}
-      - run:
-          name: install dependencies
-          command: |
-            pipenv install --skip-lock --system
-      - save_cache: # cache Python dependencies using checksum of Pipfile as the cache-key
-          key: deps-{{ .Branch }}-{{ checksum "Pipfile" }}
-          paths:
-            - ".venv"
-            - "/usr/local/bin"
-            - "/usr/local/lib/python3.7/site-packages"
-      - run:
-          name: run coverage
-          command: |
-            mkdir test-reports
-            pytest --cov-report html:cov_html --cov=tests/
-      - store_artifacts: # Upload test summary for display in Artifacts: https://circleci.com/docs/2.0/artifacts/
-          path: cov_html/
+          path: /tmp/coverage
           destination: coverage
+
+      - run:
+          name: Run unit tests
+          command: make test-unit DEV=false
 
   deploy-staging:
     docker:
@@ -121,28 +64,31 @@ jobs:
           name: Executing the Deploy - Staging environment
           command: |
             ssh -A -o "StrictHostKeyChecking no" ${USER}@${DIGITAL_ACCOUNT_HOST} "/bin/bash -c 'cd env_config/staging && git checkout master && git pull && /bin/bash deploy.sh staging card services.info'"
+
 workflows:
-  lint-test-publishImage-deploy:
+  card:
     jobs:
-      - lint:
+      - base-tests:
           context: AWS
-      - unit-tests:
-          context: AWS
+      - deploy-approval:
+          type: approval
           requires:
-            - lint
-      - coverage:
-          context: AWS
-          requires:
-            - lint
-      - aws-ecr/build-and-push-image:
-          requires:
-            - unit-tests
-            - coverage
+            - base-tests
           filters:
             branches:
               only:
                 - develop
                 - master
+                - integration
+      - aws-ecr/build-and-push-image:
+          requires:
+            - deploy-approval
+          filters:
+            branches:
+              only:
+                - develop
+                - master
+                - integration
           context: AWS
           account-url: AWS_ECR_ACCOUNT_URL
           aws-access-key-id: AWS_ACCESS_KEY_ID
@@ -150,27 +96,19 @@ workflows:
           profile-name: ${ECR_BUILD_PROFILE}
           region: AWS_REGION
           repo: "card"
-          tag: "${CIRCLE_SHA1},$(if [ ${CIRCLE_BRANCH} == 'develop' ]; then echo 'staging'; else echo 'latest'; fi)"
-      - deploy-approval:
-          type: approval
+          tag: "${CIRCLE_SHA1},$(if [ ${CIRCLE_BRANCH} == 'master' ]; then echo 'latest'; else echo 'staging'; fi)"
+      - deploy-staging:
           requires:
             - aws-ecr/build-and-push-image
           filters:
             branches:
               only:
                 - develop
-                - master
-      - deploy-staging:
-          requires:
-            - deploy-approval
-          filters:
-            branches:
-              only:
-                - develop
+                - integration
           context: DEPLOY_STAGING
       - aws-eks/update-container-image:
           requires:
-            - deploy-approval
+            - aws-ecr/build-and-push-image
           filters:
             branches:
               only:
