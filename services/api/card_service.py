@@ -72,5 +72,6 @@ class CardService(External):
         except Exception:
             raise RetrieveCardFailedException
 
+
 class RetrieveCardFailedException(Exception):
     """Raised when failed to communicate to card service external API"""

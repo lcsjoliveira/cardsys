@@ -1,13 +1,15 @@
 """Module to handler requests to card actions"""
 import logging
 import traceback
+from datetime import datetime
+
+from authlib.authlib import require_authentication
+from dateutil.relativedelta import relativedelta
+from utilslib import response_generator
 
 from services.api.card_service import CardService, RetrieveCardFailedException
-from authlib.authlib import require_authentication
-from utilslib import response_generator
 from utils.system_messages import CRITICAL_ERROR, \
     PROBLEM_RETRIEVING_CARDS, PROBLEM_RETRIEVING_CARD_TRANSACTIONS, INVALID_DATE_FORMAT
-from datetime import datetime
 
 LOGGER = logging.getLogger('sLogger')
 
@@ -111,7 +113,7 @@ class CardAction:
             customer_cards_retrieved = card_interface.get_customer_cards_by_tax_id(tax_id=tax_id)
 
             LOGGER.debug('Cards obtained successfully, checking DMCard response')
-            if type(customer_cards_retrieved) is not list:
+            if not isinstance(customer_cards_retrieved, list):
                 # TODO: Business definition if fail
                 LOGGER.debug(f'Data returner to check: {customer_cards_retrieved}')
                 customer_cards_retrieved = []
@@ -143,6 +145,78 @@ class CardAction:
                 token=account_data["token"]
             )
 
+    @require_authentication
+    async def month_year_to_card_invoice(self, request, account_data):
+        """
+        '/cards/v1/card_invoice_month_year':
+        get:
+          security:
+            - Bearer: []
+          tags:
+            - search customer cards
+          operationId: get_card_transactions_month_year
+          responses:
+            '200':
+              description: Month and year to show in invoice
+              schema:
+                properties:
+                  data:
+                    example: ["06/2020","05/2020","04/2020"]
+                  message:
+                    items:
+                      type: object
+                    type: array
+                  notice:
+                    items:
+                      type: object
+                    type: array
+                  token:
+                        type: string
+
+            '500':
+              description: Error on processing request
+              schema:
+                properties:
+                  data:
+                   example: []
+                  message:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                          code:
+                            type: string
+                          message:
+                            type: string
+                    example:
+                        - code: C000
+                          message: Unknown error
+        """
+        LOGGER.debug('Returning last 12 months')
+        try:
+            now = datetime.now()
+            months_and_years = [now.strftime('%m/%Y')]
+            for times in range(1, 12):
+                months_and_years.append(
+                    (now - relativedelta(months=times)).strftime('%m/%Y')
+                )
+
+            return response_generator.generate(
+                data=months_and_years.reverse(),
+                status_code=200,
+                token=account_data["token"]
+            )
+
+        except Exception as exception:
+            LOGGER.debug(traceback.format_exc())
+            LOGGER.critical(exception)
+
+            return response_generator.generate(
+                data=[],
+                message=[CRITICAL_ERROR],
+                status_code=500,
+                token=account_data["token"]
+            )
 
     @require_authentication
     async def get_card_transactions(self, request, account_data):
@@ -152,6 +226,16 @@ class CardAction:
           tags:
             - get card transactions
           operationId: get_card_transactions
+          parameters:
+            - in: path
+              name: card_id
+              type: string
+              required: true
+              description: Card ID
+            - in: query
+              name: date
+              type: string
+              description: Month and year - 02/2019 - MM/YYYY
           consumes: []
           produces:
             - application/json
@@ -273,11 +357,11 @@ class CardAction:
                     return response_generator.generate({}, [INVALID_DATE_FORMAT],
                                                        422,
                                                        token=account_data["token"])
-            
+
             customer_card_transactions = card_interface.get_card_transactions(
-              tax_id=tax_id,
-              card_id=card_id,
-              year_and_month=year_and_month
+                tax_id=tax_id,
+                card_id=card_id,
+                year_and_month=year_and_month
             )
 
             LOGGER.debug('Card transactions obtained successfully')
@@ -308,5 +392,3 @@ class CardAction:
                 status_code=500,
                 token=account_data["token"]
             )
-
-
