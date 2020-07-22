@@ -12,6 +12,7 @@ from datetime import datetime
 LOGGER = logging.getLogger('sLogger')
 
 
+
 class CardAction:
     """CardAction has methods to handle HTTP requests to cards actions"""
 

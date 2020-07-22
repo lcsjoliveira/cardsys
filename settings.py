@@ -5,6 +5,7 @@ import traceback
 from starlette.config import Config
 from time import sleep
 from utilslib.environment_variables import keep_update_variables
+from actions.call_lambda_function import invoke_lambda
 
 LOGGER = logging.getLogger('sLogger')
 ENVIRONMENT = os.environ.get('ENVIRONMENT', 'development')
@@ -12,12 +13,15 @@ VAR_PATH = f'/deploy_configs/{ENVIRONMENT}'
 SERVICE_PORT = os.environ.get('SERVICE_PORT', default=4000)
 SERVICE_HOST = os.environ.get('SERVICE_HOST', default='0.0.0.0')
 AWS_SSM_URL = os.environ.get('AWS_SSM_URL', default=None)
-
+TIME_INTERVAL_UPDATE_WHITELIST = 600
+WHITE_LIST_TABLE_NAME = ""
+WHITE_LIST = {}
 
 VARIABLES_NAME = [
     f'{VAR_PATH}/AUTH_URL',
     f'{VAR_PATH}/DM_CARD_API_URL',
     f'{VAR_PATH}/JWE_SECRET_KEY',
+    f'{VAR_PATH}/WHITE_LIST_TABLE_NAME'
 ]
 
 
@@ -69,6 +73,7 @@ def load_from_ssm():
     AUTH_URL = None
     DM_CARD_API_URL = None
     JWE_SECRET_KEY = None
+    global WHITE_LIST_TABLE_NAME
 
     process = threading.Thread(
         target=keep_update_variables,
@@ -78,7 +83,13 @@ def load_from_ssm():
         daemon=True
     )
 
+    whitelist_update = threading.Thread(
+        target=start_updater_thread,
+        daemon=True
+    )
+
     process.start()
+    whitelist_update.start()
 
     for variable_name in VARIABLES_NAME:
         variable_name = variable_name.split('/')[-1]
@@ -99,3 +110,26 @@ class EnvironmentVariableException(Exception):
 
     def __str__(self):
         return f'Environment variable exception {self.message}'
+
+
+def start_updater_thread():
+    """start thread to update scammer list within 10 minutes interval
+    """
+    global WHITE_LIST
+    global WHITE_LIST_TABLE_NAME
+    global LAMBDA_ARN
+
+    try:
+        while not WHITE_LIST_TABLE_NAME:
+            time.sleep(1)
+
+        lambda_payload = {
+            "table_name": WHITE_LIST_TABLE_NAME
+        }
+
+        WHITE_LIST = invoke_lambda(LAMBDA_ARN, lambda_payload)
+
+        threading.Timer(TIME_INTERVAL_UPDATE_WHITE_LIST, start_updater_thread).start()
+    except Exception as ex:
+        LOGGER.debug(traceback.format_exc())
+        LOGGER.critical(f"error updating white list")

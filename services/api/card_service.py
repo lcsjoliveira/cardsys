@@ -2,8 +2,14 @@
 
 from utilslib.base_request import External
 import settings
+from services.api.whitelist_service import WhiteListService
 
 
+EMPTY_RESPONSE = {
+  "message": [],
+  "notice": [],
+  "data": []
+}
 class CardService(External):
     """Class service to external card service"""
 
@@ -21,8 +27,16 @@ class CardService(External):
         """
 
         try:
+            
             if not isinstance(tax_id, str) or not str.isdigit(tax_id):
                 raise RetrieveCardFailedException
+
+            whitelist_service = WhiteListService()
+            tax_id_in_whitelist = whitelist_service.tax_id_in_whitelist(tax_id)
+            
+            if not tax_id_in_whitelist:
+                return EMPTY_RESPONSE
+
             response = self.complexity_general_request(
                 link_target=f'{settings.DM_CARD_API_URL}/associados/{tax_id}/cartoes',
                 http_verb='get'
