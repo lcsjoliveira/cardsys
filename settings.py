@@ -94,14 +94,6 @@ def load_from_ssm():
     process.start()
     whitelist_update.start()
 
-    for variable_name in VARIABLES_NAME:
-        variable_name = variable_name.split('/')[-1]
-        LOGGER.info(f'Loading before start {variable_name}')
-        while not globals().get(variable_name):
-            time.sleep(1)
-            if globals().get(variable_name):
-                break
-
 
 class EnvironmentVariableException(Exception):
     """
