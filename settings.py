@@ -70,7 +70,7 @@ def load_from_ssm():
     global AUTH_URL
     global DM_CARD_API_URL
     global JWE_SECRET_KEY
-    global WHITE_LIST_TABLE_NAME
+    global WHITELIST_DYNAMODB_TABLE
     global LAMBDA_ARN
     AUTH_URL = None
     DM_CARD_API_URL = None
