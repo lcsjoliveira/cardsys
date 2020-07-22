@@ -1,9 +1,11 @@
 from unittest.mock import patch
+
 import pytest
 import settings
 from services.api.whitelist_service import WhiteListService
 settings.init()
 
+import settings
 from services.api.card_service import CardService, RetrieveCardFailedException
 
 EMPTY_RESPONSE = {
@@ -41,7 +43,7 @@ def mock_card_invoice_http_call():
     Mock dmcard api request with card transactions
     """
     return {
-        "lancamentos":[
+        "lancamentos": [
             {
                 "dataLancamento": "22/10/2019",
                 "descricao": "COMPRA NO PARCELADO (4/6)",
@@ -87,8 +89,9 @@ def mock_card_list_http_call():
         }
     ]
 
+
 @patch.object(CardService, 'complexity_general_request')
-def test_should_return_a_list_of_card_transactions(request_mock, mock_card_invoice_http_call): # pylint: disable=W0621
+def test_should_return_a_list_of_card_transactions(request_mock, mock_card_invoice_http_call):  # pylint: disable=W0621
     """
     Test list of card transactions
     """
