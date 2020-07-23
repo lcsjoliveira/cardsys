@@ -6,6 +6,9 @@ __pycache__/
 # C extensions
 *.so
 
+#vscode
+.vscode
+
 # Distribution / packaging
 .Python
 build/
@@ -91,20 +94,14 @@ ipython_config.py
 #   install all needed dependencies.
 Pipfile.lock
 
-# PEP 582; used by e.g. github.com/David-OConnor/pyflow
-__pypackages__/
-
-# Celery stuff
+# celery beat schedule file
 celerybeat-schedule
-celerybeat.pid
 
 # SageMath parsed files
 *.sage.py
 
 # Environments
-.env
 .venv
-env/
 venv/
 ENV/
 env.bak/
@@ -127,10 +124,10 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
-Pipfile.lock
 
-# vscode 
-.vscode
-
-# pycharm
+#logs folder
+logs
 .idea
+
+process.yml
+cov_html

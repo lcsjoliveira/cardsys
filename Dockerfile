@@ -1,9 +1,11 @@
 FROM 879473356390.dkr.ecr.sa-east-1.amazonaws.com/gypz-python:3.7
-LABEL maintainer="Mateus Souza <mateus.souza@dmcard.com.br>"
+LABEL maintainer="Jailson Dias <jailson.dias@dmcard.com.br>"
 
-COPY . /app
 WORKDIR /app
+COPY Pipfile ./
 
 RUN pipenv install --skip-lock --system
+
+COPY . .
 
 ENTRYPOINT python server.py

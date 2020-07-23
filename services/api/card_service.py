@@ -61,7 +61,7 @@ class CardService(External):
 
             for transaction in transactions:
                 parsed_response.append({
-                    "type": transaction.get("tipoLancamento"),
+                    "type": transaction.get("tipoLancamento").lower(),
                     "description": transaction.get("descricao"),
                     "value": transaction.get("valor"),
                     "invoice_code": transaction.get("codigoFatura"),
@@ -71,6 +71,7 @@ class CardService(External):
             return parsed_response
         except Exception:
             raise RetrieveCardFailedException
+
 
 class RetrieveCardFailedException(Exception):
     """Raised when failed to communicate to card service external API"""
