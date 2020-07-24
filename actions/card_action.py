@@ -346,8 +346,8 @@ class CardAction:
             year_and_month = datetime.now()
             year_and_month = year_and_month.strftime("%Y%m")
 
-            if "date" in request.query_params:
-                year_and_month = request.query_params["date"]
+            if "month" in request.query_params:
+                year_and_month = request.query_params["month"]
                 try:
                     year_and_month = datetime.strptime(year_and_month, '%m/%Y')
                     year_and_month = year_and_month.strftime("%Y%m")

@@ -72,7 +72,7 @@ paths:
           required: true
           description: Card ID
         - in: query
-          name: date
+          name: month
           type: string
           description: Month and year - 02/2019 - MM/YYYY
         - in: query
