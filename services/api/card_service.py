@@ -5,9 +5,6 @@ import settings
 from services.api.whitelist_service import WhiteListService
 
 
-EMPTY_RESPONSE = []
-
-
 class CardService(External):
     """Class service to external card service"""
 
@@ -32,7 +29,7 @@ class CardService(External):
             tax_id_in_whitelist = whitelist_service.tax_id_in_whitelist(tax_id)
 
             if not tax_id_in_whitelist:
-                return EMPTY_RESPONSE
+                return []
 
             response = self.complexity_general_request(
                 link_target=f'{settings.DM_CARD_API_URL}/associados/{tax_id}/cartoes',
