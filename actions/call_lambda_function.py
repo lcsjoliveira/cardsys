@@ -18,7 +18,7 @@ def invoke_lambda(lambda_arn: str, payload: dict) -> dict:
         )
 
         response = json.loads(requisition_stream['Payload'].read())
-        LOGGER.info("Lambda function sucessfully executed")
+        LOGGER.debug("Lambda function sucessfully executed")
 
         if not response:
             return []
@@ -26,5 +26,6 @@ def invoke_lambda(lambda_arn: str, payload: dict) -> dict:
         return response.get("data")
 
     except Exception as error:
-        LOGGER.critical(f"Failed to call Lambda function --> arn: {lambda_arn} with exception {format(error)}")
-        return {}
+        LOGGER.critical(
+            f"Failed to call Lambda function --> arn: {lambda_arn} with exception: {traceback.format_exc()}")
+        return []
