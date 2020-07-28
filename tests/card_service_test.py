@@ -196,7 +196,6 @@ def test_tax_id_not_in_whitelist_should_return_empty_response(whitelist_mock):  
 
     tax_id = "42623529515"
     card_interface = CardService()
-    print('teste')
     customer_cards = card_interface.get_customer_cards_by_tax_id(tax_id)
 
     assert customer_cards == EMPTY_RESPONSE
