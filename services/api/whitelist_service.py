@@ -16,9 +16,6 @@ class WhiteListService:
         Returns:
             bool: True if is in whitelist, False if is not
         """
-        if not WHITE_LIST:
-            return False
-
         if WHITE_LIST:
             for whitelist_tax_id in WHITE_LIST:
                 if tax_id == whitelist_tax_id['tax_id']:
