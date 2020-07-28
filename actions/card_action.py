@@ -200,9 +200,9 @@ class CardAction:
                 months_and_years.append(
                     (now - relativedelta(months=times)).strftime('%m/%Y')
                 )
-
+            months_and_years.reverse()
             return response_generator.generate(
-                data=months_and_years.reverse(),
+                data=months_and_years,
                 status_code=200,
                 token=account_data["token"]
             )
