@@ -184,6 +184,7 @@ def test_tax_id_in_whitelist_should_return_a_list_of_cards(whitelist_mock, reque
 
     assert customer_cards == MOCK_CARD_RESPONSE
 
+
 @patch.object(WhiteListService, 'tax_id_in_whitelist')
 def test_tax_id_not_in_whitelist_should_return_empty_response(whitelist_mock):  # pylint: disable=W0621
     """
