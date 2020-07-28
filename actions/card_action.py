@@ -200,9 +200,9 @@ class CardAction:
                 months_and_years.append(
                     (now - relativedelta(months=times)).strftime('%m/%Y')
                 )
-
+            months_and_years.reverse()
             return response_generator.generate(
-                data=months_and_years.reverse(),
+                data=months_and_years,
                 status_code=200,
                 token=account_data["token"]
             )
@@ -346,8 +346,8 @@ class CardAction:
             year_and_month = datetime.now()
             year_and_month = year_and_month.strftime("%Y%m")
 
-            if "date" in request.query_params:
-                year_and_month = request.query_params["date"]
+            if "month" in request.query_params:
+                year_and_month = request.query_params["month"]
                 try:
                     year_and_month = datetime.strptime(year_and_month, '%m/%Y')
                     year_and_month = year_and_month.strftime("%Y%m")
