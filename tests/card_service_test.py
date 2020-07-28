@@ -6,12 +6,7 @@ import settings
 from services.api.whitelist_service import WhiteListService
 settings.init()
 
-
-EMPTY_RESPONSE = {
-    "message": [],
-    "notice": [],
-    "data": []
-}
+EMPTY_RESPONSE = []
 
 MOCK_CARD_RESPONSE = [
     {
@@ -188,7 +183,7 @@ def test_tax_id_in_whitelist_should_return_a_list_of_cards(request_mock, whiteli
     card_interface = CardService()
 
     customer_cards = card_interface.get_customer_cards_by_tax_id(tax_id)
-    print(f"teste q funciona: {customer_cards}")
+
     assert customer_cards is not EMPTY_RESPONSE
 
 
@@ -199,15 +194,9 @@ def test_tax_id_not_in_whitelist_should_return_empty_response(whitelist_mock):  
     """
     whitelist_mock.return_value = False
 
-    empty_response = {
-        "message": [],
-        "notice": [],
-        "data": []
-    }
-
     tax_id = "42623529515"
     card_interface = CardService()
-
+    print('teste')
     customer_cards = card_interface.get_customer_cards_by_tax_id(tax_id)
 
-    assert customer_cards == empty_response
+    assert customer_cards == EMPTY_RESPONSE

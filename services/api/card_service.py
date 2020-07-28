@@ -5,11 +5,7 @@ import settings
 from services.api.whitelist_service import WhiteListService
 
 
-EMPTY_RESPONSE = {
-    "message": [],
-    "notice": [],
-    "data": []
-}
+EMPTY_RESPONSE = []
 
 
 class CardService(External):
@@ -29,7 +25,6 @@ class CardService(External):
         """
 
         try:
-
             if not isinstance(tax_id, str) or not str.isdigit(tax_id):
                 raise RetrieveCardFailedException
 

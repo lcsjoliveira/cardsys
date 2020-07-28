@@ -5,7 +5,6 @@ import settings
 
 LOGGER = logging.getLogger('sLogger')
 
-
 def invoke_lambda(lambda_arn: str, payload: dict) -> dict:
     try:
         lambda_resource = boto3.client('lambda')
@@ -19,7 +18,11 @@ def invoke_lambda(lambda_arn: str, payload: dict) -> dict:
 
         response = json.loads(requisition_stream['Payload'].read())
         LOGGER.info("Lambda function sucessfully executed")
-        return response or {}
+
+        if not response:
+            return []
+
+        return response.get("data")
 
     except Exception as error:
         LOGGER.critical(f"Failed to call Lambda function --> arn: {lambda_arn} with exception {format(error)}")
