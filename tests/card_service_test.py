@@ -170,11 +170,11 @@ def test_invalid_tax_id_should_raise_was_not_possible_retrieve_cards():
 
 @patch.object(CardService, 'complexity_general_request')
 @patch.object(WhiteListService, 'tax_id_in_whitelist')
-def test_tax_id_in_whitelist_should_return_a_list_of_cards(request_mock, whitelist_mock):  # pylint: disable=W0621
+def test_tax_id_in_whitelist_should_return_a_list_of_cards(whitelist_mock, request_mock):  # pylint: disable=W0621
     """
     Test if tax id is in whitelist
     """
-    request_mock.return_value = mock_card_list_http_call
+    request_mock.return_value = MOCK_CARD_RESPONSE
     whitelist_mock.return_value = True
 
     tax_id = "42623529515"
@@ -182,8 +182,7 @@ def test_tax_id_in_whitelist_should_return_a_list_of_cards(request_mock, whiteli
 
     customer_cards = card_interface.get_customer_cards_by_tax_id(tax_id)
 
-    assert customer_cards is not []
-
+    assert customer_cards == MOCK_CARD_RESPONSE
 
 @patch.object(WhiteListService, 'tax_id_in_whitelist')
 def test_tax_id_not_in_whitelist_should_return_empty_response(whitelist_mock):  # pylint: disable=W0621
