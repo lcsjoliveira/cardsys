@@ -5,6 +5,7 @@ import settings
 
 LOGGER = logging.getLogger('sLogger')
 
+
 def invoke_lambda(lambda_arn: str, payload: dict) -> dict:
     try:
         lambda_resource = boto3.client('lambda')
