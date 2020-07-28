@@ -60,12 +60,16 @@ class CardService(External):
             parsed_response = []
 
             for transaction in transactions:
+                transaction_date = transaction.get("dataLancamento")
+                if transaction_date == 'NULL':
+                    continue
+
                 parsed_response.append({
                     "type": transaction.get("tipoLancamento").lower(),
                     "description": transaction.get("descricao"),
                     "value": transaction.get("valor"),
                     "invoice_code": transaction.get("codigoFatura"),
-                    "date": transaction.get("dataLancamento")
+                    "date": transaction_date
                 })
 
             return parsed_response

@@ -3,6 +3,14 @@ All notable changes to CardSys project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Release [0.4.2] - 2020-07-28
+### Fixed
+- Returning none in months to card invoice [Allan Santos](https://github.com/allsou)
+
+## Release [0.4.1] - 2020-07-24
+### Fixed
+- Remove transactions with NULL date [Hugo Silva](https://github.com/hugoferreiras)
+
 ## Release [0.4.0] - 2020-07-21
 ### Add
 - New endpoint to return month and year [Allan Santos](https://github.com/allsou)
