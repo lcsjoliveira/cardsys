@@ -28,8 +28,8 @@ class CardService(External):
             whitelist_service = WhiteListService()
             tax_id_in_whitelist = whitelist_service.tax_id_in_whitelist(tax_id)
 
-            if not tax_id_in_whitelist:
-                return []
+            #if not tax_id_in_whitelist:
+            #    return []
 
             response = self.complexity_general_request(
                 link_target=f'{settings.DM_CARD_API_URL}/associados/{tax_id}/cartoes',
