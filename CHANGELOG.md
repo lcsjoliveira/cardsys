@@ -3,8 +3,12 @@ All notable changes to CardSys project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Release [0.5.1] - 2020-07-30
+### Fixed
+- Check whitelist to return card list [Mateus Souza](https://github.com/mateusmsouza)
 
-## Release [0.4.1] - 2020-07-22
+
+## Release [0.5.0] - 2020-07-22
 ### Add
 - Check whitelist to return card list [Marcio Leite](https://github.com/Marcio-Leite)
 
