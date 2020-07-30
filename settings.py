@@ -14,7 +14,6 @@ SERVICE_PORT = os.environ.get('SERVICE_PORT', default=4000)
 SERVICE_HOST = os.environ.get('SERVICE_HOST', default='0.0.0.0')
 AWS_SSM_URL = os.environ.get('AWS_SSM_URL', default=None)
 TIME_INTERVAL_UPDATE_WHITELIST = 600
-WHITE_LIST = {}
 
 VARIABLES_NAME = [
     f'{VAR_PATH}/AUTH_URL',
