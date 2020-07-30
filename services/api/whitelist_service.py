@@ -3,6 +3,7 @@ import logging
 
 LOGGER = logging.getLogger('sLogger')
 
+
 class WhiteListService:
     """
     Service to act on whitelist
