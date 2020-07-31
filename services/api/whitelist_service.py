@@ -19,7 +19,7 @@ class WhiteListService:
         Returns:
             bool: True if is in whitelist, False if is not
         """
-        LOGGER.debug("checking tax id is in whitelist")
+        LOGGER.debug("checking if tax id is in whitelist")
 
         for whitelist_tax_id in settings.WHITE_LIST:
             if tax_id == whitelist_tax_id['tax_id']:
