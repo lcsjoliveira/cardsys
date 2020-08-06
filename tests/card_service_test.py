@@ -1,4 +1,4 @@
-from services.api.card_service import CardService, RetrieveCardFailedException
+from services.api.card_service import CardService, RetrieveCardFailedException, InvalidCardNumberException
 from unittest.mock import patch
 
 import pytest
@@ -113,6 +113,32 @@ def test_none_tax_id_should_raise_was_not_possible_retrieve_card_transactions():
     card_interface = CardService()
 
     with pytest.raises(RetrieveCardFailedException):
+        card_interface.get_card_transactions(tax_id, card_id, date)
+
+
+def test_non_digit_card_id_should_raise_invalid_card_number():
+    """
+    Test if a card id has letters
+    """
+    tax_id = "42623529515"
+    card_id = "01f48"
+    date = "202001"
+    card_interface = CardService()
+
+    with pytest.raises(InvalidCardNumberException):
+        card_interface.get_card_transactions(tax_id, card_id, date)
+
+
+def test_more_digits_card_id_should_raise_invalid_card_number():
+    """
+    Test if a card id has wrong size
+    """
+    tax_id = "42623529515"
+    card_id = "44342"
+    date = "202001"
+    card_interface = CardService()
+
+    with pytest.raises(InvalidCardNumberException):
         card_interface.get_card_transactions(tax_id, card_id, date)
 
 
