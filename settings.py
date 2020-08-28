@@ -1,12 +1,16 @@
+""" Env vars and process management"""
 import logging
 import os
 import threading
-import traceback
-from starlette.config import Config
 import time
+import traceback
+
+from starlette.config import Config
 from utilslib.environment_variables import keep_update_variables
+
 from actions.call_lambda_function import invoke_lambda
 
+# Fixed vars
 LOGGER = logging.getLogger('sLogger')
 ENVIRONMENT = os.environ.get('ENVIRONMENT', 'development')
 VAR_PATH = f'/deploy_configs/{ENVIRONMENT}'
@@ -15,6 +19,7 @@ SERVICE_HOST = os.environ.get('SERVICE_HOST', default='0.0.0.0')
 AWS_SSM_URL = os.environ.get('AWS_SSM_URL', default=None)
 TIME_INTERVAL_UPDATE_WHITELIST = 600
 
+# Dynamic vars
 VARIABLES_NAME = [
     f'{VAR_PATH}/AUTH_URL',
     f'{VAR_PATH}/DM_CARD_API_URL',
@@ -22,6 +27,7 @@ VARIABLES_NAME = [
     f'{VAR_PATH}/WHITELIST_DYNAMODB_TABLE',
     f'{VAR_PATH}/LAMBDA_ARN'
 ]
+DM_CARD_API_URL = None
 
 
 def init():

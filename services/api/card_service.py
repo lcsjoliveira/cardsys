@@ -1,6 +1,7 @@
 """Module representation to external card service"""
 
 from utilslib.base_request import External
+
 import settings
 from services.api.whitelist_service import WhiteListService
 
