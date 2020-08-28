@@ -1,7 +1,8 @@
 import json
-import boto3
 import logging
 import traceback
+
+import boto3
 
 LOGGER = logging.getLogger('sLogger')
 
@@ -25,7 +26,7 @@ def invoke_lambda(lambda_arn: str, payload: dict) -> dict:
 
         return response.get("data")
 
-    except Exception as error:
+    except Exception:
         LOGGER.critical(
             f"Failed to call Lambda function --> arn: {lambda_arn} with exception: {traceback.format_exc()}")
         return []

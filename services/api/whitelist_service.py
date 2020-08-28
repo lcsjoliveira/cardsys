@@ -1,5 +1,6 @@
-import settings
 import logging
+
+import settings
 
 LOGGER = logging.getLogger('sLogger')
 
@@ -9,7 +10,8 @@ class WhiteListService:
     Service to act on whitelist
     """
 
-    def tax_id_in_whitelist(self, tax_id: str) -> bool:
+    @staticmethod
+    def tax_id_in_whitelist(tax_id: str) -> bool:
         """
         Verify if tax_id is in whitelist
 
