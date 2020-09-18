@@ -49,21 +49,43 @@ jobs:
           command: make test-unit DEV=false
 
   deploy-staging:
-    docker:
-      - image: docker:17.05.0-ce-git
+    <<: *docker
     steps:
       - add_ssh_keys:
           fingerprints:
             - "e0:5b:96:1d:ca:67:b7:10:c5:24:a9:30:8b:86:a8:a6"
-      - setup_remote_docker
       - run:
           name: Add the keys to keys to the know hosts
           command: |
             ssh-keyscan -H ${DIGITAL_ACCOUNT_HOST} >> /root/.ssh/know_hosts
       - run:
+          name: Configure AWS Access Key ID
+          command: |
+            aws configure set aws_access_key_id \
+            $AWS_ACCESS_KEY_ID \
+            --profile default
+      - run:
+          name: Configure AWS Secret Access Key
+          command: |
+            aws configure set aws_secret_access_key \
+            $AWS_SECRET_ACCESS_KEY \
+            --profile default
+      - run:
+          name: Configure AWS Default Region
+          command: |
+            aws configure set default.region $AWS_DEFAULT_REGION \
+            --profile default            
+      - run:
+          name: Install cURL
+          command: |
+            apk add curl
+      - run:
           name: Executing the Deploy - Staging environment
           command: |
-            ssh -A -o "StrictHostKeyChecking no" ${USER}@${DIGITAL_ACCOUNT_HOST} "/bin/bash -c 'cd env_config/staging && git checkout master && /bin/bash deploy.sh staging card services.info'"
+            host_ip=$(curl https://checkip.amazonaws.com)
+            aws ec2 authorize-security-group-ingress --group-name digital-account --protocol tcp --port 22 --cidr "$host_ip/32"
+            ssh -A -o "StrictHostKeyChecking no" ${USER}@${DIGITAL_ACCOUNT_HOST} "/bin/bash -c 'cd env_config && git checkout master && bash deploy.sh card staging'"
+            aws ec2 revoke-security-group-ingress --group-name digital-account --protocol tcp --port 22 --cidr "$host_ip/32"
 
 workflows:
   card:
