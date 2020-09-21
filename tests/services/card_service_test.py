@@ -3,7 +3,6 @@ import unittest
 import pytest
 
 from services.api.card_service import CardService, RetrieveCardFailedException, InvalidCardNumberException
-from services.api.whitelist_service import WhiteListService
 from tests.fixtures import card_service_fixture
 
 
