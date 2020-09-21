@@ -33,7 +33,7 @@ jobs:
 
       - run:
           name: Run lint
-          command: make lint DEV=false
+          command: make lint SAFE_LINT=false DEV=false
 
       - run:
           name: Run coverage
