@@ -55,10 +55,6 @@ jobs:
           fingerprints:
             - "e0:5b:96:1d:ca:67:b7:10:c5:24:a9:30:8b:86:a8:a6"
       - run:
-          name: Add the keys to keys to the know hosts
-          command: |
-            ssh-keyscan -H ${DIGITAL_ACCOUNT_HOST} >> /root/.ssh/know_hosts
-      - run:
           name: Configure AWS Access Key ID
           command: |
             aws configure set aws_access_key_id \
