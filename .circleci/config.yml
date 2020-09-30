@@ -69,6 +69,14 @@ jobs:
           name: Run unit tests
           command: make test-unit DEV=false
 
+  pending-approval-notification:
+    <<: *docker
+    steps:
+      - slack/approval:
+          channel: "#pending-approval"
+          message: "A workflow in <$CIRCLE_BUILD_URL|CircleCI> is awaiting your approval!\n*Author:* $CIRCLE_USERNAME@<https://github.com/$CIRCLE_PROJECT_USERNAME/$CIRCLE_PROJECT_REPONAME/tree/$CIRCLE_BRANCH|$CIRCLE_PROJECT_USERNAME/$CIRCLE_PROJECT_REPONAME($CIRCLE_BRANCH)>"
+          mentions: "$(jq -r .$CIRCLE_USERNAME /var/lib/gh-slack.json)"  
+  
   deploy-staging:
     <<: *docker
     steps:
@@ -110,13 +118,12 @@ workflows:
       - base-tests:
           <<: *slack-fail-post-step
           context: AWS
-      - slack/approval-notification:
-          channel: "#pending-approval"
-          message: "A workflow in <$CIRCLE_BUILD_URL|CircleCI> is awaiting your approval!\n*Author:* $CIRCLE_USERNAME@<https://github.com/$CIRCLE_PROJECT_USERNAME/$CIRCLE_PROJECT_REPONAME/tree/$CIRCLE_BRANCH|$CIRCLE_PROJECT_USERNAME/$CIRCLE_PROJECT_REPONAME($CIRCLE_BRANCH)>"
+      - pending-approval-notification:
           requires:
               - base-tests
           filters:
             <<: *filter_branch
+          context: AWS_EKS
       - deploy-approval:
           <<: *slack-fail-post-step
           type: approval
