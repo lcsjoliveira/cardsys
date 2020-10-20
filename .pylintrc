@@ -107,8 +107,6 @@ enable=bad-str-strip-call,
        singleton-comparison,
        invalid-name,
        empty-docstring,
-       missing-function-docstring,
-       missing-class-docstring,
        too-few-public-methods
 
 [REPORTS]
