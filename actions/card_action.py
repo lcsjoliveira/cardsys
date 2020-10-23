@@ -195,10 +195,11 @@ class CardAction:
         LOGGER.debug('Returning last 12 months')
         try:
             now = datetime.now()
-            months_and_years = [now.strftime('%m/%Y')]
+            next_month = now + relativedelta(months=1)
+            months_and_years = [next_month.strftime('%m/%Y')]
             for times in range(1, 12):
                 months_and_years.append(
-                    (now - relativedelta(months=times)).strftime('%m/%Y')
+                    (next_month - relativedelta(months=times)).strftime('%m/%Y')
                 )
             months_and_years.reverse()
             return response_generator.generate(
