@@ -7,9 +7,9 @@ from authlib.authlib import require_authentication
 from dateutil.relativedelta import relativedelta
 from utilslib import response_generator
 
-from services.api.card_service import CardService, RetrieveCardFailedException
+from services.api.card_service import CardService, RetrieveCardFailedException, InvalidCardNumberException
 from utils.system_messages import CRITICAL_ERROR, \
-    PROBLEM_RETRIEVING_CARDS, PROBLEM_RETRIEVING_CARD_TRANSACTIONS, INVALID_DATE_FORMAT
+    PROBLEM_RETRIEVING_CARDS, PROBLEM_RETRIEVING_CARD_TRANSACTIONS, INVALID_DATE_FORMAT, INVALID_CARD_NUMBER
 
 LOGGER = logging.getLogger('sLogger')
 
@@ -195,10 +195,11 @@ class CardAction:
         LOGGER.debug('Returning last 12 months')
         try:
             now = datetime.now()
-            months_and_years = [now.strftime('%m/%Y')]
+            next_month = now + relativedelta(months=1)
+            months_and_years = [next_month.strftime('%m/%Y')]
             for times in range(1, 12):
                 months_and_years.append(
-                    (now - relativedelta(months=times)).strftime('%m/%Y')
+                    (next_month - relativedelta(months=times)).strftime('%m/%Y')
                 )
             months_and_years.reverse()
             return response_generator.generate(
@@ -379,6 +380,16 @@ class CardAction:
                 data=[],
                 message=[PROBLEM_RETRIEVING_CARD_TRANSACTIONS],
                 status_code=500,
+                token=account_data["token"]
+            )
+
+        except InvalidCardNumberException:
+            LOGGER.debug('Invalid card number informed')
+
+            return response_generator.generate(
+                data=[],
+                message=[INVALID_CARD_NUMBER],
+                status_code=400,
                 token=account_data["token"]
             )
 

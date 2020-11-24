@@ -3,6 +3,22 @@ All notable changes to CardSys project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+
+## Release [0.6.1] - 2020-10-22
+### Fixed
+- Get next month for card invoice [Marcio Leite](https://github.com/Marcio-Leite)
+
+
+## Release [0.6.0] - 2020-08-28
+### Changed
+- Refactor unit tests [Allan Santos](https://github.com/allsou)
+
+
+## Release [0.5.2] - 2020-08-06
+### Fixed
+- Validate informed card number [Marcio Leite](https://github.com/Marcio-Leite)
+
+
 ## Release [0.5.1] - 2020-07-30
 ### Fixed
 - Check whitelist to return card list [Mateus Souza](https://github.com/mateusmsouza)
@@ -17,13 +33,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Fixed
 - Returning none in months to card invoice [Allan Santos](https://github.com/allsou)
 
+
 ## Release [0.4.1] - 2020-07-24
 ### Fixed
 - Remove transactions with NULL date [Hugo Silva](https://github.com/hugoferreiras)
 
+
 ## Release [0.4.0] - 2020-07-21
 ### Add
 - New endpoint to return month and year [Allan Santos](https://github.com/allsou)
+
 
 ## Release [0.3.2] - 2020-07-15
 ### Fixed
@@ -53,6 +72,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ## Release [0.1.0] - 2020-04-14
 ### Added
 - Docker compose to test [Jailson Dias](https://github.com/jailson-dias)
+
 
 ### Changed
 - pylint verificatons [Jailson Dias](https://github.com/jailson-dias)

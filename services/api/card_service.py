@@ -1,6 +1,7 @@
 """Module representation to external card service"""
 
 from utilslib.base_request import External
+
 import settings
 from services.api.whitelist_service import WhiteListService
 
@@ -50,12 +51,15 @@ class CardService(External):
 
         Raises:
             RetrieveCardFailedException: raise if external call fails or tax_id retrieved from token is invalid
-
+            InvalidCardNumberException: raise if a card id with more digits or with letters is informed
         Returns:
             list -- list of transactions
         """
 
         try:
+            if (not card_id.isdigit()) or (len(card_id) != 4):
+                raise InvalidCardNumberException()
+
             dm_card_api_url = settings.DM_CARD_API_URL
             link_target = f'{dm_card_api_url}/associados/{tax_id}/cartoes/{card_id}/fatura?data={year_and_month}'
             response = self.complexity_general_request(
@@ -81,9 +85,15 @@ class CardService(External):
                 })
 
             return parsed_response
+        except InvalidCardNumberException:
+            raise InvalidCardNumberException
         except Exception:
             raise RetrieveCardFailedException
 
 
 class RetrieveCardFailedException(Exception):
     """Raised when failed to communicate to card service external API"""
+
+
+class InvalidCardNumberException(Exception):
+    """Raised when payload has a invalid card number"""
