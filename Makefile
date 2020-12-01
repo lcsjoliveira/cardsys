@@ -10,6 +10,7 @@ CARD_DEV=-f docker-compose.dev.yml
 DEV=true
 DATABASE=transactions
 COLLECTION=transactions
+VERSION=3.7
 
 stop:
 	docker stop $$(docker ps -q) || true
@@ -23,7 +24,7 @@ remove-containers: stop-containers
 update-images:
 	docker login -u AWS -p $$(aws ecr get-login-password) 879473356390.dkr.ecr.sa-east-1.amazonaws.com || \
 		$$(aws ecr get-login --no-include-email) || true
-	docker pull 879473356390.dkr.ecr.sa-east-1.amazonaws.com/gypz-python:3.7
+	docker pull 879473356390.dkr.ecr.sa-east-1.amazonaws.com/gypz-python:$(VERSION)
 	docker pull 879473356390.dkr.ecr.sa-east-1.amazonaws.com/gypz-mock:$(ENVIRONMENT_TAG)
 ifdef tests
 	docker pull 879473356390.dkr.ecr.sa-east-1.amazonaws.com/account:$(ENVIRONMENT_TAG)
@@ -32,7 +33,7 @@ ifdef tests
 endif
 
 build:
-	$(CARD) $(shell $(DEV) && echo $(CARD_DEV)) build
+	$(CARD) $(shell $(DEV) && echo $(CARD_DEV)) build --build-arg VERSION=$(VERSION)
 
 up:
 	$(CARD) up -d mock $(shell $(UP_RABBIT) && echo "rabbit-mq")
