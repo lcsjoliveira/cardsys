@@ -3,8 +3,8 @@ import logging
 import os
 import threading
 import time
-import traceback
 
+import traceback
 from starlette.config import Config
 from utilslib.environment_variables import keep_update_variables
 
@@ -126,8 +126,13 @@ def start_updater_thread():
         lambda_payload = {
             "table_name": WHITELIST_DYNAMODB_TABLE
         }
-
-        WHITE_LIST = invoke_lambda(LAMBDA_ARN, lambda_payload)
+        if ENVIRONMENT == 'staging':
+            WHITE_LIST = [
+                {'tax_id': '00135294800'}, {'tax_id': '00493721819'}, {'tax_id': '00755275888'},
+                {'tax_id': '00774404639'}, {'tax_id': '09510554022'}, {'tax_id': '70692544070'}
+            ]
+        else:
+            WHITE_LIST = invoke_lambda(LAMBDA_ARN, lambda_payload)
 
         threading.Timer(TIME_INTERVAL_UPDATE_WHITELIST, start_updater_thread).start()
     except Exception:
