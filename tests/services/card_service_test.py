@@ -79,10 +79,6 @@ class CardServiceTest(unittest.TestCase):
         """
         Test list of cards
         """
-        whitelist_mock = self.mocker.patch(
-            'services.api.whitelist_service.WhiteListService.tax_id_in_whitelist',
-            return_value=True
-        )
         card_mock = self.mocker.patch(
             'utilslib.base_request.External.complexity_general_request',
             return_value=card_service_fixture.mock_card_response()
@@ -107,7 +103,6 @@ class CardServiceTest(unittest.TestCase):
         assert customer_cards[1]["company_id"] == 24, "get customer cards isn't working properly"
         assert customer_cards[1]["company_name"] == "FARMACONDE", "get customer cards isn't working properly"
         assert customer_cards[1]["status"] == "L", "get customer cards isn't working properly"
-        whitelist_mock.assert_called()
         card_mock.assert_called()
 
     def test_none_tax_id_should_raise_was_not_possible_retrieve_cards(self):
@@ -129,41 +124,3 @@ class CardServiceTest(unittest.TestCase):
 
         with self.assertRaises(RetrieveCardFailedException):
             card_interface.get_customer_cards_by_tax_id(tax_id)
-
-    def test_tax_id_in_whitelist_should_return_a_list_of_cards(self):
-        """
-        Test if tax id is in whitelist
-        """
-        card_mock = self.mocker.patch(
-            'utilslib.base_request.External.complexity_general_request',
-            return_value=card_service_fixture.mock_card_response()
-        )
-        whitelist_mock = self.mocker.patch(
-            'services.api.whitelist_service.WhiteListService.tax_id_in_whitelist',
-            return_value=True
-        )
-
-        tax_id = "42623529515"
-        card_interface = CardService()
-
-        customer_cards = card_interface.get_customer_cards_by_tax_id(tax_id)
-
-        assert customer_cards == card_service_fixture.mock_card_response()
-        card_mock.assert_called()
-        whitelist_mock.assert_called()
-
-    def test_tax_id_not_in_whitelist_should_return_empty_response(self):
-        """
-        Test if tax id is in whitelist
-        """
-        whitelist_mock = self.mocker.patch(
-            'services.api.whitelist_service.WhiteListService.tax_id_in_whitelist',
-            return_value=False
-        )
-
-        tax_id = "42623529515"
-        card_interface = CardService()
-        customer_cards = card_interface.get_customer_cards_by_tax_id(tax_id)
-
-        assert customer_cards == []
-        whitelist_mock.assert_called()
