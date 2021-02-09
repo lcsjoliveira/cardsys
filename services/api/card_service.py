@@ -1,8 +1,11 @@
 """Module representation to external card service"""
-
 from utilslib.base_request import External
 
 import settings
+from exceptions.card import (
+    InvalidCardNumberException,
+    RetrieveCardFailedException
+)
 from services.api.whitelist_service import WhiteListService
 
 
@@ -67,7 +70,10 @@ class CardService(External):
                 http_verb='get'
             )
 
-            transactions = response.get('lancamentos')
+            if response:
+                transactions = response.get('lancamentos')
+            else:
+                raise RetrieveCardFailedException
 
             parsed_response = []
 
@@ -89,11 +95,3 @@ class CardService(External):
             raise InvalidCardNumberException
         except Exception:
             raise RetrieveCardFailedException
-
-
-class RetrieveCardFailedException(Exception):
-    """Raised when failed to communicate to card service external API"""
-
-
-class InvalidCardNumberException(Exception):
-    """Raised when payload has a invalid card number"""
