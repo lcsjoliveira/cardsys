@@ -70,7 +70,7 @@ class CardService(External):
                 http_verb='get'
             )
 
-            if response:
+            if 'lancamentos' in response:
                 transactions = response.get('lancamentos')
             else:
                 raise RetrieveCardFailedException
