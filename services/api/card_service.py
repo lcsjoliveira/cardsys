@@ -6,7 +6,6 @@ from exceptions.card import (
     InvalidCardNumberException,
     RetrieveCardFailedException
 )
-from services.api.whitelist_service import WhiteListService
 
 
 class CardService(External):
