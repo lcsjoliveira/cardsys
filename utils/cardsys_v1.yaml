@@ -10,7 +10,7 @@ securityDefinitions:
     type: apiKey
     name: Authorization
     in: header
-      
+
 paths:
   '/cards/v1/cards':
     get:
@@ -22,7 +22,11 @@ paths:
       consumes: []
       produces:
         - application/json
-    
+      parameters:
+        - name: X-Authorization
+          in: header
+          required: true
+          type: string
       responses:
         '200':
           description: OK
@@ -40,22 +44,22 @@ paths:
                 type: array
               token:
                     type: string
-                    
+
         '500':
           description: Error on processing request
           schema:
             properties:
               data:
                example: []
-              
+
               message:
                 $ref: '#/definitions/message'
-              
+
               notice:
                 items:
                   type: object
                 type: array
-              
+
               token:
                   type: string
   '/cards/v1/card/{card_id}/transactions':
@@ -66,6 +70,10 @@ paths:
         - search customer cards
       operationId: get_card_transactions
       parameters:
+        - name: X-Authorization
+          in: header
+          required: true
+          type: string
         - in: path
           name: card_id
           type: string
@@ -82,7 +90,7 @@ paths:
       consumes: []
       produces:
         - application/json
-    
+
       responses:
         '200':
           description: OK
@@ -108,14 +116,14 @@ paths:
                 type: object
               message:
                 type: array
-                items: 
+                items:
                   type: object
                   properties:
-                      code: 
+                      code:
                         type: string
                       message:
                         type: string
-                example: 
+                example:
                     - code: E031
                       message: Invalid date format
               notice:
@@ -130,27 +138,27 @@ paths:
             properties:
               data:
                example: []
-              
+
               message:
                 type: array
-                items: 
+                items:
                   type: object
                   properties:
-                      code: 
+                      code:
                         type: string
                       message:
                         type: string
-                example: 
+                example:
                     - code: E115
                       message: Não foi possivel obter a fatura, tente novamente mais tarde
                     - code: C000
                       message: Unknown error
-              
+
               notice:
                 items:
                   type: object
                 type: array
-              
+
               token:
                   type: string
   '/cards/v1/card_invoice_month_year':
@@ -160,6 +168,11 @@ paths:
       tags:
         - search customer cards
       operationId: get_card_transactions_month_year
+      parameters:
+        - name: X-Authorization
+          in: header
+          required: true
+          type: string
       responses:
         '200':
           description: Month and year to show in invoice
@@ -205,14 +218,14 @@ definitions:
     example: ["06/2020","05/2020","04/2020"]
   message:
     type: array
-    items: 
+    items:
       type: object
       properties:
-          code: 
+          code:
             type: string
           message:
             type: string
-    example: 
+    example:
         - code: E077
           message: Not possible retrieve customer's cards
         - code: C000
@@ -243,7 +256,7 @@ definitions:
         value: 10
         invoice_code: 123
         date: 01/01/2020
-      
+
   cards:
     type: array
     items:

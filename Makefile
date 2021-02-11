@@ -101,7 +101,7 @@ rebuild-local-mock:
 	docker build -t 879473356390.dkr.ecr.sa-east-1.amazonaws.com/gypz-mock:$(ENVIRONMENT_TAG) ../mock
 	$(CARD) $(shell $(DEV) && echo $(CARD_DEV)) up -d mock
 	$(CARD) $(shell $(DEV) && echo $(CARD_DEV)) exec mock await_mock
-	$(CARD) $(shell $(DEV) && echo $(CARD_DEV)) restart account auth card transaction notification
+	$(CARD) $(shell $(DEV) && echo $(CARD_DEV)) restart account auth card notification
 
 circleci:
 	circleci config process .circleci/config.yml > process.yml
