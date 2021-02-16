@@ -2,8 +2,14 @@ import unittest
 
 import pytest
 
-from tests.fixtures.card_service_fixture import (CARD_LIST_CLIENT_Q_100, CARD_LIST_CLIENT_Q_102,
-                                                 CARD_LIST_CLIENT_Q_103, CARD_LIST_CLIENT_B, CARD_LIST_CLIENT_L, CARD_LIST_OTHER_CLIENTS)
+from tests.fixtures.card_service_fixture import (
+    CARD_LIST_CLIENT_Q_100,
+    CARD_LIST_CLIENT_Q_102,
+    CARD_LIST_CLIENT_Q_103,
+    CARD_LIST_CLIENT_B,
+    CARD_LIST_CLIENT_L,
+    CARD_LIST_OTHER_CLIENTS
+)
 from parser.card import CardParser
 
 
