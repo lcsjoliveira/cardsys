@@ -24,6 +24,126 @@ def mock_card_response():
         }
     ]
 
+CARD_LIST = [
+    {
+        "card": "6048 **** **** 5777",
+        "better_shop_day": 14,
+        "total_limit": 550.00,
+        "used_limit": 27.89,
+        "company_id": 24,
+        "company_name": "FARMACONDE",
+        "status": "B",
+        "client_status": "Q",
+        "client_status_reason": "100"
+    },
+    {
+        "card": "6048 **** **** 3800",
+        "better_shop_day": 14,
+        "total_limit": 550.00,
+        "used_limit": 27.89,
+        "company_id": 24,
+        "company_name": "FARMACONDE",
+        "status": "L",
+        "client_status": "Q",
+        "client_status_reason": "100"
+    }
+]
+
+CARD_LIST_CLIENT_Q_100 = [
+    {
+        "id": "2550567:4533765",
+        "card": "9955 **** **** 6519",
+        "create_at": "2021-02-10T15:01:25.939Z",
+        "better_shop_day": 6,
+        "total_limit": 800,
+        "used_limit": 300,
+        "company_id": 525,
+        "company_name": "DISCO SUPERMERCADOS",
+        "status": "L",
+        "client_status": "Q",
+        "client_status_reason": "100"
+    }
+]
+
+CARD_LIST_CLIENT_Q_102 = [
+    {
+        "id": "2550567:4533765",
+        "card": "9955 **** **** 6519",
+        "create_at": "2021-02-10T15:01:25.939Z",
+        "better_shop_day": 6,
+        "total_limit": 800,
+        "used_limit": 300,
+        "company_id": 525,
+        "company_name": "DISCO SUPERMERCADOS",
+        "status": "L",
+        "client_status": "Q",
+        "client_status_reason": "102"
+    }
+]
+
+CARD_LIST_CLIENT_Q_103 = [
+    {
+        "id": "2550567:4533765",
+        "card": "9955 **** **** 6519",
+        "create_at": "2021-02-10T15:01:25.939Z",
+        "better_shop_day": 6,
+        "total_limit": 800,
+        "used_limit": 300,
+        "company_id": 525,
+        "company_name": "DISCO SUPERMERCADOS",
+        "status": "L",
+        "client_status": "Q",
+        "client_status_reason": "103"
+    }
+]
+
+CARD_LIST_CLIENT_B = [
+    {
+        "id": "2550567:4533765",
+        "card": "9955 **** **** 6519",
+        "create_at": "2021-02-10T15:01:25.939Z",
+        "better_shop_day": 6,
+        "total_limit": 800,
+        "used_limit": 300,
+        "company_id": 525,
+        "company_name": "DISCO SUPERMERCADOS",
+        "status": "B",
+        "client_status": "Q",
+        "client_status_reason": "009"
+    }
+]
+
+CARD_LIST_CLIENT_L = [
+    {
+        "id": "2550567:4533765",
+        "card": "9955 **** **** 6519",
+        "create_at": "2021-02-10T15:01:25.939Z",
+        "better_shop_day": 6,
+        "total_limit": 800,
+        "used_limit": 300,
+        "company_id": 525,
+        "company_name": "DISCO SUPERMERCADOS",
+        "status": "L",
+        "client_status": "Q",
+        "client_status_reason": "009"
+    }
+]
+
+CARD_LIST_OTHER_CLIENTS = [
+    {
+        "id": "2550567:4533765",
+        "card": "9955 **** **** 6519",
+        "create_at": "2021-02-10T15:01:25.939Z",
+        "better_shop_day": 6,
+        "total_limit": 800,
+        "used_limit": 300,
+        "company_id": 525,
+        "company_name": "DISCO SUPERMERCADOS",
+        "status": "Y",
+        "client_status": "Q",
+        "client_status_reason": "009"
+    }
+]
 
 def mock_card_invoice_http_call():
     """ Mock dmcard api request with card transactions """
