@@ -1,7 +1,7 @@
-temporary_block = "temporary_block"
-inactive = "inactive"
-blocked = "blocked"
-active = "active"
+TEMPORARY_BLOCK = "temporary_block"
+INACTIVE = "inactive"
+BLOCKED = "blocked"
+ACTIVE = "active"
 
 
 class CardParser:
@@ -42,11 +42,11 @@ class CardParser:
 
         if client_status == "Q":
             if client_status_reason in ["100", "102"]:
-                return temporary_block
+                return TEMPORARY_BLOCK
             elif client_status_reason == "103":
-                return inactive
+                return INACTIVE
 
         if status == "B":
-            return blocked
+            return BLOCKED
         elif status == "L":
-            return active
+            return ACTIVE
