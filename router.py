@@ -1,6 +1,7 @@
 """Module to keep server routes"""
 from starlette.routing import Route
 
+from actions.block_unblock_card_action import BlockUnblockCardAction
 from actions.card_action import CardAction
 
 BASE_PATH = '/cards/v1'
@@ -31,5 +32,15 @@ class Router:
                 f'{BASE_PATH}/card_invoice_month_year',
                 CardAction().month_year_to_card_invoice,
                 methods=['GET']
+            ),
+            Route(
+                f'{BASE_PATH}/card/' + '{card_id}' + '/block',
+                BlockUnblockCardAction().block_card,
+                methods=['POST']
+            ),
+            Route(
+                f'{BASE_PATH}/card/' + '{card_id}' + '/unblock',
+                BlockUnblockCardAction().unblock_card,
+                methods=['POST']
             )
         ]

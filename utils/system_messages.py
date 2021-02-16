@@ -4,3 +4,6 @@ PROBLEM_RETRIEVING_CARD_TRANSACTIONS = {"code": "E115",
                                         "message": "Não foi possivel obter a fatura, tente novamente mais tarde"}
 INVALID_DATE_FORMAT = {'code': 'E031', 'message': "Invalid date format"}
 INVALID_CARD_NUMBER = {'code': 'E149', 'message': "Card must be a 4 digit number"}
+BLOCK_CARD = {'code': 'I026', 'message': 'Card successfully blocked'}
+UNBLOCK_CARD = {'code': 'I027', 'message': 'Card successfully unblocked'}
+CARD_NOT_FOUND = {'code': 'E235', 'message': 'Card not found'}

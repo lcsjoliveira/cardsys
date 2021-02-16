@@ -8,8 +8,13 @@ from dateutil.relativedelta import relativedelta
 from utilslib import response_generator
 
 from services.api.card_service import CardService, RetrieveCardFailedException, InvalidCardNumberException
-from utils.system_messages import CRITICAL_ERROR, \
-    PROBLEM_RETRIEVING_CARDS, PROBLEM_RETRIEVING_CARD_TRANSACTIONS, INVALID_DATE_FORMAT, INVALID_CARD_NUMBER
+from utils.system_messages import (
+    CRITICAL_ERROR,
+    PROBLEM_RETRIEVING_CARDS,
+    PROBLEM_RETRIEVING_CARD_TRANSACTIONS,
+    INVALID_DATE_FORMAT,
+    INVALID_CARD_NUMBER,
+)
 
 LOGGER = logging.getLogger('sLogger')
 
