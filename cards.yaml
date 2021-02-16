@@ -262,6 +262,9 @@ definitions:
     items:
       type: object
       properties:
+        id:
+          description: card id
+          type: string
         card:
           description: card number
           type: string
@@ -282,4 +285,7 @@ definitions:
           type: string
         status:
           description: status B means blocked and status L means that the card is not blocked
+          type: string
+        created_at:
+          description: card creation date
           type: string
