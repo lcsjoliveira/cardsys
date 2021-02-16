@@ -1,4 +1,6 @@
 """Module representation to external card service"""
+from connections.dmcard import DmCardConnection
+from parser.card import CardParser
 from utilslib.base_request import External
 
 import settings
@@ -12,30 +14,16 @@ class CardService(External):
     """Class service to external card service"""
 
     def get_customer_cards_by_tax_id(self, tax_id: str) -> list:
-        """try to get customer's cards
-
-        Arguments:
-            tax_id {str} -- customer tax id to retr
-
+        """
         Raises:
             RetrieveCardFailedException: raise if external call fails or tax_id retrieved from token is invalid
-
-        Returns:
-            list -- list of cards
         """
 
-        try:
-            if not isinstance(tax_id, str) or not str.isdigit(tax_id):
-                raise RetrieveCardFailedException
+        card_list = DmCardConnection().get_cards(tax_id=tax_id)
 
-            response = self.complexity_general_request(
-                link_target=f'{settings.DM_CARD_API_URL}/associados/{tax_id}/cartoes',
-                http_verb='get'
+        return CardParser().cards(
+            card_list=card_list
             )
-
-            return response
-        except Exception:
-            raise RetrieveCardFailedException
 
     def get_card_transactions(self, tax_id, card_id: str, year_and_month: str) -> list:
         """try to get customer's card transactions
