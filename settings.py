@@ -28,6 +28,7 @@ VARIABLES_NAME = [
     f'{VAR_PATH}/LAMBDA_ARN'
 ]
 
+
 def init():
     """
     Initialize loads

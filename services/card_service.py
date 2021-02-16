@@ -23,7 +23,7 @@ class CardService(External):
 
         return CardParser().cards(
             card_list=card_list
-            )
+        )
 
     def get_card_transactions(self, tax_id, card_id: str, year_and_month: str) -> list:
         """try to get customer's card transactions

@@ -21,7 +21,7 @@ class DmCardConnectionTest(unittest.TestCase):
 
     def test_dmcard_connection_success_return_card_list(self):
         self.mocker.patch.object(DmCardConnection, 'get', return_value=CARD_LIST)
-        tax_id='00000000191'
+        tax_id = '00000000191'
         dmcard_connection = DmCardConnection()
 
         cards = dmcard_connection.get_cards(
@@ -35,7 +35,7 @@ class DmCardConnectionTest(unittest.TestCase):
 
     def test_dmcard_connection_fail_raise_exception(self):
         self.mocker.patch.object(DmCardConnection, 'get', side_effect=Exception)
-        tax_id='00000000191'
+        tax_id = '00000000191'
         dmcard_connection = DmCardConnection()
 
         with pytest.raises(RetrieveCardFailedException):

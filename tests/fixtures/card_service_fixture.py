@@ -24,6 +24,7 @@ def mock_card_response():
         }
     ]
 
+
 CARD_LIST = [
     {
         "card": "6048 **** **** 5777",
@@ -144,6 +145,7 @@ CARD_LIST_OTHER_CLIENTS = [
         "client_status_reason": "009"
     }
 ]
+
 
 def mock_card_invoice_http_call():
     """ Mock dmcard api request with card transactions """
