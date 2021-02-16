@@ -16,14 +16,17 @@ SERVICE_HOST = os.environ.get('SERVICE_HOST', default='0.0.0.0')
 AWS_SSM_URL = os.environ.get('AWS_SSM_URL', default=None)
 
 # Dynamic vars
+AUTH_URL = None
+DM_CARD_API_URL = None
+JWE_SECRET_KEY = None
+LAMBDA_ARN = None
+
 VARIABLES_NAME = [
     f'{VAR_PATH}/AUTH_URL',
     f'{VAR_PATH}/DM_CARD_API_URL',
     f'{VAR_PATH}/JWE_SECRET_KEY',
     f'{VAR_PATH}/LAMBDA_ARN'
 ]
-DM_CARD_API_URL = None
-
 
 def init():
     """
