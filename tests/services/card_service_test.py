@@ -2,7 +2,9 @@ import unittest
 
 import pytest
 
-from services.api.card_service import CardService, RetrieveCardFailedException, InvalidCardNumberException
+from tests.fixtures.card_service_fixture import CARD_LIST
+from connections.dmcard import DmCardConnection
+from services.card_service import CardService, RetrieveCardFailedException, InvalidCardNumberException
 from tests.fixtures import card_service_fixture
 
 
@@ -79,10 +81,12 @@ class CardServiceTest(unittest.TestCase):
         """
         Test list of cards
         """
-        card_mock = self.mocker.patch(
-            'utilslib.base_request.External.complexity_general_request',
-            return_value=card_service_fixture.mock_card_response()
+        card_mock = self.mocker.patch.object(
+            DmCardConnection,
+            'get',
+            return_value=CARD_LIST
         )
+
         tax_id = "42623529515"
         card_interface = CardService()
 
@@ -94,7 +98,7 @@ class CardServiceTest(unittest.TestCase):
         assert customer_cards[0]["used_limit"] == 27.89, "get customer cards isn't working properly"
         assert customer_cards[0]["company_id"] == 24, "get customer cards isn't working properly"
         assert customer_cards[0]["company_name"] == "FARMACONDE", "get customer cards isn't working properly"
-        assert customer_cards[0]["status"] == "B", "get customer cards isn't working properly"
+        assert customer_cards[0]["status"] == "temporary_block", "get customer cards isn't working properly"
 
         assert customer_cards[1]["card"] == "6048 **** **** 3800", "get customer cards isn't working properly"
         assert customer_cards[1]["better_shop_day"] == 14, "get customer cards isn't working properly"
@@ -102,7 +106,7 @@ class CardServiceTest(unittest.TestCase):
         assert customer_cards[1]["used_limit"] == 27.89, "get customer cards isn't working properly"
         assert customer_cards[1]["company_id"] == 24, "get customer cards isn't working properly"
         assert customer_cards[1]["company_name"] == "FARMACONDE", "get customer cards isn't working properly"
-        assert customer_cards[1]["status"] == "L", "get customer cards isn't working properly"
+        assert customer_cards[1]["status"] == "temporary_block", "get customer cards isn't working properly"
         card_mock.assert_called()
 
     def test_none_tax_id_should_raise_was_not_possible_retrieve_cards(self):
