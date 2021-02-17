@@ -42,5 +42,11 @@ class Router:
                 f'{BASE_PATH}/card/' + '{card_id}' + '/unblock',
                 BlockUnblockCardAction().unblock_card,
                 methods=['POST']
+            ),
+            Route(
+                f'{BASE_PATH}/card/' + '{card_id}' + '/cvc',
+                CardAction().cvc_card,
+                methods=['GET']
             )
+
         ]

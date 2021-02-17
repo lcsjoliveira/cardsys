@@ -6,14 +6,18 @@ from datetime import datetime
 from authlib.authlib import require_authentication
 from dateutil.relativedelta import relativedelta
 from utilslib import response_generator
+from utilslib.exceptions.server import RequestError
 
 from services.api.card_service import CardService, RetrieveCardFailedException, InvalidCardNumberException
+from services.cvc_card import CVCCardService
 from utils.system_messages import (
     CRITICAL_ERROR,
     PROBLEM_RETRIEVING_CARDS,
     PROBLEM_RETRIEVING_CARD_TRANSACTIONS,
     INVALID_DATE_FORMAT,
     INVALID_CARD_NUMBER,
+    CARD_NOT_FOUND,
+    CVC_CARD
 )
 
 LOGGER = logging.getLogger('sLogger')
@@ -407,4 +411,42 @@ class CardAction:
                 message=[CRITICAL_ERROR],
                 status_code=500,
                 token=account_data["token"]
+            )
+
+    @require_authentication
+    async def cvc_card(self, request, account_data):
+        """
+        '/cards/v1/card/{card_id}/cvc':
+          parameters:
+            - in: path
+              name: card_id
+              type: string
+              required: true
+              description: Card ID
+        """
+        try:
+            LOGGER.debug('CVC card')
+            card_id = request.path_params.get('card_id')
+            cvc = CVCCardService.cvc_card(card_id=card_id)
+            return response_generator.generate(
+                data=cvc,
+                message=[CVC_CARD],
+                status_code=200,
+                token=account_data.get('token')
+            )
+        except RequestError:
+            LOGGER.debug('Invalid or non-existent card id')
+            return response_generator.generate(
+                message=[CARD_NOT_FOUND],
+                status_code=404,
+                token=account_data.get('token')
+            )
+        except Exception as exception:
+            LOGGER.debug(traceback.format_exc())
+            LOGGER.critical(exception)
+
+            return response_generator.generate(
+                message=[CRITICAL_ERROR],
+                status_code=500,
+                token=account_data.get('token')
             )
