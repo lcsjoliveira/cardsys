@@ -3,14 +3,15 @@ import traceback
 
 from authlib.authlib import require_authentication
 from utilslib import response_generator
-from utilslib.exceptions.server import RequestError
+from utilslib.exceptions.server import RequestError, ServerException
 
 from services.block_unblock_card import BlockUnblockCardService
 from utils.system_messages import (
     BLOCK_CARD,
     UNBLOCK_CARD,
     CARD_NOT_FOUND,
-    CRITICAL_ERROR
+    CRITICAL_ERROR,
+    SERVICE_UNAVAILABLE
 )
 
 LOGGER = logging.getLogger('sLogger')
@@ -38,6 +39,7 @@ class BlockUnblockCardAction:
                     status_code=200,
                     token=account_data.get('token')
                 )
+
         except RequestError:
             LOGGER.debug('Invalid or non-existent card id')
             return response_generator.generate(
@@ -45,9 +47,18 @@ class BlockUnblockCardAction:
                 status_code=404,
                 token=account_data.get('token')
             )
+
+        except ServerException:
+            LOGGER.debug('The server to block card is currently unavailable')
+            return response_generator.generate(
+                message=[SERVICE_UNAVAILABLE],
+                status_code=503,
+                token=account_data.get('token')
+            )
+
         except Exception as exception:
             LOGGER.debug(traceback.format_exc())
-            LOGGER.critical(exception)
+            LOGGER.critical('Unknow error on block card')
 
             return response_generator.generate(
                 message=[CRITICAL_ERROR],
@@ -82,9 +93,18 @@ class BlockUnblockCardAction:
                 status_code=404,
                 token=account_data.get('token')
             )
+
+        except ServerException:
+            LOGGER.debug('The server to unblock card is currently unavailable')
+            return response_generator.generate(
+                message=[SERVICE_UNAVAILABLE],
+                status_code=503,
+                token=account_data.get('token')
+            )
+
         except Exception as exception:
             LOGGER.debug(traceback.format_exc())
-            LOGGER.critical(exception)
+            LOGGER.critical('Unknow error on unblock card')
 
             return response_generator.generate(
                 message=[CRITICAL_ERROR],
