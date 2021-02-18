@@ -3,8 +3,9 @@ import unittest
 from utilslib.connections.base_request import Requests
 from utilslib.exceptions.server import RequestError
 
+from exceptions.card import DMCardCVCException
 from services.cvc_card import CVCCardService
-from tests.fixtures.cvc_fixture import CVC_DMCARD, CVC
+from tests.fixtures.cvc_fixture import CVC_DMCARD, CVC, CVC_DMCARD_ERROR
 
 
 class TestCVCCardService(unittest.TestCase):
@@ -24,7 +25,7 @@ class TestCVCCardService(unittest.TestCase):
         result = CVCCardService.cvc_card(card_id='1290543:4533548')
         assert result == CVC
 
-    def test_cvc_failure(self):
+    def test_cvc_failure_request_error(self):
         self.mocker.patch.object(
             Requests,
             'post',
@@ -34,6 +35,17 @@ class TestCVCCardService(unittest.TestCase):
             )
         )
         with self.assertRaises(RequestError):
+            CVCCardService.cvc_card(
+                card_id='8036014:9984008'
+            )
+
+    def test_cvc_failure_data_error(self):
+        self.mocker.patch.object(
+            Requests,
+            'post',
+            return_value=CVC_DMCARD_ERROR
+        )
+        with self.assertRaises(DMCardCVCException):
             CVCCardService.cvc_card(
                 card_id='8036014:9984008'
             )

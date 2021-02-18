@@ -8,6 +8,7 @@ from dateutil.relativedelta import relativedelta
 from utilslib import response_generator
 from utilslib.exceptions.server import RequestError
 
+from exceptions.card import DMCardCVCException
 from services.api.card_service import CardService, RetrieveCardFailedException, InvalidCardNumberException
 from services.cvc_card import CVCCardService
 from utils.system_messages import (
@@ -432,6 +433,13 @@ class CardAction:
                 data=cvc,
                 message=[CVC_CARD],
                 status_code=200,
+                token=account_data.get('token')
+            )
+        except DMCardCVCException:
+            LOGGER.debug('Invalid CVC data')
+            return response_generator.generate(
+                message=[CARD_NOT_FOUND],
+                status_code=404,
                 token=account_data.get('token')
             )
         except RequestError:

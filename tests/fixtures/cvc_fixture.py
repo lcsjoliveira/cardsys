@@ -4,6 +4,11 @@ CVC_DMCARD = {
     "Valor": "658"
 }
 
+CVC_DMCARD_ERROR = {
+    "TempoRestante": 45,
+    "Valor": ""
+}
+
 CVC = {
     "cvc": "658",
     "total_time": 60,
