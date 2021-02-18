@@ -45,7 +45,7 @@ class Router:
             ),
             Route(
                 f'{BASE_PATH}/card/' + '{card_id}' + '/cvc',
-                CardAction().cvc_card,
+                CardAction().get_cvc,
                 methods=['GET']
             )
 

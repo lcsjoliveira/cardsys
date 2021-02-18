@@ -6,7 +6,7 @@ from datetime import datetime
 from authlib.authlib import require_authentication
 from dateutil.relativedelta import relativedelta
 from utilslib import response_generator
-from utilslib.exceptions.server import RequestError
+from utilslib.exceptions.server import RequestError, ServerException
 
 from services.api.card_service import CardService, RetrieveCardFailedException, InvalidCardNumberException
 from services.cvc_card import CVCCardService
@@ -17,7 +17,8 @@ from utils.system_messages import (
     INVALID_DATE_FORMAT,
     INVALID_CARD_NUMBER,
     CARD_NOT_FOUND,
-    CVC_CARD
+    CVC_CARD,
+    SERVICE_UNAVAILABLE
 )
 
 LOGGER = logging.getLogger('sLogger')
@@ -414,7 +415,7 @@ class CardAction:
             )
 
     @require_authentication
-    async def cvc_card(self, request, account_data):
+    async def get_cvc(self, request, account_data):
         """
         '/cards/v1/card/{card_id}/cvc':
           parameters:
@@ -443,9 +444,17 @@ class CardAction:
                 token=account_data.get('token')
             )
 
+        except ServerException:
+            LOGGER.debug('The server to get CVC is currently unavailable')
+            return response_generator.generate(
+                message=[SERVICE_UNAVAILABLE],
+                status_code=503,
+                token=account_data.get('token')
+            )
+
         except Exception as exception:
             LOGGER.debug(traceback.format_exc())
-            LOGGER.critical(exception)
+            LOGGER.critical('Unknow error on generate CVC')
 
             return response_generator.generate(
                 message=[CRITICAL_ERROR],

@@ -58,7 +58,7 @@ class DMCardConnection(Requests):
             LOGGER.critical("Unkown error on DMCard unblock card endpoint")
             raise ServerException from error
 
-    def cvc_card(self, card_id: str) -> dict:
+    def get_cvc(self, card_id: str) -> dict:
         """
             Exceptions:
                 - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
