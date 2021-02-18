@@ -4,7 +4,3 @@ class RetrieveCardFailedException(Exception):
 
 class InvalidCardNumberException(Exception):
     """Raised when payload has a invalid card number"""
-
-
-class DMCardCVCException(Exception):
-    """Raised if communicate to DMCard CVC returned different response that was expected"""

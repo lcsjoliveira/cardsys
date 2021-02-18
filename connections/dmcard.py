@@ -5,8 +5,6 @@ from utilslib.exceptions.server import (
     ServerException
 )
 
-from exceptions.card import DMCardCVCException
-
 LOGGER = logging.getLogger('sLogger')
 
 
@@ -69,13 +67,13 @@ class DMCardConnection(Requests):
         try:
             LOGGER.debug('CVC card at DMCard')
             response = self.post(url=f'{self.host}/cartoes/{card_id}/DCVCs')
-            if response.get('Valor') and response.get('JanelaDeTempo') and response.get('TempoRestante'):
+            if response.get('Valor'):
                 LOGGER.debug('CVC card successfully')
                 return response
             LOGGER.error(f'Error at DMCard CVC: {response}')
-            raise DMCardCVCException
+            raise RequestError(code=200, body=response)
 
-        except (DMCardCVCException, RequestError) as error:
+        except RequestError as error:
             raise error
 
         except ServerException as error:

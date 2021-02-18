@@ -3,7 +3,6 @@ import unittest
 from utilslib.connections.base_request import Requests
 from utilslib.exceptions.server import RequestError
 
-from exceptions.card import DMCardCVCException
 from services.cvc_card import CVCCardService
 from tests.fixtures.cvc_fixture import CVC_DMCARD, CVC, CVC_DMCARD_ERROR
 
@@ -45,7 +44,7 @@ class TestCVCCardService(unittest.TestCase):
             'post',
             return_value=CVC_DMCARD_ERROR
         )
-        with self.assertRaises(DMCardCVCException):
+        with self.assertRaises(RequestError):
             CVCCardService.cvc_card(
                 card_id='8036014:9984008'
             )
