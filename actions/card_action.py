@@ -6,6 +6,10 @@ from datetime import datetime
 from authlib.authlib import require_authentication
 from dateutil.relativedelta import relativedelta
 from utilslib import response_generator
+from utilslib.exceptions.server import (
+    RequestError,
+    ServerException
+)
 
 from services.card_service import CardService, RetrieveCardFailedException, InvalidCardNumberException
 from utils.system_messages import CRITICAL_ERROR, \
@@ -123,7 +127,7 @@ class CardAction:
                 token=account_data["token"]
             )
 
-        except RetrieveCardFailedException as ex:
+        except RequestError as ex:
             LOGGER.debug(traceback.format_exc())
             LOGGER.critical(ex)
 
@@ -134,7 +138,7 @@ class CardAction:
                 token=account_data["token"]
             )
 
-        except Exception as ex:
+        except (ServerException, Exception) as ex:
             LOGGER.debug(traceback.format_exc())
             LOGGER.critical(ex)
 

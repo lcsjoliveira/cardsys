@@ -21,7 +21,7 @@ class CardService(External):
 
         card_list = DmCardConnection().get_cards(tax_id=tax_id)
 
-        return CardParser().cards(
+        return CardParser().cards_list(
             card_list=card_list
         )
 

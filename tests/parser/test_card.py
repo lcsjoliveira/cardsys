@@ -24,7 +24,7 @@ class CardParserTest(unittest.TestCase):
     def test_dmcard_parser_client_q_100_has_status_temporary_block(self):
         card_parser = CardParser()
 
-        cards = card_parser.cards(
+        cards = card_parser.cards_list(
             card_list=CARD_LIST_CLIENT_Q_100
         )
 
@@ -33,7 +33,7 @@ class CardParserTest(unittest.TestCase):
     def test_dmcard_parser_client_q_102_has_status_temporary_block(self):
         card_parser = CardParser()
 
-        cards = card_parser.cards(
+        cards = card_parser.cards_list(
             card_list=CARD_LIST_CLIENT_Q_102
         )
 
@@ -42,7 +42,7 @@ class CardParserTest(unittest.TestCase):
     def test_dmcard_parser_client_q_103_has_status_inactive(self):
         card_parser = CardParser()
 
-        cards = card_parser.cards(
+        cards = card_parser.cards_list(
             card_list=CARD_LIST_CLIENT_Q_103
         )
 
@@ -51,7 +51,7 @@ class CardParserTest(unittest.TestCase):
     def test_dmcard_parser_client_b_has_status_blocked(self):
         card_parser = CardParser()
 
-        cards = card_parser.cards(
+        cards = card_parser.cards_list(
             card_list=CARD_LIST_CLIENT_B
         )
 
@@ -60,7 +60,7 @@ class CardParserTest(unittest.TestCase):
     def test_dmcard_parser_client_l_has_status_active(self):
         card_parser = CardParser()
 
-        cards = card_parser.cards(
+        cards = card_parser.cards_list(
             card_list=CARD_LIST_CLIENT_L
         )
 
@@ -69,7 +69,7 @@ class CardParserTest(unittest.TestCase):
     def test_dmcard_parser_other_clients_should_be_removed(self):
         card_parser = CardParser()
 
-        cards = card_parser.cards(
+        cards = card_parser.cards_list(
             card_list=CARD_LIST_OTHER_CLIENTS
         )
 

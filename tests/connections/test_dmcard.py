@@ -1,9 +1,9 @@
 import unittest
 
 import pytest
+from utilslib.exceptions.server import ServerException
 
 from connections.dmcard import DmCardConnection
-from exceptions.card import RetrieveCardFailedException
 from tests.fixtures.card_service_fixture import CARD_LIST
 import settings
 
@@ -38,7 +38,7 @@ class DmCardConnectionTest(unittest.TestCase):
         tax_id = '00000000191'
         dmcard_connection = DmCardConnection()
 
-        with pytest.raises(RetrieveCardFailedException):
+        with pytest.raises(ServerException):
             dmcard_connection.get_cards(
                 tax_id=tax_id
             )

@@ -1,6 +1,7 @@
 import unittest
 
 import pytest
+from utilslib.exceptions.server import ServerException
 
 from tests.fixtures.card_service_fixture import CARD_LIST
 from connections.dmcard import DmCardConnection
@@ -116,7 +117,7 @@ class CardServiceTest(unittest.TestCase):
         tax_id = None
         card_interface = CardService()
 
-        with self.assertRaises(RetrieveCardFailedException):
+        with self.assertRaises(ServerException):
             card_interface.get_customer_cards_by_tax_id(tax_id)
 
     def test_invalid_tax_id_should_raise_was_not_possible_retrieve_cards(self):
@@ -126,5 +127,5 @@ class CardServiceTest(unittest.TestCase):
         tax_id = "invalid_tax_id_123"
         card_interface = CardService()
 
-        with self.assertRaises(RetrieveCardFailedException):
+        with self.assertRaises(ServerException):
             card_interface.get_customer_cards_by_tax_id(tax_id)

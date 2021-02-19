@@ -1,6 +1,6 @@
 import logging
 
-from exceptions.card import ParseCardException
+from exceptions.card import InvalidCardStatusException
 
 TEMPORARY_BLOCK = "temporary_block"
 INACTIVE = "inactive"
@@ -12,14 +12,14 @@ LOGGER = logging.getLogger('sLogger')
 
 class CardParser:
 
-    def cards(self, card_list: list) -> list:
+    def cards_list(self, card_list: list) -> list:
         cards_parsed = []
 
         for card in card_list:
             try:
                 card_parsed = self.__card_from_dmcard_to_response(card)
                 cards_parsed.append(card_parsed)
-            except ParseCardException:
+            except InvalidCardStatusException:
                 LOGGER.debug("Card discarded")
 
         return cards_parsed
@@ -27,7 +27,7 @@ class CardParser:
     def __card_from_dmcard_to_response(self, card: dict) -> dict:
         """
         Raises:
-            ParseCardException - raise if status is not valid
+            InvalidCardStatusException - raise if status is not valid
         """
         status = self.__get_status(card)
 
@@ -46,22 +46,21 @@ class CardParser:
     def __get_status(self, card: dict) -> str:
         """
         Raises:
-            ParseCardException - raise if status is not valid
+            InvalidCardStatusException - raise if status is not valid
         """
-        try:
-            client_status = card["client_status"]
-            client_status_reason = card["client_status_reason"]
-            status = card["status"]
+        client_status = card["client_status"]
+        client_status_reason = card["client_status_reason"]
+        status = card["status"]
 
-            if client_status == "Q":
-                if client_status_reason in ["100", "102"]:
-                    return TEMPORARY_BLOCK
-                elif client_status_reason == "103":
-                    return INACTIVE
+        if client_status == "Q":
+            if client_status_reason in ["100", "102"]:
+                return TEMPORARY_BLOCK
+            elif client_status_reason == "103":
+                return INACTIVE
 
-            if status == "B":
-                return BLOCKED
-            elif status == "L":
-                return ACTIVE
-        except Exception:
-            raise ParseCardException
+        if status == "B":
+            return BLOCKED
+        elif status == "L":
+            return ACTIVE
+
+        raise InvalidCardStatusException
