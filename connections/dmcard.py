@@ -31,9 +31,9 @@ class DmCardConnection(Requests):
             raise error
 
         except ServerException as error:
-            LOGGER.debug("DMCard loan profiles endpoint is off")
+            LOGGER.debug("DMCard card list endpoint is off")
             raise error
 
         except Exception as error:
-            LOGGER.critical("Unkown error getting loan profiles")
+            LOGGER.critical("Unkown error getting card list")
             raise ServerException from error
