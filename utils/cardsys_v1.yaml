@@ -161,6 +161,342 @@ paths:
 
               token:
                   type: string
+  '/cards/v1/card/{card_id}/block':
+    post:
+      security:
+        - Bearer: []
+      tags:
+        - block and unblock card
+      operationId: block_card
+      parameters:
+        - name: X-Authorization
+          in: header
+          required: true
+          type: string
+        - in: path
+          name: card_id
+          type: string
+          required: true
+          description: Card ID
+      consumes: []
+      produces:
+        - application/json
+
+      responses:
+        '200':
+          description: OK
+          schema:
+            properties:
+              data:
+                type: object
+              message:
+                type: array
+                items:
+                  type: object
+                  properties:
+                      code:
+                        type: string
+                      message:
+                        type: string
+                example:
+                    - code: I026
+                      message: Card successfully blocked
+              notice:
+                example: []
+              token:
+                    type: string
+        '404':
+          description: Card not found
+          schema:
+            properties:
+              data:
+                type: object
+              message:
+                type: array
+                items:
+                  type: object
+                  properties:
+                      code:
+                        type: string
+                      message:
+                        type: string
+                example:
+                    - code: E235
+                      message: Card not found
+              notice:
+                example: []
+              token:
+                    type: string
+        '503':
+          description: Service unavailable
+          schema:
+            properties:
+              data:
+                type: object
+              message:
+                type: array
+                items:
+                  type: object
+                  properties:
+                      code:
+                        type: string
+                      message:
+                        type: string
+                example:
+                    - code: C002
+                      message: Service unavailable
+              notice:
+                example: []
+              token:
+                    type: string
+        '500':
+          description: Error on processing request
+          schema:
+            properties:
+              data:
+               type: object
+              message:
+                type: array
+                items:
+                  type: object
+                  properties:
+                      code:
+                        type: string
+                      message:
+                        type: string
+                example:
+                    - code: C000
+                      message: Unknown error
+
+              notice:
+                example: []
+
+              token:
+                  type: string
+  '/cards/v1/card/{card_id}/unblock':
+    post:
+      security:
+        - Bearer: []
+      tags:
+        - block and unblock card
+      operationId: unblock_card
+      parameters:
+        - name: X-Authorization
+          in: header
+          required: true
+          type: string
+        - in: path
+          name: card_id
+          type: string
+          required: true
+          description: Card ID
+      consumes: []
+      produces:
+        - application/json
+
+      responses:
+        '200':
+          description: OK
+          schema:
+            properties:
+              data:
+                type: object
+              message:
+                type: array
+                items:
+                  type: object
+                  properties:
+                      code:
+                        type: string
+                      message:
+                        type: string
+                example:
+                    - code: I027
+                      message: Card successfully unblocked
+              notice:
+                example: []
+              token:
+                    type: string
+        '404':
+          description: Card not found
+          schema:
+            properties:
+              data:
+                type: object
+              message:
+                type: array
+                items:
+                  type: object
+                  properties:
+                      code:
+                        type: string
+                      message:
+                        type: string
+                example:
+                    - code: E235
+                      message: Card not found
+              notice:
+                example: []
+              token:
+                    type: string
+        '503':
+          description: Service unavailable
+          schema:
+            properties:
+              data:
+                type: object
+              message:
+                type: array
+                items:
+                  type: object
+                  properties:
+                      code:
+                        type: string
+                      message:
+                        type: string
+                example:
+                    - code: C002
+                      message: Service unavailable
+              notice:
+                example: []
+              token:
+                    type: string
+        '500':
+          description: Error on processing request
+          schema:
+            properties:
+              data:
+               type: object
+              message:
+                type: array
+                items:
+                  type: object
+                  properties:
+                      code:
+                        type: string
+                      message:
+                        type: string
+                example:
+                    - code: C000
+                      message: Unknown error
+
+              notice:
+                example: []
+
+              token:
+                  type: string
+  '/cards/v1/card/{card_id}/cvc':
+    get:
+      security:
+        - Bearer: []
+      tags:
+        - search customer cards
+      operationId: get_cvc_card
+      parameters:
+        - name: X-Authorization
+          in: header
+          required: true
+          type: string
+        - in: path
+          name: card_id
+          type: string
+          required: true
+          description: Card ID
+      consumes: []
+      produces:
+        - application/json
+
+      responses:
+        '200':
+          description: OK
+          schema:
+            properties:
+              data:
+                $ref: '#/definitions/cvc_card'
+              message:
+                type: array
+                items:
+                  type: object
+                  properties:
+                      code:
+                        type: string
+                      message:
+                        type: string
+                example:
+                    - code: I028
+                      message: CVC successfully obtained
+              notice:
+                example: []
+              token:
+                    type: string
+        '404':
+          description: Card not found
+          schema:
+            properties:
+              data:
+                type: object
+              message:
+                type: array
+                items:
+                  type: object
+                  properties:
+                      code:
+                        type: string
+                      message:
+                        type: string
+                example:
+                    - code: E235
+                      message: Card not found
+              notice:
+                example: []
+              token:
+                    type: string
+        '503':
+          description: Service unavailable
+          schema:
+            properties:
+              data:
+                type: object
+              message:
+                type: array
+                items:
+                  type: object
+                  properties:
+                      code:
+                        type: string
+                      message:
+                        type: string
+                example:
+                    - code: C002
+                      message: Service unavailable
+              notice:
+                example: []
+              token:
+                    type: string
+        '500':
+          description: Error on processing request
+          schema:
+            properties:
+              data:
+               type: object
+              message:
+                type: array
+                items:
+                  type: object
+                  properties:
+                      code:
+                        type: string
+                      message:
+                        type: string
+                example:
+                    - code: C000
+                      message: Unknown error
+
+              notice:
+                example: []
+
+              token:
+                  type: string
   '/cards/v1/card_invoice_month_year':
     get:
       security:
@@ -256,7 +592,22 @@ definitions:
         value: 10
         invoice_code: 123
         date: 01/01/2020
-
+  cvc_card:
+    type: object
+    properties:
+        cvc:
+            description: cvc value
+            type: string
+        total_time:
+            description: total time
+            type: number
+        time_left:
+            description: time left
+            type: number
+    example:
+      cvc: 658
+      total_time: 60
+      time_left: 45
   cards:
     type: array
     items:
