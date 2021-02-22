@@ -289,3 +289,6 @@ definitions:
         created_at:
           description: card creation date
           type: string
+        card_type:
+          description: card type
+          type: string

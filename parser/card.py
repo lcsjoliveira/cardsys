@@ -41,6 +41,7 @@ class CardParser:
             "company_id": card.get("company_id"),
             "company_name": card.get("company_name"),
             "status": status,
+            "card_type": card.get("card_type")
         }
 
     def __get_status(self, card: dict) -> str:
