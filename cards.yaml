@@ -292,3 +292,9 @@ definitions:
         card_type:
           description: card type
           type: string
+        provisional_card_link:
+          description: provisional card url
+          type: string
+        is_provisional:
+          description: is provisional card
+          type: boolean
