@@ -10,6 +10,7 @@ from utilslib.exceptions.server import RequestError, ServerException
 
 from services.api.card_service import CardService, RetrieveCardFailedException, InvalidCardNumberException
 from services.cvc_card import CVCCardService
+from services.invoice_expiration_card import InvoiceExpirationService
 from utils.system_messages import (
     CRITICAL_ERROR,
     PROBLEM_RETRIEVING_CARDS,
@@ -455,6 +456,54 @@ class CardAction:
         except Exception as exception:
             LOGGER.debug(traceback.format_exc())
             LOGGER.critical('Unknow error on generate CVC')
+
+            return response_generator.generate(
+                message=[CRITICAL_ERROR],
+                status_code=500,
+                token=account_data.get('token')
+            )
+
+    @require_authentication
+    async def get_invoice_expiration(self, request, account_data):
+        """
+        '/cards/v1/cards/{card_id}/invoice_expiration':
+          parameters:
+            - in: path
+              name: card_id
+              type: string
+              required: true
+              description: Card ID
+        """
+        try:
+            LOGGER.debug('Invoice_expiration card')
+            card_id = request.path_params.get('card_id')
+            invoice_expiration = InvoiceExpirationService.invoice_expiration_card(card_id=card_id)
+            return response_generator.generate(
+                data=invoice_expiration,
+                message=[],
+                status_code=200,
+                token=account_data.get('token')
+            )
+
+        except RequestError:
+            LOGGER.debug('Invalid or non-existent card id')
+            return response_generator.generate(
+                message=[CARD_NOT_FOUND],
+                status_code=404,
+                token=account_data.get('token')
+            )
+
+        except ServerException:
+            LOGGER.debug('The server to get invoice expiration is currently unavailable')
+            return response_generator.generate(
+                message=[SERVICE_UNAVAILABLE],
+                status_code=503,
+                token=account_data.get('token')
+            )
+
+        except Exception as exception:
+            LOGGER.debug(traceback.format_exc())
+            LOGGER.critical('Unknow error on generate invoice expiration')
 
             return response_generator.generate(
                 message=[CRITICAL_ERROR],

@@ -3,6 +3,10 @@ All notable changes to CardSys project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Release [0.8.2] - 2021-02-24
+### Added
+- Integration with DMCard for invoice expiration card [Ramiro Alvaro](https://github.com/ramiroalvaro)
+
 ## Release [0.8.1] - 2021-02-17
 ### Added
 - Integration with DMCard for CVC card [Ramiro Alvaro](https://github.com/ramiroalvaro)

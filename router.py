@@ -47,6 +47,11 @@ class Router:
                 f'{BASE_PATH}/card/' + '{card_id}' + '/cvc',
                 CardAction().get_cvc,
                 methods=['GET']
+            ),
+            Route(
+                f'{BASE_PATH}/cards/' + '{card_id}' + '/invoice_expiration',
+                CardAction().get_invoice_expiration,
+                methods=['GET']
             )
 
         ]

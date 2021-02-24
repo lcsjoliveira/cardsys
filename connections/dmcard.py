@@ -1,4 +1,6 @@
 import logging
+from typing import List
+
 from utilslib.connections.base_request import Requests
 from utilslib.exceptions.server import (
     RequestError,
@@ -82,4 +84,30 @@ class DMCardConnection(Requests):
 
         except Exception as error:
             LOGGER.critical("Unkown error on DMCard cvc card endpoint")
+            raise ServerException from error
+
+    def get_invoice_expiration(self, invoice_id: str) -> List[dict]:
+        """
+            Exceptions:
+                - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
+                - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
+        """
+        try:
+            LOGGER.debug('Invoice expiration card at DMCard')
+            response = self.get(url=f'{self.host}/cartoes/{invoice_id}/vencimentos')
+            if len(response) > 0 and response[0].get('dia'):
+                LOGGER.debug('Invoice expiration card successfully')
+                return response
+            LOGGER.error(f'Error at DMCard invoice expiration: {response}')
+            raise RequestError(code=200, body=response)
+
+        except RequestError as error:
+            raise error
+
+        except ServerException as error:
+            LOGGER.debug("DMCard invoice expiration card endpoint is off")
+            raise error
+
+        except Exception as error:
+            LOGGER.critical("Unkown error on DMCard invoice expiration card endpoint")
             raise ServerException from error

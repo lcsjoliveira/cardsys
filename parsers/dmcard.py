@@ -9,3 +9,12 @@ class DMCardParser:
 
         }
         return cvc
+
+    @staticmethod
+    def invoice_expiration_card(invoice_expiration_data: dict) -> dict:
+        invoice_expiration = {
+            'invoice_expiration': invoice_expiration_data.get('dia'),
+            'better_shop_day': invoice_expiration_data.get('melhorDiaCompra'),
+            'invoice_closing': invoice_expiration_data.get('diaFechamento')
+        }
+        return invoice_expiration
