@@ -1,3 +1,6 @@
+from typing import List
+
+
 class DMCardParser:
 
     @staticmethod
@@ -11,10 +14,13 @@ class DMCardParser:
         return cvc
 
     @staticmethod
-    def invoice_expiration_day(invoice_expiration_data: dict) -> dict:
+    def __invoice_expiration(invoice_expiration: dict) -> dict:
         invoice_expiration = {
-            'invoice_expiration': invoice_expiration_data.get('dia'),
-            'better_shop_day': invoice_expiration_data.get('melhorDiaCompra'),
-            'invoice_closing': invoice_expiration_data.get('diaFechamento')
+            'invoice_expiration': invoice_expiration.get('dia'),
+            'better_shop_day': invoice_expiration.get('melhorDiaCompra'),
+            'invoice_closing': invoice_expiration.get('diaFechamento')
         }
         return invoice_expiration
+
+    def invoice_expiration_day(self, invoice_expiration_data: List[dict]) -> List[dict]:
+        return [self.__invoice_expiration(invoice_expiration) for invoice_expiration in invoice_expiration_data]

@@ -464,7 +464,7 @@ class CardAction:
             )
 
     @require_authentication
-    async def get_invoice_expiration(self, request, account_data):
+    async def get_invoice_expirations(self, request, account_data):
         """
         '/cards/v1/cards/{card_id}/invoice_expiration':
           parameters:

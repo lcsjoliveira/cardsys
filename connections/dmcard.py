@@ -86,7 +86,7 @@ class DMCardConnection(Requests):
             LOGGER.critical("Unkown error on DMCard cvc card endpoint")
             raise ServerException from error
 
-    def get_invoice_expiration(self, invoice_id: str) -> List[dict]:
+    def get_invoice_expirations(self, invoice_id: str) -> List[dict]:
         """
             Exceptions:
                 - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
