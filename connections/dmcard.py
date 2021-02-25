@@ -93,10 +93,10 @@ class DMCardConnection(Requests):
                 - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
         """
         try:
-            LOGGER.debug('Invoice expiration card at DMCard')
+            LOGGER.debug('Invoice expiration day at DMCard')
             response = self.get(url=f'{self.host}/cartoes/{invoice_id}/vencimentos')
             if len(response) > 0 and response[0].get('dia'):
-                LOGGER.debug('Invoice expiration card successfully')
+                LOGGER.debug('Invoice expiration day successfully')
                 return response
             LOGGER.error(f'Error at DMCard invoice expiration: {response}')
             raise RequestError(code=200, body=response)
@@ -105,9 +105,9 @@ class DMCardConnection(Requests):
             raise error
 
         except ServerException as error:
-            LOGGER.debug("DMCard invoice expiration card endpoint is off")
+            LOGGER.debug("DMCard invoice expiration day endpoint is off")
             raise error
 
         except Exception as error:
-            LOGGER.critical("Unkown error on DMCard invoice expiration card endpoint")
+            LOGGER.critical("Unkown error on DMCard invoice expiration day endpoint")
             raise ServerException from error

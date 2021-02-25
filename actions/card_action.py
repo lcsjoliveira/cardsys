@@ -475,9 +475,9 @@ class CardAction:
               description: Card ID
         """
         try:
-            LOGGER.debug('Invoice_expiration card')
+            LOGGER.debug('Invoice expiration day')
             card_id = request.path_params.get('card_id')
-            invoice_expiration = InvoiceExpirationService.invoice_expiration_card(card_id=card_id)
+            invoice_expiration = InvoiceExpirationService.invoice_expiration_day(card_id=card_id)
             return response_generator.generate(
                 data=invoice_expiration,
                 message=[],
@@ -494,7 +494,7 @@ class CardAction:
             )
 
         except ServerException:
-            LOGGER.debug('The server to get invoice expiration is currently unavailable')
+            LOGGER.debug('The server to get invoice expiration day is currently unavailable')
             return response_generator.generate(
                 message=[SERVICE_UNAVAILABLE],
                 status_code=503,
@@ -503,7 +503,7 @@ class CardAction:
 
         except Exception as exception:
             LOGGER.debug(traceback.format_exc())
-            LOGGER.critical('Unknow error on generate invoice expiration')
+            LOGGER.critical('Unknow error on generate invoice expiration day')
 
             return response_generator.generate(
                 message=[CRITICAL_ERROR],

@@ -25,7 +25,7 @@ class TestInvoiceExpirationService(unittest.TestCase):
             'get',
             return_value=INVOICE_EXPIRATION_DMCARD
         )
-        result = InvoiceExpirationService.invoice_expiration_card(card_id='1290543:4533548')
+        result = InvoiceExpirationService.invoice_expiration_day(card_id='1290543:4533548')
         assert result == INVOICE_EXPIRATION
 
     def test_invoice_expiration_failure_request_error(self):
@@ -38,7 +38,7 @@ class TestInvoiceExpirationService(unittest.TestCase):
             )
         )
         with self.assertRaises(RequestError):
-            InvoiceExpirationService.invoice_expiration_card(
+            InvoiceExpirationService.invoice_expiration_day(
                 card_id='8036014:9984008'
             )
 
@@ -49,6 +49,6 @@ class TestInvoiceExpirationService(unittest.TestCase):
             return_value=INVOICE_EXPIRATION_DMCARD_ERROR
         )
         with self.assertRaises(RequestError):
-            InvoiceExpirationService.invoice_expiration_card(
+            InvoiceExpirationService.invoice_expiration_day(
                 card_id='8036014:9984008'
             )
