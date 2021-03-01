@@ -1,12 +1,14 @@
 import unittest
 
 import pytest
+from utilslib.connections.base_request import Requests
+from utilslib.exceptions.server import RequestError
 
 from services.api.card_service import CardService, RetrieveCardFailedException, InvalidCardNumberException
 from tests.fixtures import card_service_fixture
 
 
-class CardServiceTest(unittest.TestCase):
+class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
     mocker = None
 
     @pytest.fixture(autouse=True)
@@ -167,3 +169,35 @@ class CardServiceTest(unittest.TestCase):
 
         assert customer_cards == []
         whitelist_mock.assert_called()
+
+    def test_should_raise_cannot_change_card_expire_invoice(self):
+        card_mock = self.mocker.patch.object(Requests, 'put', side_effect=RequestError(
+            code='400', body="{'message': "
+            "'Erro ao alterar data de vencimento do cartão: Já foi feita uma alteração recente.'}"
+        ))
+
+        card_id = "1234"
+        card_interface = CardService()
+
+        with self.assertRaises(RequestError):
+            card_interface.update_card_invoice_expiration_date(card_id, '11')
+        card_mock.assert_called()
+
+    def test_should_raise_invalid_card_number_exception_on_change_card_expire_invoice(self):
+        card_id = "123abc"
+        card_interface = CardService()
+
+        with self.assertRaises(InvalidCardNumberException):
+            card_interface.update_card_invoice_expiration_date(card_id, '11')
+
+    def test_should_change_card_expire_invoice(self):
+        card_mock = self.mocker.patch.object(Requests, 'put', return_value={
+            "DiaVencimento": 15
+        })
+
+        card_id = "1234"
+        card_interface = CardService()
+
+        expire_invoice_new_date = card_interface.update_card_invoice_expiration_date(card_id, '15')
+        assert expire_invoice_new_date['invoice_expiration'] == 15
+        card_mock.assert_called()

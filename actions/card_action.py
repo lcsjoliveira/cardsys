@@ -6,10 +6,13 @@ from datetime import datetime
 from authlib.authlib import require_authentication
 from dateutil.relativedelta import relativedelta
 from utilslib import response_generator
+from utilslib.exceptions.server import RequestError
 
+from exceptions.dmcard import ChangeInvoiceExpireException
 from services.api.card_service import CardService, RetrieveCardFailedException, InvalidCardNumberException
 from utils.system_messages import CRITICAL_ERROR, \
-    PROBLEM_RETRIEVING_CARDS, PROBLEM_RETRIEVING_CARD_TRANSACTIONS, INVALID_DATE_FORMAT, INVALID_CARD_NUMBER
+    PROBLEM_RETRIEVING_CARDS, PROBLEM_RETRIEVING_CARD_TRANSACTIONS, INVALID_DATE_FORMAT, INVALID_CARD_NUMBER, \
+    CANNOT_CHANGE_CARD_INVOICE_EXPIRATION, ERROR_ON_CHANGE_CARD_INVOICE_EXPIRATION
 
 LOGGER = logging.getLogger('sLogger')
 
@@ -393,6 +396,71 @@ class CardAction:
                 token=account_data["token"]
             )
 
+        except Exception as ex:
+            LOGGER.debug(traceback.format_exc())
+            LOGGER.critical(ex)
+
+            return response_generator.generate(
+                data=[],
+                message=[CRITICAL_ERROR],
+                status_code=500,
+                token=account_data["token"]
+            )
+
+    @require_authentication
+    async def change_card_invoice_expire_day(self, request, account_data):
+        try:
+            body = await request.json()
+            LOGGER.debug(f'Updating card invoice expire day to account {account_data["account"]["id"]}')
+
+            card_service = CardService()
+            card_id = request.path_params['card_id']
+            expiration_day = body['invoice_expiration']
+
+            new_expiration_date = card_service.update_card_invoice_expiration_date(card_id, expiration_day)
+
+            return response_generator.generate(
+                data=new_expiration_date,
+                token=account_data["token"]
+            )
+
+        except InvalidCardNumberException:
+            LOGGER.debug('Invalid card number informed')
+
+            return response_generator.generate(
+                data=[],
+                message=[INVALID_CARD_NUMBER],
+                status_code=400,
+                token=account_data["token"]
+            )
+
+        except RequestError as error:
+            LOGGER.debug(f"Update invoice expire request error, status_code: {error.code}, body: {error.body}")
+            return response_generator.generate(
+                data=[],
+                message=[ERROR_ON_CHANGE_CARD_INVOICE_EXPIRATION],
+                status_code=400,
+                token=account_data["token"]
+            )
+        except ChangeInvoiceExpireException as error:
+            LOGGER.debug(f"Error on update invoice: recent change was made")
+
+            return response_generator.generate(
+                data=[],
+                message=[CANNOT_CHANGE_CARD_INVOICE_EXPIRATION],
+                status_code=422,
+                token=account_data["token"]
+            )
+        except RetrieveCardFailedException as ex:
+            LOGGER.debug(traceback.format_exc())
+            LOGGER.critical(ex)
+
+            return response_generator.generate(
+                data=[],
+                message=[PROBLEM_RETRIEVING_CARDS],
+                status_code=500,
+                token=account_data["token"]
+            )
         except Exception as ex:
             LOGGER.debug(traceback.format_exc())
             LOGGER.critical(ex)

@@ -1,12 +1,14 @@
 """Module representation to external card service"""
-
 from utilslib.base_request import External
+from utilslib.connections.base_request import Requests
+from utilslib.exceptions.server import RequestError
 
 import settings
+from exceptions.dmcard import RetrieveCardFailedException, InvalidCardNumberException, ChangeInvoiceExpireException
 from services.api.whitelist_service import WhiteListService
 
 
-class CardService(External):
+class CardService(External, Requests):
     """Class service to external card service"""
 
     def get_customer_cards_by_tax_id(self, tax_id: str) -> list:
@@ -90,10 +92,34 @@ class CardService(External):
         except Exception:
             raise RetrieveCardFailedException
 
+    def update_card_invoice_expiration_date(self, card_id: str, expiration_day: str) -> dict:
+        try:
+            if (not card_id.isdigit()) or (len(card_id) != 4):
+                raise InvalidCardNumberException()
 
-class RetrieveCardFailedException(Exception):
-    """Raised when failed to communicate to card service external API"""
+            account_id = card_id.split(':')[0]
+            url = f'{settings.DM_CARD_API_URL}/cartoes/{account_id}/vencimentos'
+            data = {
+                "DiaVencimento": int(expiration_day)
+            }
 
+            response = self.put(
+                url=url,
+                json=data
+            )
 
-class InvalidCardNumberException(Exception):
-    """Raised when payload has a invalid card number"""
+            return {
+                "invoice_expiration": response.get('DiaVencimento')
+            }
+
+        except InvalidCardNumberException:
+            raise InvalidCardNumberException
+
+        except RequestError as error:
+            if error.code == 400:
+                raise ChangeInvoiceExpireException
+            else:
+                raise RequestError(error.code, error.body)
+
+        except Exception:
+            raise RetrieveCardFailedException
