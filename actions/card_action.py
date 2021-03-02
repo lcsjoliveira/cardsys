@@ -10,10 +10,23 @@ from utilslib.exceptions.server import (
     RequestError,
     ServerException
 )
-
-from services.card_service import CardService, RetrieveCardFailedException, InvalidCardNumberException
-from utils.system_messages import CRITICAL_ERROR, \
-    PROBLEM_RETRIEVING_CARDS, PROBLEM_RETRIEVING_CARD_TRANSACTIONS, INVALID_DATE_FORMAT, INVALID_CARD_NUMBER
+from services.card_service import (
+  CardService,
+  RetrieveCardFailedException,
+  InvalidCardNumberException
+)
+from utils.system_messages import (
+    CRITICAL_ERROR,
+    PROBLEM_RETRIEVING_CARDS,
+    PROBLEM_RETRIEVING_CARD_TRANSACTIONS,
+    INVALID_DATE_FORMAT,
+    INVALID_CARD_NUMBER,
+    CARD_NOT_FOUND,
+    CVC_CARD,
+    SERVICE_UNAVAILABLE
+)
+from services.cvc_card import CVCCardService
+from services.invoice_expiration_card import InvoiceExpirationService
 
 LOGGER = logging.getLogger('sLogger')
 
@@ -22,93 +35,7 @@ class CardAction:
     """CardAction has methods to handle HTTP requests to cards actions"""
 
     @require_authentication
-    async def search_customer_cards(self, request, account_data):
-        """
-        '/cards/v1/cards':
-        get:
-          tags:
-            - search customer cards
-          operationId: search_customer_cards
-          consumes: []
-          produces:
-            - application/json
-
-          responses:
-            '200':
-              description: OK
-              schema:
-                properties:
-                  data:
-                    $ref: '#/definitions/cards'
-                  message:
-                    items:
-                      type: object
-                    type: array
-                  notice:
-                    items:
-                      type: object
-                    type: array
-                  token:
-                        type: string
-
-            '500':
-              description: Error on processing request
-              schema:
-                properties:
-                  data:
-                  type: object
-
-                  message:
-                    $ref: '#/definitions/message'
-
-                  notice:
-                    items:
-                      type: object
-                    type: array
-                  token:
-                      type: string
-        definitions:
-        message:
-            type: array
-            items:
-            type: object
-            properties:
-                code:
-                    type: string
-                message:
-                    type: string
-            example:
-                - code: E077
-                message: Not possible retrieve customer's cards
-                - code: C000
-                message: Unknown error
-        cards:
-            type: array
-            items:
-            type: object
-            properties:
-                card:
-                description: card number
-                type: string
-                better_shop_day:
-                description: best day to buy
-                type: number
-                total_limit:
-                description: card total limit
-                type: number
-                used_limit:
-                description: card limit already used
-                type: number
-                company_id:
-                description: company id that the belongs to
-                type: number
-                company_name:
-                description: company name that the belongs to
-                type: string
-                status:
-                description: status B means blocked and status L means that the card is not blocked
-                type: string
-        """
+    async def search_customer_cards(self, _, account_data):
         try:
             LOGGER.debug(f'Retrieving cards data to account {account_data["account"]["id"]}')
             tax_id = account_data["account"]["tax_id"]
@@ -150,52 +77,7 @@ class CardAction:
             )
 
     @require_authentication
-    async def month_year_to_card_invoice(self, request, account_data):
-        """
-        '/cards/v1/card_invoice_month_year':
-        get:
-          security:
-            - Bearer: []
-          tags:
-            - search customer cards
-          operationId: get_card_transactions_month_year
-          responses:
-            '200':
-              description: Month and year to show in invoice
-              schema:
-                properties:
-                  data:
-                    example: ["06/2020","05/2020","04/2020"]
-                  message:
-                    items:
-                      type: object
-                    type: array
-                  notice:
-                    items:
-                      type: object
-                    type: array
-                  token:
-                        type: string
-
-            '500':
-              description: Error on processing request
-              schema:
-                properties:
-                  data:
-                   example: []
-                  message:
-                    type: array
-                    items:
-                      type: object
-                      properties:
-                          code:
-                            type: string
-                          message:
-                            type: string
-                    example:
-                        - code: C000
-                          message: Unknown error
-        """
+    async def month_year_to_card_invoice(self, _, account_data):
         LOGGER.debug('Returning last 12 months')
         try:
             now = datetime.now()
@@ -225,122 +107,6 @@ class CardAction:
 
     @require_authentication
     async def get_card_transactions(self, request, account_data):
-        """
-        '/cards/v1/card/{card_id}/transactions':
-        get:
-          tags:
-            - get card transactions
-          operationId: get_card_transactions
-          parameters:
-            - in: path
-              name: card_id
-              type: string
-              required: true
-              description: Card ID
-            - in: query
-              name: date
-              type: string
-              description: Month and year - 02/2019 - MM/YYYY
-          consumes: []
-          produces:
-            - application/json
-
-          responses:
-            '200':
-              description: OK
-              schema:
-                properties:
-                  data:
-                    $ref: '#/definitions/card_transactions'
-                  message:
-                    items:
-                      type: object
-                    type: array
-                  notice:
-                    items:
-                      type: object
-                    type: array
-                  token:
-                        type: string
-            '500':
-              description: Error on processing request
-              schema:
-                properties:
-                  data:
-                  type: object
-
-                  message:
-                    $ref: '#/definitions/message'
-
-                  notice:
-                    items:
-                      type: object
-                    type: array
-
-                  token:
-                      type: string
-            '422':
-                description: Error on processing request
-                schema:
-                    properties:
-                        data:
-                            type: object
-                    message:
-                        $ref: '#/definitions/invalid_date_format'
-                    notice:
-                        items:
-                            type: object
-                            type: array
-                    token:
-                        type: string
-        definitions:
-            message:
-                type: array
-                items:
-                    type: object
-                    properties:
-                        code:
-                            type: string
-                        message:
-                            type: string
-                example:
-                    - code: E031
-                    message: Invalid date format
-            message:
-                type: array
-                items:
-                type: object
-                properties:
-                    code:
-                        type: string
-                    message:
-                        type: string
-                example:
-                    - code: E115
-                    message: Não foi possivel obter a fatura, tente novamente mais tarde
-                    - code: C000
-                    message: Unknown error
-            card_transactions:
-                type: array
-                items:
-                type: object
-                properties:
-                    type:
-                        description: transaction type
-                        type: string
-                    description:
-                        description: transaction description
-                        type: string
-                    value:
-                        description: transaction value
-                        type: number
-                    invoice_code:
-                        description: invoice id
-                        type: string
-                    date:
-                        description: transaction date
-                        type: string
-        """
         try:
             LOGGER.debug(f'Retrieving card transactions to account {account_data["account"]["id"]}')
             tax_id = account_data["account"]["tax_id"]
@@ -406,4 +172,82 @@ class CardAction:
                 message=[CRITICAL_ERROR],
                 status_code=500,
                 token=account_data["token"]
+            )
+
+    @require_authentication
+    async def get_cvc(self, request, account_data):
+        try:
+            LOGGER.debug('CVC card')
+            card_id = request.path_params.get('card_id')
+            cvc = CVCCardService.cvc_card(card_id=card_id)
+            return response_generator.generate(
+                data=cvc,
+                message=[CVC_CARD],
+                status_code=200,
+                token=account_data.get('token')
+            )
+
+        except RequestError:
+            LOGGER.debug('Invalid or non-existent card id')
+            return response_generator.generate(
+                message=[CARD_NOT_FOUND],
+                status_code=404,
+                token=account_data.get('token')
+            )
+
+        except ServerException:
+            LOGGER.debug('The server to get CVC is currently unavailable')
+            return response_generator.generate(
+                message=[SERVICE_UNAVAILABLE],
+                status_code=503,
+                token=account_data.get('token')
+            )
+
+        except Exception:
+            LOGGER.debug(traceback.format_exc())
+            LOGGER.critical('Unknow error on generate CVC')
+
+            return response_generator.generate(
+                message=[CRITICAL_ERROR],
+                status_code=500,
+                token=account_data.get('token')
+            )
+
+    @require_authentication
+    async def get_invoice_expirations(self, request, account_data):
+        try:
+            LOGGER.debug('Invoice expiration day')
+            card_id = request.path_params.get('card_id')
+            invoice_expiration = InvoiceExpirationService.invoice_expiration_day(card_id=card_id)
+            return response_generator.generate(
+                data=invoice_expiration,
+                message=[],
+                status_code=200,
+                token=account_data.get('token')
+            )
+
+        except RequestError:
+            LOGGER.debug('Invalid or non-existent card id')
+            return response_generator.generate(
+                message=[CARD_NOT_FOUND],
+                status_code=404,
+                token=account_data.get('token')
+            )
+
+        except ServerException:
+            LOGGER.debug('The server to get invoice expiration day is currently unavailable')
+            return response_generator.generate(
+                message=[SERVICE_UNAVAILABLE],
+                status_code=503,
+                token=account_data.get('token')
+            )
+
+        except Exception as exception:
+            LOGGER.debug(traceback.format_exc())
+            LOGGER.critical('Unknow error on generate invoice expiration day')
+
+            return response_generator.generate(
+                message=[CRITICAL_ERROR],
+                status_code=500,
+                token=account_data.get('token')
             )

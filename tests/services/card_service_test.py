@@ -4,7 +4,7 @@ import pytest
 from utilslib.exceptions.server import ServerException
 
 from tests.fixtures.card_service_fixture import CARD_LIST
-from connections.dmcard import DmCardConnection
+from connections.dmcard import DMCardConnection
 from services.card_service import CardService, RetrieveCardFailedException, InvalidCardNumberException
 from tests.fixtures import card_service_fixture
 
@@ -83,7 +83,7 @@ class CardServiceTest(unittest.TestCase):
         Test list of cards
         """
         card_mock = self.mocker.patch.object(
-            DmCardConnection,
+            DMCardConnection,
             'get',
             return_value=CARD_LIST
         )

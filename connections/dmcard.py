@@ -1,4 +1,5 @@
 import logging
+from typing import List
 
 from utilslib.connections.base_request import Requests
 from utilslib.exceptions.server import (
@@ -6,22 +7,22 @@ from utilslib.exceptions.server import (
     ServerException
 )
 
-import settings
-
 LOGGER = logging.getLogger('sLogger')
 
 
-class DmCardConnection(Requests):
+class DMCardConnection(Requests):
+    def __init__(self, host: str):
+        self.host = host
 
     def get_cards(self, tax_id: str) -> list:
         """
-        Raises:
-            RequestError: raise if request went wrong
-            ServerException: raise if endpoint is off or not known error happened
+        Exceptions:
+            utilslib.exceptions.server.RequestError: raise if request went wrong
+            utilslib.exceptions.server.ServerException: raise if endpoint is off or not known error happened
         """
         try:
             response = self.get(
-                url=f'{settings.DM_CARD_API_URL}/associados/{tax_id}/cartoes'
+                url=f'{self.host}/associados/{tax_id}/cartoes'
             )
 
             return response
@@ -36,4 +37,102 @@ class DmCardConnection(Requests):
 
         except Exception as error:
             LOGGER.critical("Unkown error getting card list")
+            raise ServerException from error
+
+    def block_card(self, card_id: str) -> bool:
+        """
+        Exceptions:
+            - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
+            - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
+        """
+        try:
+            LOGGER.debug('Blocking card at DMCard')
+            self.post(url=f'{self.host}/Contas/{card_id}/Bloqueio')
+            LOGGER.debug('Card blocking successfully')
+            return True
+
+        except RequestError as error:
+            raise error
+
+        except ServerException as error:
+            LOGGER.debug("DMCard block card endpoint is off")
+            raise error
+
+        except Exception as error:
+            LOGGER.critical("Unkown error on DMCard block card endpoint")
+            raise ServerException from error
+
+    def unblock_card(self, card_id: str) -> bool:
+        """
+        Exceptions:
+            - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
+            - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
+        """
+        try:
+            LOGGER.debug('Unblocking card at DMCard')
+            self.delete(url=f'{self.host}/Contas/{card_id}/Bloqueio')
+            LOGGER.debug('Card unblocking successfully')
+            return True
+
+        except RequestError as error:
+            raise error
+
+        except ServerException as error:
+            LOGGER.debug("DMCard unblock card endpoint is off")
+            raise error
+
+        except Exception as error:
+            LOGGER.critical("Unkown error on DMCard unblock card endpoint")
+            raise ServerException from error
+
+    def get_cvc(self, card_id: str) -> dict:
+        """
+        Exceptions:
+            - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
+            - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
+        """
+        try:
+            LOGGER.debug('CVC card at DMCard')
+            response = self.post(url=f'{self.host}/cartoes/{card_id}/DCVCs')
+            if response.get('Valor'):
+                LOGGER.debug('CVC card successfully')
+                return response
+            LOGGER.error(f'Error at DMCard CVC: {response}')
+            raise RequestError(code=200, body=response)
+
+        except RequestError as error:
+            raise error
+
+        except ServerException as error:
+            LOGGER.debug("DMCard cvc card endpoint is off")
+            raise error
+
+        except Exception as error:
+            LOGGER.critical("Unkown error on DMCard cvc card endpoint")
+            raise ServerException from error
+
+    def get_invoice_expirations(self, invoice_id: str) -> List[dict]:
+        """
+        Exceptions:
+            - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
+            - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
+        """
+        try:
+            LOGGER.debug('Invoice expiration day at DMCard')
+            response = self.get(url=f'{self.host}/cartoes/{invoice_id}/vencimentos')
+            if len(response) > 0 and response[0].get('dia'):
+                LOGGER.debug('Invoice expiration day successfully')
+                return response
+            LOGGER.error(f'Error at DMCard invoice expiration: {response}')
+            raise RequestError(code=200, body=response)
+
+        except RequestError as error:
+            raise error
+
+        except ServerException as error:
+            LOGGER.debug("DMCard invoice expiration day endpoint is off")
+            raise error
+
+        except Exception as error:
+            LOGGER.critical("Unkown error on DMCard invoice expiration day endpoint")
             raise ServerException from error

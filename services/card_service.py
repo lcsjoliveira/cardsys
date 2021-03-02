@@ -1,5 +1,5 @@
 """Module representation to external card service"""
-from connections.dmcard import DmCardConnection
+from connections.dmcard import DMCardConnection
 from parser.card import CardParser
 from utilslib.base_request import External
 
@@ -19,7 +19,7 @@ class CardService(External):
             RetrieveCardFailedException: raise if external call fails or tax_id retrieved from token is invalid
         """
 
-        card_list = DmCardConnection().get_cards(tax_id=tax_id)
+        card_list = DMCardConnection(host=settings.DM_CARD_API_URL).get_cards(tax_id=tax_id)
 
         return CardParser().cards_list(
             card_list=card_list

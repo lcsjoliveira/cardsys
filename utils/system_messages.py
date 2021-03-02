@@ -1,6 +1,11 @@
 CRITICAL_ERROR = {"code": "C000", "message": "Unknown error"}
+SERVICE_UNAVAILABLE = {"code": "C002", "message": "Service unavailable"}
 PROBLEM_RETRIEVING_CARDS = {"code": "E077", "message": "Not possible retrieve customer's cards"}
 PROBLEM_RETRIEVING_CARD_TRANSACTIONS = {"code": "E115",
                                         "message": "Não foi possivel obter a fatura, tente novamente mais tarde"}
 INVALID_DATE_FORMAT = {'code': 'E031', 'message': "Invalid date format"}
 INVALID_CARD_NUMBER = {'code': 'E149', 'message': "Card must be a 4 digit number"}
+BLOCK_CARD = {'code': 'I026', 'message': 'Card successfully blocked'}
+UNBLOCK_CARD = {'code': 'I027', 'message': 'Card successfully unblocked'}
+CARD_NOT_FOUND = {'code': 'E235', 'message': 'Card not found'}
+CVC_CARD = {'code': 'I028', 'message': 'CVC successfully obtained'}
