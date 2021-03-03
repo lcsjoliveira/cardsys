@@ -1,5 +1,4 @@
 """Module representation to external card service"""
-from utilslib.base_request import External
 from utilslib.exceptions.server import RequestError
 
 import settings
@@ -8,7 +7,7 @@ from exceptions.dmcard import RetrieveCardFailedException, InvalidCardNumberExce
 from parser.dmcard.dmcard import DMCardParser
 
 
-class CardService(External):
+class CardService:
     """Class service to external card service"""
 
     def get_customer_cards_by_tax_id(self, tax_id: str) -> list:
