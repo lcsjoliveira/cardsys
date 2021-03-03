@@ -173,7 +173,7 @@ class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
     def test_should_raise_cannot_change_card_expire_invoice(self):
         card_mock = self.mocker.patch.object(Requests, 'put', side_effect=RequestError(
             code='400', body={
-                'message':'Erro ao alterar data de vencimento do cartão: Já foi feita uma alteração recente.'
+                'message': 'Erro ao alterar data de vencimento do cartão: Já foi feita uma alteração recente.'
             }
         ))
 
