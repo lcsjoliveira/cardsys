@@ -81,10 +81,6 @@ class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
         """
         Test list of cards
         """
-        whitelist_mock = self.mocker.patch(
-            'services.api.whitelist_service.WhiteListService.tax_id_in_whitelist',
-            return_value=True
-        )
         card_mock = self.mocker.patch(
             'utilslib.base_request.External.complexity_general_request',
             return_value=card_service_fixture.mock_card_response()
@@ -109,7 +105,6 @@ class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
         assert customer_cards[1]["company_id"] == 24, "get customer cards isn't working properly"
         assert customer_cards[1]["company_name"] == "FARMACONDE", "get customer cards isn't working properly"
         assert customer_cards[1]["status"] == "L", "get customer cards isn't working properly"
-        whitelist_mock.assert_called()
         card_mock.assert_called()
 
     def test_none_tax_id_should_raise_was_not_possible_retrieve_cards(self):
@@ -195,3 +190,4 @@ class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
         expire_invoice_new_date = card_interface.update_card_invoice_expiration_date(card_id, '15')
         assert expire_invoice_new_date['invoice_expiration'] == 15
         card_mock.assert_called()
+
