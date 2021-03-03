@@ -172,8 +172,9 @@ class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
 
     def test_should_raise_cannot_change_card_expire_invoice(self):
         card_mock = self.mocker.patch.object(Requests, 'put', side_effect=RequestError(
-            code='400', body="{'message': "
-            "'Erro ao alterar data de vencimento do cartão: Já foi feita uma alteração recente.'}"
+            code='400', body={
+                'message':'Erro ao alterar data de vencimento do cartão: Já foi feita uma alteração recente.'
+            }
         ))
 
         card_id = "1234"
@@ -182,13 +183,6 @@ class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
         with self.assertRaises(RequestError):
             card_interface.update_card_invoice_expiration_date(card_id, '11')
         card_mock.assert_called()
-
-    def test_should_raise_invalid_card_number_exception_on_change_card_expire_invoice(self):
-        card_id = "123abc"
-        card_interface = CardService()
-
-        with self.assertRaises(InvalidCardNumberException):
-            card_interface.update_card_invoice_expiration_date(card_id, '11')
 
     def test_should_change_card_expire_invoice(self):
         card_mock = self.mocker.patch.object(Requests, 'put', return_value={

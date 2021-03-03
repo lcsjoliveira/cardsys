@@ -1,4 +1,5 @@
 CRITICAL_ERROR = {"code": "C000", "message": "Unknown error"}
+SERVICE_UNAVAILABLE = {'code': 'C002', 'message': 'service unavailable'}
 PROBLEM_RETRIEVING_CARDS = {"code": "E077", "message": "Not possible retrieve customer's cards"}
 PROBLEM_RETRIEVING_CARD_TRANSACTIONS = {"code": "E115",
                                         "message": "Não foi possivel obter a fatura, tente novamente mais tarde"}
@@ -8,7 +9,7 @@ CANNOT_CHANGE_CARD_INVOICE_EXPIRATION = {
     'code': 'E238',
     'message': "Error on update invoice expiration: a recent change was made"
 }
-ERROR_ON_CHANGE_CARD_INVOICE_EXPIRATION = {
-    'code': 'E239',
-    'message': "Was not possible to update invoice expiration"
+COMUNICATION_ERROR = {
+    "code": "E066",
+    "message": "Error communicating to our server"
 }

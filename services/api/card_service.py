@@ -4,6 +4,7 @@ from utilslib.connections.base_request import Requests
 from utilslib.exceptions.server import RequestError
 
 import settings
+from connections.dmcard import DMCardConnection
 from exceptions.dmcard import RetrieveCardFailedException, InvalidCardNumberException, ChangeInvoiceExpireException
 from services.api.whitelist_service import WhiteListService
 
@@ -94,32 +95,15 @@ class CardService(External, Requests):
 
     def update_card_invoice_expiration_date(self, card_id: str, expiration_day: str) -> dict:
         try:
-            if (not card_id.isdigit()) or (len(card_id) != 4):
-                raise InvalidCardNumberException()
-
-            account_id = card_id.split(':')[0]
-            url = f'{settings.DM_CARD_API_URL}/cartoes/{account_id}/vencimentos'
-            data = {
-                "DiaVencimento": int(expiration_day)
-            }
-
-            response = self.put(
-                url=url,
-                json=data
-            )
+            dmcard_connection = DMCardConnection(settings.DM_CARD_API_URL)
+            response = dmcard_connection.update_card_invoice_expiration_date(card_id, expiration_day)
 
             return {
                 "invoice_expiration": response.get('DiaVencimento')
             }
 
-        except InvalidCardNumberException:
-            raise InvalidCardNumberException
-
         except RequestError as error:
-            if error.code == 400:
-                raise ChangeInvoiceExpireException
-            else:
-                raise RequestError(error.code, error.body)
+            raise RequestError(error.code, error.body)
 
         except Exception:
             raise RetrieveCardFailedException

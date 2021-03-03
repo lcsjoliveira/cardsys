@@ -9,10 +9,16 @@ from utilslib import response_generator
 from utilslib.exceptions.server import RequestError
 
 from exceptions.dmcard import ChangeInvoiceExpireException
+from parser.dmcard.dmcard import DMCardParser
 from services.api.card_service import CardService, RetrieveCardFailedException, InvalidCardNumberException
-from utils.system_messages import CRITICAL_ERROR, \
-    PROBLEM_RETRIEVING_CARDS, PROBLEM_RETRIEVING_CARD_TRANSACTIONS, INVALID_DATE_FORMAT, INVALID_CARD_NUMBER, \
-    CANNOT_CHANGE_CARD_INVOICE_EXPIRATION, ERROR_ON_CHANGE_CARD_INVOICE_EXPIRATION
+from utils.system_messages import (
+    CRITICAL_ERROR,
+    PROBLEM_RETRIEVING_CARDS,
+    PROBLEM_RETRIEVING_CARD_TRANSACTIONS,
+    INVALID_DATE_FORMAT,
+    INVALID_CARD_NUMBER,
+    SERVICE_UNAVAILABLE
+)
 
 LOGGER = logging.getLogger('sLogger')
 
@@ -424,44 +430,31 @@ class CardAction:
                 token=account_data["token"]
             )
 
-        except InvalidCardNumberException:
-            LOGGER.debug('Invalid card number informed')
-
-            return response_generator.generate(
-                data=[],
-                message=[INVALID_CARD_NUMBER],
-                status_code=400,
-                token=account_data["token"]
-            )
-
         except RequestError as error:
-            LOGGER.debug(f"Update invoice expire request error, status_code: {error.code}, body: {error.body}")
-            return response_generator.generate(
-                data=[],
-                message=[ERROR_ON_CHANGE_CARD_INVOICE_EXPIRATION],
-                status_code=400,
-                token=account_data["token"]
-            )
-        except ChangeInvoiceExpireException as error:
-            LOGGER.debug(f"Error on update invoice: recent change was made")
+            LOGGER.warning('DMCard server respond with a error')
+            parser = DMCardParser()
+            message, data = parser.error_message(error.body)
 
             return response_generator.generate(
-                data=[],
-                message=[CANNOT_CHANGE_CARD_INVOICE_EXPIRATION],
+                data=data,
+                message=[message],
                 status_code=422,
                 token=account_data["token"]
             )
+
         except RetrieveCardFailedException as ex:
+            LOGGER.debug('Failed to retrieve card from dmcard')
             LOGGER.debug(traceback.format_exc())
             LOGGER.critical(ex)
 
             return response_generator.generate(
                 data=[],
-                message=[PROBLEM_RETRIEVING_CARDS],
+                message=[SERVICE_UNAVAILABLE],
                 status_code=500,
                 token=account_data["token"]
             )
         except Exception as ex:
+            LOGGER.debug(f'Unknown exception when trying to change expire invoice: {ex}')
             LOGGER.debug(traceback.format_exc())
             LOGGER.critical(ex)
 
