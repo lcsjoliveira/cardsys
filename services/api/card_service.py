@@ -5,7 +5,7 @@ from utilslib.exceptions.server import RequestError
 
 import settings
 from connections.dmcard import DMCardConnection
-from exceptions.dmcard import RetrieveCardFailedException, InvalidCardNumberException
+from exceptions.dmcard import RetrieveCardFailedException, InvalidCardNumberException, ChangeInvoiceExpireException
 from services.api.whitelist_service import WhiteListService
 
 
