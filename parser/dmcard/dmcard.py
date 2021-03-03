@@ -7,7 +7,8 @@ LOGGER = logging.getLogger("sLogger")
 
 
 class DMCardParser:
-    def error_message(self, message: dict) -> (dict, dict):
+    @staticmethod
+    def error_message(message: dict) -> (dict, dict):
         LOGGER.debug("parsing message error from DMCard")
         error_translate = ErrorMessage()
 
@@ -23,3 +24,13 @@ class DMCardParser:
         LOGGER.error(f"DMCard message is not mapped - {message}")
 
         return COMUNICATION_ERROR, {}
+
+    @staticmethod
+    def transaction_parser(transaction: dict) -> dict:
+        return ({
+            "type": transaction.get("tipoLancamento").lower(),
+            "description": transaction.get("descricao"),
+            "value": transaction.get("valor"),
+            "invoice_code": transaction.get("codigoFatura"),
+            "date": transaction.get("dataLancamento")
+        })

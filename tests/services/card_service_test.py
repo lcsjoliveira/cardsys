@@ -4,7 +4,11 @@ import pytest
 from utilslib.connections.base_request import Requests
 from utilslib.exceptions.server import RequestError
 
-from services.api.card_service import CardService, RetrieveCardFailedException, InvalidCardNumberException
+from services.api.card_service import (
+    CardService,
+    RetrieveCardFailedException,
+    InvalidCardNumberException
+)
 from tests.fixtures import card_service_fixture
 
 
@@ -20,8 +24,9 @@ class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
         """
         Test list of card transactions
         """
-        card_list_mock = self.mocker.patch(
-            'utilslib.base_request.External.complexity_general_request',
+        card_list_mock = self.mocker.patch.object(
+            Requests,
+            'get',
             return_value=card_service_fixture.mock_card_invoice_http_call()
         )
 
@@ -81,10 +86,12 @@ class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
         """
         Test list of cards
         """
-        card_mock = self.mocker.patch(
-            'utilslib.base_request.External.complexity_general_request',
+        card_list_mock = self.mocker.patch.object(
+            Requests,
+            'get',
             return_value=card_service_fixture.mock_card_response()
         )
+
         tax_id = "42623529515"
         card_interface = CardService()
 
@@ -105,7 +112,7 @@ class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
         assert customer_cards[1]["company_id"] == 24, "get customer cards isn't working properly"
         assert customer_cards[1]["company_name"] == "FARMACONDE", "get customer cards isn't working properly"
         assert customer_cards[1]["status"] == "L", "get customer cards isn't working properly"
-        card_mock.assert_called()
+        card_list_mock.assert_called()
 
     def test_none_tax_id_should_raise_was_not_possible_retrieve_cards(self):
         """
@@ -126,44 +133,6 @@ class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
 
         with self.assertRaises(RetrieveCardFailedException):
             card_interface.get_customer_cards_by_tax_id(tax_id)
-
-    def test_tax_id_in_whitelist_should_return_a_list_of_cards(self):
-        """
-        Test if tax id is in whitelist
-        """
-        card_mock = self.mocker.patch(
-            'utilslib.base_request.External.complexity_general_request',
-            return_value=card_service_fixture.mock_card_response()
-        )
-        whitelist_mock = self.mocker.patch(
-            'services.api.whitelist_service.WhiteListService.tax_id_in_whitelist',
-            return_value=True
-        )
-
-        tax_id = "42623529515"
-        card_interface = CardService()
-
-        customer_cards = card_interface.get_customer_cards_by_tax_id(tax_id)
-
-        assert customer_cards == card_service_fixture.mock_card_response()
-        card_mock.assert_called()
-        whitelist_mock.assert_called()
-
-    def test_tax_id_not_in_whitelist_should_return_empty_response(self):
-        """
-        Test if tax id is in whitelist
-        """
-        whitelist_mock = self.mocker.patch(
-            'services.api.whitelist_service.WhiteListService.tax_id_in_whitelist',
-            return_value=False
-        )
-
-        tax_id = "42623529515"
-        card_interface = CardService()
-        customer_cards = card_interface.get_customer_cards_by_tax_id(tax_id)
-
-        assert customer_cards == []
-        whitelist_mock.assert_called()
 
     def test_should_raise_cannot_change_card_expire_invoice(self):
         card_mock = self.mocker.patch.object(Requests, 'put', side_effect=RequestError(
@@ -190,4 +159,3 @@ class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
         expire_invoice_new_date = card_interface.update_card_invoice_expiration_date(card_id, '15')
         assert expire_invoice_new_date['invoice_expiration'] == 15
         card_mock.assert_called()
-

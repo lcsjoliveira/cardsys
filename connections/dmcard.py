@@ -38,5 +38,49 @@ class DMCardConnection(Requests):
             raise error
 
         except Exception as error:
-            LOGGER.critical("Unkown error getting loan simulation")
+            LOGGER.critical("Unkown error changing invoice expire")
+            raise ServerException from error
+
+    def get_customer_cards_by_tax_id(self, tax_id: str) -> dict:
+        try:
+            LOGGER.debug('Get customer cards on DMCard')
+            url = f'{self.host}/associados/{tax_id}/cartoes'
+
+            return self.get(
+                url=url
+            )
+
+        except RequestError as error:
+            LOGGER.debug(
+                f"Request Error, status_code: {error.code}, body: {error.body}")
+            raise error
+
+        except ServerException as error:
+            LOGGER.debug("Get customer cards endpoint is off")
+            raise error
+
+        except Exception as error:
+            LOGGER.critical("Unkown error getting customer cards")
+            raise ServerException from error
+
+    def get_card_transactions(self, tax_id: str, card_id: str, year_and_month: str) -> dict:
+        try:
+            LOGGER.debug('Get card transactions on DMCard')
+            url = f'{self.host}/associados/{tax_id}/cartoes/{card_id}/fatura?data={year_and_month}'
+
+            return self.get(
+                url=url
+            )
+
+        except RequestError as error:
+            LOGGER.debug(
+                f"Request Error, status_code: {error.code}, body: {error.body}")
+            raise error
+
+        except ServerException as error:
+            LOGGER.debug("Get card transactions endpoint is off")
+            raise error
+
+        except Exception as error:
+            LOGGER.critical("Unkown error getting card transactions")
             raise ServerException from error
