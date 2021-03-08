@@ -15,8 +15,9 @@
       "in": "header"
     }
   },
+  "basePath": "/cards/v1",
   "paths": {
-    "/cards/v1/cards": {
+    "/cards": {
       "get": {
         "security": [
           {
@@ -90,7 +91,7 @@
         }
       }
     },
-    "/cards/v1/card/{card_id}/transactions": {
+    "/card/{card_id}/transactions": {
       "get": {
         "security": [
           {
@@ -243,7 +244,7 @@
         }
       }
     },
-    "/cards/v1/card/{card_id}/block": {
+    "/card/{card_id}/block": {
       "post": {
         "security": [
           {
@@ -421,7 +422,7 @@
         }
       }
     },
-    "/cards/v1/card/{card_id}/unblock": {
+    "/card/{card_id}/unblock": {
       "post": {
         "security": [
           {
@@ -599,7 +600,7 @@
         }
       }
     },
-    "/cards/v1/card/{card_id}/cvc": {
+    "/card/{card_id}/cvc": {
       "get": {
         "security": [
           {
@@ -777,7 +778,7 @@
         }
       }
     },
-    "/cards/v1/card_invoice_month_year": {
+    "/card_invoice_month_year": {
       "get": {
         "security": [
           {
@@ -855,7 +856,7 @@
         }
       }
     },
-    "/cards/v1/cards/{card_id}/invoice_expiration": {
+    "/cards/{card_id}/invoice_expiration": {
       "get": {
         "security": [
           {
