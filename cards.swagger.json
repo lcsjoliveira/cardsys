@@ -4,17 +4,7 @@
     "version": "v1",
     "title": "CardSys"
   },
-  "schemes": [
-    "http",
-    "https"
-  ],
-  "securityDefinitions": {
-    "Bearer": {
-      "type": "apiKey",
-      "name": "Authorization",
-      "in": "header"
-    }
-  },
+  "host": "gateway.dmcardapi.com.br",
   "basePath": "/cards/v1",
   "paths": {
     "/cards": {
@@ -27,7 +17,6 @@
         "tags": [
           "search customer cards"
         ],
-        "operationId": "search_customer_cards",
         "consumes": [],
         "produces": [
           "application/json"
@@ -88,7 +77,9 @@
               }
             }
           }
-        }
+        },
+        "x-auth-type": "Application & Application User",
+        "x-throttling-tier": "Unlimited"
       }
     },
     "/card/{card_id}/transactions": {
@@ -101,7 +92,6 @@
         "tags": [
           "search customer cards"
         ],
-        "operationId": "get_card_transactions",
         "parameters": [
           {
             "name": "X-Authorization",
@@ -129,7 +119,6 @@
             "description": "Type of view"
           }
         ],
-        "consumes": [],
         "produces": [
           "application/json"
         ],
@@ -241,7 +230,9 @@
               }
             }
           }
-        }
+        },
+        "x-auth-type": "Application & Application User",
+        "x-throttling-tier": "Unlimited"
       }
     },
     "/card/{card_id}/block": {
@@ -254,7 +245,6 @@
         "tags": [
           "block and unblock card"
         ],
-        "operationId": "block_card",
         "parameters": [
           {
             "name": "X-Authorization",
@@ -270,7 +260,6 @@
             "description": "Card ID"
           }
         ],
-        "consumes": [],
         "produces": [
           "application/json"
         ],
@@ -419,7 +408,9 @@
               }
             }
           }
-        }
+        },
+        "x-auth-type": "Application & Application User",
+        "x-throttling-tier": "Unlimited"
       }
     },
     "/card/{card_id}/unblock": {
@@ -432,7 +423,6 @@
         "tags": [
           "block and unblock card"
         ],
-        "operationId": "unblock_card",
         "parameters": [
           {
             "name": "X-Authorization",
@@ -448,7 +438,6 @@
             "description": "Card ID"
           }
         ],
-        "consumes": [],
         "produces": [
           "application/json"
         ],
@@ -597,7 +586,9 @@
               }
             }
           }
-        }
+        },
+        "x-auth-type": "Application & Application User",
+        "x-throttling-tier": "Unlimited"
       }
     },
     "/card/{card_id}/cvc": {
@@ -610,7 +601,6 @@
         "tags": [
           "search customer cards"
         ],
-        "operationId": "get_cvc_card",
         "parameters": [
           {
             "name": "X-Authorization",
@@ -626,7 +616,6 @@
             "description": "Card ID"
           }
         ],
-        "consumes": [],
         "produces": [
           "application/json"
         ],
@@ -775,7 +764,9 @@
               }
             }
           }
-        }
+        },
+        "x-auth-type": "Application & Application User",
+        "x-throttling-tier": "Unlimited"
       }
     },
     "/card_invoice_month_year": {
@@ -788,7 +779,6 @@
         "tags": [
           "search customer cards"
         ],
-        "operationId": "get_card_transactions_month_year",
         "parameters": [
           {
             "name": "X-Authorization",
@@ -853,7 +843,9 @@
               }
             }
           }
-        }
+        },
+        "x-auth-type": "Application & Application User",
+        "x-throttling-tier": "Unlimited"
       }
     },
     "/cards/{card_id}/invoice_expiration": {
@@ -866,7 +858,6 @@
         "tags": [
           "search invoice expiration cards"
         ],
-        "operationId": "get_invoice_expiration_card",
         "parameters": [
           {
             "name": "X-Authorization",
@@ -882,7 +873,6 @@
             "description": "Card ID"
           }
         ],
-        "consumes": [],
         "produces": [
           "application/json"
         ],
@@ -1014,7 +1004,9 @@
               }
             }
           }
-        }
+        },
+        "x-auth-type": "Application & Application User",
+        "x-throttling-tier": "Unlimited"
       }
     }
   },
@@ -1187,5 +1179,22 @@
         }
       }
     }
-  }
+  },
+  "securityDefinitions": {
+    "Bearer": {
+      "in": "header",
+      "name": "bearer",
+      "type": "apiKey"
+    },
+    "default": {
+      "type": "oauth2",
+      "authorizationUrl": "https://gateway.api.cloud.wso2.com/authorize",
+      "flow": "implicit",
+      "scopes": {}
+    }
+  },
+  "schemes": [
+    "https",
+    "http"
+  ]
 }
