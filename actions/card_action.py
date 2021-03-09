@@ -427,7 +427,7 @@ class CardAction:
 
             return response_generator.generate(
                 data=new_expiration_date,
-                token=account_data["token"]
+                token=account_data.get('token')
             )
 
         except RequestError as error:
@@ -439,28 +439,26 @@ class CardAction:
                 data=data,
                 message=[message],
                 status_code=422,
-                token=account_data["token"]
+                token=account_data.get('token')
             )
 
         except RetrieveCardFailedException as ex:
-            LOGGER.debug('Failed to retrieve card from dmcard')
             LOGGER.debug(traceback.format_exc())
-            LOGGER.critical(ex)
+            LOGGER.critical('Failed to retrieve card from dmcard')
 
             return response_generator.generate(
                 data=[],
                 message=[SERVICE_UNAVAILABLE],
                 status_code=500,
-                token=account_data["token"]
+                token=account_data.get('token')
             )
         except Exception as ex:
-            LOGGER.debug(f'Unknown exception when trying to change expire invoice: {ex}')
             LOGGER.debug(traceback.format_exc())
-            LOGGER.critical(ex)
+            LOGGER.critical(f'Unknown exception when trying to change expire invoice: {ex}')
 
             return response_generator.generate(
                 data=[],
                 message=[CRITICAL_ERROR],
                 status_code=500,
-                token=account_data["token"]
+                token=account_data.get('token')
             )

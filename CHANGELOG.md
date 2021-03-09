@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## Release [0.8.0] - 2021-03-01
 ### Added
+- Added invoice expiration endpoint [Marcio Leite](https://github.com/Marcio-Leite)
 
 ## Release [0.7.1] - 2021-02-09
 ### Changed

@@ -78,16 +78,10 @@ class CardService:
             raise RetrieveCardFailedException
 
     def update_card_invoice_expiration_date(self, card_id: str, expiration_day: str) -> dict:
-        try:
-            dmcard_connection = DMCardConnection(settings.DM_CARD_API_URL)
-            response = dmcard_connection.update_card_invoice_expiration_date(card_id, expiration_day)
 
-            return {
-                "invoice_expiration": response.get('DiaVencimento')
-            }
+        dmcard_connection = DMCardConnection(settings.DM_CARD_API_URL)
+        response = dmcard_connection.update_card_invoice_expiration_date(card_id, expiration_day)
 
-        except RequestError as error:
-            raise RequestError(error.code, error.body)
-
-        except Exception:
-            raise RetrieveCardFailedException
+        return {
+            "invoice_expiration": response.get('DiaVencimento')
+        }

@@ -27,10 +27,10 @@ class DMCardParser:
 
     @staticmethod
     def transaction_parser(transaction: dict) -> dict:
-        return ({
+        return {
             "type": transaction.get("tipoLancamento").lower(),
             "description": transaction.get("descricao"),
             "value": transaction.get("valor"),
             "invoice_code": transaction.get("codigoFatura"),
             "date": transaction.get("dataLancamento")
-        })
+        }
