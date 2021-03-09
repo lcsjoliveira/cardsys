@@ -131,8 +131,8 @@ class CardServiceTest(unittest.TestCase):
             card_interface.get_customer_cards_by_tax_id(tax_id)
 
     def test_change_card_password_return_true(self):
-        tax_id="00000000191"
-        card_id="any"
+        tax_id = "00000000191"
+        card_id = "any"
         payload = {
             "current_password": "576212",
             "new_password": "325445",
