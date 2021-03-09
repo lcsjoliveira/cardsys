@@ -145,7 +145,10 @@ class DMCardConnection(Requests):
         """
         try:
             LOGGER.debug('Updating card password')
-            response = self.put(url=f'{self.host}/associados/{tax_id}/cartoes/{card_id}/senha')
+            self.put(
+                url=f'{self.host}/associados/{tax_id}/cartoes/{card_id}/senha',
+                data=payload
+            )
 
             return True
 
