@@ -4,7 +4,7 @@ import pytest
 from utilslib.connections.base_request import Requests
 from utilslib.exceptions.server import RequestError
 
-from services.api.card_service import (
+from services.card_service import (
     CardService,
     RetrieveCardFailedException,
     InvalidCardNumberException

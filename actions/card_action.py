@@ -8,9 +8,8 @@ from dateutil.relativedelta import relativedelta
 from utilslib import response_generator
 from utilslib.exceptions.server import RequestError
 
-from exceptions.dmcard import ChangeInvoiceExpireException
 from parser.dmcard.dmcard import DMCardParser
-from services.api.card_service import CardService, RetrieveCardFailedException, InvalidCardNumberException
+from services.card_service import CardService, RetrieveCardFailedException, InvalidCardNumberException
 from utils.system_messages import (
     CRITICAL_ERROR,
     PROBLEM_RETRIEVING_CARDS,
@@ -420,8 +419,8 @@ class CardAction:
             LOGGER.debug(f'Updating card invoice expire day to account {account_data["account"]["id"]}')
 
             card_service = CardService()
-            card_id = request.path_params['card_id']
-            expiration_day = body['invoice_expiration']
+            card_id = request.path_params.get('card_id')
+            expiration_day = body.get('invoice_expiration')
 
             new_expiration_date = card_service.update_card_invoice_expiration_date(card_id, expiration_day)
 
