@@ -1,5 +1,4 @@
 """Module representation to external card service"""
-from utilslib.exceptions.server import RequestError
 
 import settings
 from connections.dmcard import DMCardConnection
