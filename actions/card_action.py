@@ -23,7 +23,8 @@ from utils.system_messages import (
     INVALID_CARD_NUMBER,
     CARD_NOT_FOUND,
     CVC_CARD,
-    SERVICE_UNAVAILABLE
+    SERVICE_UNAVAILABLE,
+    PASSWORD_CARD_UPDATED
 )
 from services.cvc_card import CVCCardService
 from services.invoice_expiration_card import InvoiceExpirationService
@@ -245,6 +246,52 @@ class CardAction:
         except Exception as exception:
             LOGGER.debug(traceback.format_exc())
             LOGGER.critical('Unknow error on generate invoice expiration day')
+
+            return response_generator.generate(
+                message=[CRITICAL_ERROR],
+                status_code=500,
+                token=account_data.get('token')
+            )
+
+    @require_authentication
+    async def change_card_password(self, request, account_data):
+        try:
+            LOGGER.debug('Changing card password')
+            body = await request.json()
+            tax_id = account_data["account"]["tax_id"]
+            card_id = request.path_params.get('card_id')
+
+            CardService().update_card_password(
+                payload=body,
+                card_id=card_id,
+                tax_id=tax_id
+            )
+
+            LOGGER.debug('Card password updated successfully')
+            return response_generator.generate(
+                message=[],
+                token=account_data.get('token')
+            )
+
+        except RequestError:
+            LOGGER.debug('Invalid or non-existent card id')
+            return response_generator.generate(
+                message=[PASSWORD_CARD_UPDATED],
+                status_code=404,
+                token=account_data.get('token')
+            )
+
+        except ServerException:
+            LOGGER.debug('The server update card password is currently unavailable')
+            return response_generator.generate(
+                message=[SERVICE_UNAVAILABLE],
+                status_code=503,
+                token=account_data.get('token')
+            )
+
+        except Exception as exception:
+            LOGGER.debug(traceback.format_exc())
+            LOGGER.critical('Unknow error on update card password')
 
             return response_generator.generate(
                 message=[CRITICAL_ERROR],

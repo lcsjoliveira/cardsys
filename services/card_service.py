@@ -76,3 +76,21 @@ class CardService(External):
             raise InvalidCardNumberException
         except Exception:
             raise RetrieveCardFailedException
+
+    def update_card_password(self, payload: dict, card_id: str, tax_id: str) -> bool:
+        """
+        Exceptions:
+            - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
+            - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
+        """
+        parsed_payload = CardParser().change_password_card(
+            payload=payload,
+        )
+
+        DMCardConnection().update_card_password(
+            payload=payload,
+            card_id=card_id,
+            tax_id=tax_id
+        )
+
+        return True
