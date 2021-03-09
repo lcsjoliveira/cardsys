@@ -56,10 +56,10 @@ class DmCardConnectionTest(unittest.TestCase):
         dmcard_connection = DMCardConnection(host=settings.DM_CARD_API_URL)
 
         updated = dmcard_connection.update_card_password(
-                payload=fake_data,
-                card_id=card_id,
-                tax_id=tax_id
-            )
+            payload=fake_data,
+            card_id=card_id,
+            tax_id=tax_id
+        )
 
         assert updated
 
