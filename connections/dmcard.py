@@ -136,3 +136,26 @@ class DMCardConnection(Requests):
         except Exception as error:
             LOGGER.critical("Unkown error on DMCard invoice expiration day endpoint")
             raise ServerException from error
+
+    def update_card_password(self, payload: dict, card_id: str, tax_id: str) -> bool:
+        """
+        Exceptions:
+            - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
+            - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
+        """
+        try:
+            LOGGER.debug('Updating card password')
+            response = self.put(url=f'{self.host}/associados/{tax_id}/cartoes/{card_id}/senha')
+
+            return True
+
+        except RequestError as error:
+            raise error
+
+        except ServerException as error:
+            LOGGER.debug("DMCard change password endpoint is off")
+            raise error
+
+        except Exception as error:
+            LOGGER.critical("Unkown error on DMCard change password endpoint")
+            raise ServerException from error
