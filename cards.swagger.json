@@ -848,7 +848,7 @@
         "x-throttling-tier": "Unlimited"
       }
     },
-    "/cards/{card_id}/invoice_expiration": {
+    "/card/{card_id}/invoice_expiration": {
       "get": {
         "security": [
           {
@@ -883,6 +883,189 @@
               "properties": {
                 "data": {
                   "$ref": "#/definitions/invoice_expiration_card"
+                },
+                "message": {
+                  "example": []
+                },
+                "notice": {
+                  "example": []
+                },
+                "token": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Card not found",
+            "schema": {
+              "properties": {
+                "data": {
+                  "type": "object"
+                },
+                "message": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "example": [
+                    {
+                      "code": "E235",
+                      "message": "Card not found"
+                    }
+                  ]
+                },
+                "notice": {
+                  "example": []
+                },
+                "token": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error on processing request",
+            "schema": {
+              "properties": {
+                "data": {
+                  "type": "object"
+                },
+                "message": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "example": [
+                    {
+                      "code": "C000",
+                      "message": "Unknown error"
+                    }
+                  ]
+                },
+                "notice": {
+                  "example": []
+                },
+                "token": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
+            "schema": {
+              "properties": {
+                "data": {
+                  "type": "object"
+                },
+                "message": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "example": [
+                    {
+                      "code": "C002",
+                      "message": "Service unavailable"
+                    }
+                  ]
+                },
+                "notice": {
+                  "example": []
+                },
+                "token": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "x-auth-type": "Application & Application User",
+        "x-throttling-tier": "Unlimited"
+      },
+      "patch": {
+        "security": [
+          {
+            "Bearer": []
+          }
+        ],
+        "tags": [
+          "change invoice expiration of a card"
+        ],
+        "parameters": [
+          {
+            "name": "X-Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "path",
+            "name": "card_id",
+            "type": "string",
+            "required": true,
+            "description": "Card ID"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "properties": {
+                "invoice_expiration": {
+                  "example": 13,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "invoice_expiration"
+              ],
+              "type": "object"
+            }
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "properties": {
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "invoice_expiration": {
+                      "description": "invoice expiration",
+                      "type": "number",
+                      "example": 15
+                    }
+                  }
                 },
                 "message": {
                   "example": []
@@ -1110,15 +1293,18 @@
         "properties": {
           "invoice_expiration": {
             "description": "invoice expiration",
-            "type": "number"
+            "type": "number",
+            "example": 15
           },
           "better_shop_day": {
             "description": "best day to buy",
-            "type": "number"
+            "type": "number",
+            "example": 5
           },
           "invoice_closing": {
             "description": "card invoice closing",
-            "type": "number"
+            "type": "number",
+            "example": 10
           }
         }
       }
