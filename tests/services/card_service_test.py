@@ -2,7 +2,6 @@ import unittest
 
 import pytest
 from utilslib.exceptions.server import (
-    ServerException,
     RequestError
 )
 from tests.fixtures.card_service_fixture import CARD_LIST

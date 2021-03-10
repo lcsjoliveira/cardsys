@@ -5,7 +5,6 @@ from utilslib.exceptions.server import RequestError
 
 from services.invoice_expiration_card import InvoiceExpirationService
 from tests.fixtures.invoice_expiration_fixture import (
-    INVOICE_EXPIRATION_DMCARD_ERROR,
     INVOICE_EXPIRATION_DMCARD,
     INVOICE_EXPIRATION
 )
