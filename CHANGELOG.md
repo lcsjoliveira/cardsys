@@ -5,7 +5,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## Release [0.8.3] - 2021-03-10
 ### Added
-- Added key is_is_expired in card [Ramiro Alvaro](https://github.com/ramiroalvaro)
+- Added key is_expired in card [Ramiro Alvaro](https://github.com/ramiroalvaro)
 
 ## Release [0.8.2] - 2021-02-22
 ### Added

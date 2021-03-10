@@ -77,4 +77,4 @@ class CardParser:
         if not provisional:
             return False
         expiration_date = datetime.strptime(expiration_date, '%d%m%y')
-        return expiration_date <= datetime.now()
+        return expiration_date.date() < datetime.now().date()
