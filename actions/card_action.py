@@ -54,9 +54,9 @@ class CardAction:
                 token=account_data["token"]
             )
 
-        except RequestError as ex:
+        except (RetrieveCardFailedException, RequestError):
             LOGGER.debug(traceback.format_exc())
-            LOGGER.critical(ex)
+            LOGGER.critical("Error on getting cards")
 
             return response_generator.generate(
                 data=[],
@@ -65,9 +65,9 @@ class CardAction:
                 token=account_data["token"]
             )
 
-        except (ServerException, Exception) as ex:
+        except (ServerException, Exception):
             LOGGER.debug(traceback.format_exc())
-            LOGGER.critical(ex)
+            LOGGER.critical("Error on getting cards")
 
             return response_generator.generate(
                 data=[],
@@ -142,9 +142,9 @@ class CardAction:
                 token=account_data["token"]
             )
 
-        except RetrieveCardFailedException as ex:
+        except RetrieveCardFailedException:
             LOGGER.debug(traceback.format_exc())
-            LOGGER.critical(ex)
+            LOGGER.critical("Error on getting cards")
 
             return response_generator.generate(
                 data=[],

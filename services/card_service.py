@@ -14,16 +14,14 @@ class CardService:
         Raises:
             RetrieveCardFailedException: raise if external call fails or tax_id retrieved from token is invalid
         """
+        if not isinstance(tax_id, str) or not str.isdigit(tax_id):
+            raise RetrieveCardFailedException
 
-        try:
-            if not isinstance(tax_id, str) or not str.isdigit(tax_id):
-                raise RetrieveCardFailedException
-
-            dmcard_connection = DMCardConnection(settings.DM_CARD_API_URL)
-            response = dmcard_connection.get_cards(tax_id=tax_id)
+        dmcard_connection = DMCardConnection(settings.DM_CARD_API_URL)
+        response = dmcard_connection.get_cards(tax_id=tax_id)
 
         return CardParser().cards_list(
-            card_list=card_list
+            card_list=response
         )
 
     def get_card_transactions(self, tax_id, card_id: str, year_and_month: str) -> list:

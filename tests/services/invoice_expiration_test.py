@@ -41,14 +41,3 @@ class TestInvoiceExpirationService(unittest.TestCase):
             InvoiceExpirationService.invoice_expiration_day(
                 card_id='8036014:9984008'
             )
-
-    def test_invoice_expiration_failure_data_error(self):
-        self.mocker.patch.object(
-            Requests,
-            'get',
-            return_value=INVOICE_EXPIRATION_DMCARD_ERROR
-        )
-        with self.assertRaises(RequestError):
-            InvoiceExpirationService.invoice_expiration_day(
-                card_id='8036014:9984008'
-            )

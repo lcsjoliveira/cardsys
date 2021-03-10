@@ -49,7 +49,7 @@ class Router:
                 methods=['GET']
             ),
             Route(
-                f'{BASE_PATH}/cards/' + '{card_id}' + '/invoice_expirations',
+                f'{BASE_PATH}/card/' + '{card_id}' + '/invoice_expiration',
                 CardAction().get_invoice_expirations,
                 methods=['GET']
             ),

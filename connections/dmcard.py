@@ -150,11 +150,8 @@ class DMCardConnection(Requests):
         try:
             LOGGER.debug('Invoice expiration day at DMCard')
             response = self.get(url=f'{self.host}/cartoes/{invoice_id}/vencimentos')
-            if len(response) > 0 and response[0].get('dia'):
-                LOGGER.debug('Invoice expiration day successfully')
-                return response
-            LOGGER.error(f'Error at DMCard invoice expiration: {response}')
-            raise RequestError(code=200, body=response)
+            LOGGER.debug('Invoice expiration day successfully')
+            return response
 
         except RequestError as error:
             raise error
@@ -165,28 +162,6 @@ class DMCardConnection(Requests):
 
         except Exception as error:
             LOGGER.critical("Unkown error on DMCard invoice expiration day endpoint")
-
-    def get_customer_cards_by_tax_id(self, tax_id: str) -> dict:
-        try:
-            LOGGER.debug('Get customer cards on DMCard')
-            url = f'{self.host}/associados/{tax_id}/cartoes'
-
-            return self.get(
-                url=url
-            )
-
-        except RequestError as error:
-            LOGGER.debug(
-                f"Request Error, status_code: {error.code}, body: {error.body}")
-            raise error
-
-        except ServerException as error:
-            LOGGER.debug("Get customer cards endpoint is off")
-            raise error
-
-        except Exception as error:
-            LOGGER.critical("Unkown error getting customer cards")
-            raise ServerException from error
 
     def get_card_transactions(self, tax_id: str, card_id: str, year_and_month: str) -> dict:
         try:

@@ -99,7 +99,7 @@ class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
         tax_id = "42623529515"
         card_interface = CardService()
 
-        customer_cards = card_interface.get_cards(tax_id)
+        customer_cards = card_interface.get_customer_cards_by_tax_id(tax_id)
 
         assert customer_cards[0]["card"] == "6048 **** **** 5777", "get customer cards isn't working properly"
         assert customer_cards[0]["better_shop_day"] == 14, "get customer cards isn't working properly"
@@ -125,8 +125,8 @@ class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
         tax_id = None
         card_interface = CardService()
 
-        with self.assertRaises(ServerException):
-            card_interface.get_cards(tax_id)
+        with self.assertRaises(RetrieveCardFailedException):
+            card_interface.get_customer_cards_by_tax_id(tax_id)
 
     def test_invalid_tax_id_should_raise_was_not_possible_retrieve_cards(self):
         """
@@ -135,8 +135,8 @@ class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
         tax_id = "invalid_tax_id_123"
         card_interface = CardService()
 
-        with self.assertRaises(ServerException):
-            card_interface.get_cards(tax_id)
+        with self.assertRaises(RetrieveCardFailedException):
+            card_interface.get_customer_cards_by_tax_id(tax_id)
 
     def test_should_raise_cannot_change_card_expire_invoice(self):
         card_mock = self.mocker.patch.object(Requests, 'put', side_effect=RequestError(
