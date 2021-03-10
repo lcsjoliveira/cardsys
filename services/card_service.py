@@ -1,16 +1,12 @@
 """Module representation to external card service"""
-from connections.dmcard import DMCardConnection
-from parser.card import CardParser
-from utilslib.base_request import External
-
 import settings
-from exceptions.card import (
-    InvalidCardNumberException,
-    RetrieveCardFailedException
-)
+from connections.dmcard import DMCardConnection
+from exceptions.dmcard import RetrieveCardFailedException, InvalidCardNumberException
+from parser.dmcard.dmcard import DMCardParser
+from parser.card import CardParser
 
 
-class CardService(External):
+class CardService:
     """Class service to external card service"""
 
     def get_customer_cards_by_tax_id(self, tax_id: str) -> list:
@@ -19,7 +15,12 @@ class CardService(External):
             RetrieveCardFailedException: raise if external call fails or tax_id retrieved from token is invalid
         """
 
-        card_list = DMCardConnection(host=settings.DM_CARD_API_URL).get_cards(tax_id=tax_id)
+        try:
+            if not isinstance(tax_id, str) or not str.isdigit(tax_id):
+                raise RetrieveCardFailedException
+
+            dmcard_connection = DMCardConnection(settings.DM_CARD_API_URL)
+            response = dmcard_connection.get_cards(tax_id=tax_id)
 
         return CardParser().cards_list(
             card_list=card_list
@@ -44,17 +45,14 @@ class CardService(External):
             if (not card_id.isdigit()) or (len(card_id) != 4):
                 raise InvalidCardNumberException()
 
-            dm_card_api_url = settings.DM_CARD_API_URL
-            link_target = f'{dm_card_api_url}/associados/{tax_id}/cartoes/{card_id}/fatura?data={year_and_month}'
-            response = self.complexity_general_request(
-                link_target=link_target,
-                http_verb='get'
+            dmcard_connection = DMCardConnection(settings.DM_CARD_API_URL)
+            response = dmcard_connection.get_card_transactions(
+                tax_id=tax_id,
+                card_id=card_id,
+                year_and_month=year_and_month
             )
 
-            if 'lancamentos' in response:
-                transactions = response.get('lancamentos')
-            else:
-                raise RetrieveCardFailedException
+            transactions = response.get('lancamentos')
 
             parsed_response = []
 
@@ -63,16 +61,19 @@ class CardService(External):
                 if transaction_date == 'NULL':
                     continue
 
-                parsed_response.append({
-                    "type": transaction.get("tipoLancamento").lower(),
-                    "description": transaction.get("descricao"),
-                    "value": transaction.get("valor"),
-                    "invoice_code": transaction.get("codigoFatura"),
-                    "date": transaction_date
-                })
+                parsed_response.append(DMCardParser.transaction_parser(transaction=transaction))
 
             return parsed_response
         except InvalidCardNumberException:
             raise InvalidCardNumberException
         except Exception:
             raise RetrieveCardFailedException
+
+    def update_card_invoice_expiration_date(self, card_id: str, expiration_day: str) -> dict:
+
+        dmcard_connection = DMCardConnection(settings.DM_CARD_API_URL)
+        response = dmcard_connection.update_card_invoice_expiration_date(card_id, expiration_day)
+
+        return {
+            "invoice_expiration": response.get('DiaVencimento')
+        }

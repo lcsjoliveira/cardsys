@@ -9,3 +9,11 @@ BLOCK_CARD = {'code': 'I026', 'message': 'Card successfully blocked'}
 UNBLOCK_CARD = {'code': 'I027', 'message': 'Card successfully unblocked'}
 CARD_NOT_FOUND = {'code': 'E235', 'message': 'Card not found'}
 CVC_CARD = {'code': 'I028', 'message': 'CVC successfully obtained'}
+CANNOT_CHANGE_CARD_INVOICE_EXPIRATION = {
+    'code': 'E238',
+    'message': "Error on update invoice expiration: a recent change was made"
+}
+COMUNICATION_ERROR = {
+    "code": "E066",
+    "message": "Error communicating to our server"
+}
