@@ -269,14 +269,14 @@ class CardAction:
 
             LOGGER.debug('Card password updated successfully')
             return response_generator.generate(
-                message=[],
+                message=[PASSWORD_CARD_UPDATED],
                 token=account_data.get('token')
             )
 
         except RequestError:
             LOGGER.debug('Invalid or non-existent card id')
             return response_generator.generate(
-                message=[PASSWORD_CARD_UPDATED],
+                message=[CARD_NOT_FOUND],
                 status_code=404,
                 token=account_data.get('token')
             )
