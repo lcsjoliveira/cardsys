@@ -32,6 +32,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Added
 - Integration with DMCard for card block and unblock [Ramiro Alvaro](https://github.com/ramiroalvaro)
 
+## Release [0.7.2] - 2021-03-01
+### Added
+- Added invoice expiration endpoint [Marcio Leite](https://github.com/Marcio-Leite)
+
 ## Release [0.7.1] - 2021-02-09
 ### Changed
 - Use card mock to get card transactions [Marcio Leite](https://github.com/Marcio-Leite)

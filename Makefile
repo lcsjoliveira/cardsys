@@ -26,11 +26,9 @@ update-images:
 		$$(aws ecr get-login --no-include-email) || true
 	docker pull 879473356390.dkr.ecr.sa-east-1.amazonaws.com/gypz-python:$(VERSION)
 	docker pull 879473356390.dkr.ecr.sa-east-1.amazonaws.com/gypz-mock:$(ENVIRONMENT_TAG)
-ifdef tests
 	docker pull 879473356390.dkr.ecr.sa-east-1.amazonaws.com/account:$(ENVIRONMENT_TAG)
 	docker pull 879473356390.dkr.ecr.sa-east-1.amazonaws.com/auth:$(ENVIRONMENT_TAG)
 	docker pull 879473356390.dkr.ecr.sa-east-1.amazonaws.com/notification:$(ENVIRONMENT_TAG)
-endif
 
 build:
 	$(CARD) $(shell $(DEV) && echo $(CARD_DEV)) build --build-arg VERSION=$(VERSION)

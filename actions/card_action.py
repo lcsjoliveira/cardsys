@@ -15,6 +15,7 @@ from services.card_service import (
     RetrieveCardFailedException,
     InvalidCardNumberException
 )
+from parser.dmcard.dmcard import DMCardParser
 from utils.system_messages import (
     CRITICAL_ERROR,
     PROBLEM_RETRIEVING_CARDS,
@@ -28,7 +29,6 @@ from utils.system_messages import (
 )
 from services.cvc_card import CVCCardService
 from services.invoice_expiration_card import InvoiceExpirationService
-
 LOGGER = logging.getLogger('sLogger')
 
 
@@ -55,9 +55,9 @@ class CardAction:
                 token=account_data["token"]
             )
 
-        except RequestError as ex:
+        except (RetrieveCardFailedException, RequestError):
             LOGGER.debug(traceback.format_exc())
-            LOGGER.critical(ex)
+            LOGGER.critical("Error on getting cards")
 
             return response_generator.generate(
                 data=[],
@@ -66,9 +66,9 @@ class CardAction:
                 token=account_data["token"]
             )
 
-        except (ServerException, Exception) as ex:
+        except (ServerException, Exception):
             LOGGER.debug(traceback.format_exc())
-            LOGGER.critical(ex)
+            LOGGER.critical("Error on getting cards")
 
             return response_generator.generate(
                 data=[],
@@ -143,9 +143,9 @@ class CardAction:
                 token=account_data["token"]
             )
 
-        except RetrieveCardFailedException as ex:
+        except RetrieveCardFailedException:
             LOGGER.debug(traceback.format_exc())
-            LOGGER.critical(ex)
+            LOGGER.critical("Error on getting cards")
 
             return response_generator.generate(
                 data=[],
@@ -230,6 +230,7 @@ class CardAction:
         except RequestError:
             LOGGER.debug('Invalid or non-existent card id')
             return response_generator.generate(
+                data=[],
                 message=[CARD_NOT_FOUND],
                 status_code=404,
                 token=account_data.get('token')
@@ -238,16 +239,68 @@ class CardAction:
         except ServerException:
             LOGGER.debug('The server to get invoice expiration day is currently unavailable')
             return response_generator.generate(
+                data=[],
                 message=[SERVICE_UNAVAILABLE],
                 status_code=503,
                 token=account_data.get('token')
             )
 
-        except Exception as exception:
+        except Exception:
             LOGGER.debug(traceback.format_exc())
             LOGGER.critical('Unknow error on generate invoice expiration day')
 
             return response_generator.generate(
+                data=[],
+                message=[CRITICAL_ERROR],
+                status_code=500,
+                token=account_data.get('token')
+            )
+
+    @require_authentication
+    async def change_card_invoice_expire_day(self, request, account_data):
+        try:
+            body = await request.json()
+            LOGGER.debug(f'Updating card invoice expire day to account {account_data["account"]["id"]}')
+
+            card_service = CardService()
+            card_id = request.path_params.get('card_id')
+            expiration_day = body.get('invoice_expiration')
+
+            new_expiration_date = card_service.update_card_invoice_expiration_date(card_id, expiration_day)
+
+            return response_generator.generate(
+                data=new_expiration_date,
+                token=account_data.get('token')
+            )
+
+        except RequestError as error:
+            LOGGER.warning('DMCard server respond with a error')
+            parser = DMCardParser()
+            message, data = parser.error_message(error.body)
+
+            return response_generator.generate(
+                data=data,
+                message=[message],
+                status_code=422,
+                token=account_data.get('token')
+            )
+
+        except RetrieveCardFailedException:
+            LOGGER.debug(traceback.format_exc())
+            LOGGER.critical('Failed to retrieve card from dmcard')
+            return response_generator.generate(
+                data=[],
+                message=[SERVICE_UNAVAILABLE],
+                status_code=500,
+                token=account_data.get('token')
+            )
+
+        except Exception:
+            LOGGER.debug(traceback.format_exc())
+            LOGGER.critical(f'Unknown exception when trying to change expire invoice')
+
+            return response_generator.generate(
+                data=[],
                 message=[CRITICAL_ERROR],
                 status_code=500,
                 token=account_data.get('token')

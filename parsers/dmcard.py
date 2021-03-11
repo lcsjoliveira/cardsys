@@ -22,5 +22,6 @@ class DMCardParser:
         }
         return invoice_expiration
 
-    def invoice_expiration_day(self, invoice_expiration_data: List[dict]) -> List[dict]:
-        return [self.__invoice_expiration(invoice_expiration) for invoice_expiration in invoice_expiration_data]
+    def invoice_expiration_day(self, invoice_expiration_data: dict) -> List[dict]:
+        expirations = invoice_expiration_data.get("possiveisDiasVencimento")
+        return [self.__invoice_expiration(invoice_expiration) for invoice_expiration in expirations]
