@@ -258,7 +258,7 @@ class CardAction:
         try:
             LOGGER.debug('Changing card password')
             body = await request.json()
-            tax_id = account_data["account"]["tax_id"]
+            tax_id = account_data.get("account", {}).get("tax_id")
             card_id = request.path_params.get('card_id')
 
             CardService().update_card_password(
@@ -282,7 +282,7 @@ class CardAction:
             )
 
         except ServerException:
-            LOGGER.debug('The server update card password is currently unavailable')
+            LOGGER.critical('The server update card password is currently unavailable')
             return response_generator.generate(
                 message=[SERVICE_UNAVAILABLE],
                 status_code=503,

@@ -87,10 +87,8 @@ class CardService(External):
             payload=payload,
         )
 
-        DMCardConnection(settings.DM_CARD_API_URL).update_card_password(
+        return DMCardConnection(settings.DM_CARD_API_URL).update_card_password(
             payload=parsed_payload,
             card_id=card_id,
             tax_id=tax_id
         )
-
-        return True
