@@ -1,4 +1,5 @@
 import logging
+from urllib.parse import quote
 
 from parser.dmcard.error import ErrorMessage
 from utils.system_messages import COMUNICATION_ERROR
@@ -7,6 +8,7 @@ LOGGER = logging.getLogger("sLogger")
 
 
 class DMCardParser:
+
     @staticmethod
     def error_message(message: dict) -> (dict, dict):
         LOGGER.debug("parsing message error from DMCard")
@@ -34,3 +36,7 @@ class DMCardParser:
             "invoice_code": transaction.get("codigoFatura"),
             "date": transaction.get("dataLancamento")
         }
+
+    @staticmethod
+    def encode_card_id(card_id: str) -> str:
+        return quote(card_id)

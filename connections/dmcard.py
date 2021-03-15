@@ -1,10 +1,13 @@
 import logging
 from typing import List
+
 from utilslib.connections.base_request import Requests
 from utilslib.exceptions.server import (
     RequestError,
     ServerException
 )
+
+from parser.dmcard.dmcard import DMCardParser
 
 LOGGER = logging.getLogger('sLogger')
 
@@ -77,7 +80,8 @@ class DMCardConnection(Requests):
         """
         try:
             LOGGER.debug('Blocking card at DMCard')
-            self.post(url=f'{self.host}/Contas/{card_id}/Bloqueio')
+            card_id_encoded = DMCardParser.encode_card_id(card_id)
+            self.post(url=f'{self.host}/Contas/{card_id_encoded}/Bloqueio')
             LOGGER.debug('Card blocking successfully')
             return True
 
@@ -100,7 +104,8 @@ class DMCardConnection(Requests):
         """
         try:
             LOGGER.debug('Unblocking card at DMCard')
-            self.delete(url=f'{self.host}/Contas/{card_id}/Bloqueio')
+            card_id_encoded = DMCardParser.encode_card_id(card_id)
+            self.delete(url=f'{self.host}/Contas/{card_id_encoded}/Bloqueio')
             LOGGER.debug('Card unblocking successfully')
             return True
 
@@ -123,7 +128,8 @@ class DMCardConnection(Requests):
         """
         try:
             LOGGER.debug('CVC card at DMCard')
-            response = self.post(url=f'{self.host}/cartoes/{card_id}/DCVCs')
+            card_id_encoded = DMCardParser.encode_card_id(card_id)
+            response = self.post(url=f'{self.host}/cartoes/{card_id_encoded}/DCVCs')
             if response.get('Valor'):
                 LOGGER.debug('CVC card successfully')
                 return response
