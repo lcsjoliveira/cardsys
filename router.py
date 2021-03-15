@@ -24,13 +24,8 @@ class Router:
                 methods=['GET']
             ),
             Route(
-                f'{BASE_PATH}/card/' + '{card_id}' + '/transactions',
-                CardAction().get_card_transactions,
-                methods=['GET']
-            ),
-            Route(
-                f'{BASE_PATH}/card_invoice_month_year',
-                CardAction().month_year_to_card_invoice,
+                f'{BASE_PATH}/card/' + '{card_id}' + '/invoices',
+                CardAction().get_card_invoices,
                 methods=['GET']
             ),
             Route(
