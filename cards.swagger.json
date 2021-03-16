@@ -83,7 +83,7 @@
       }
     },
     "/card/{card_id}/invoices": {
-      "post": {
+      "get": {
         "security": [
           {
             "Bearer": []
@@ -1191,6 +1191,11 @@
             "description": "code invoice",
             "type": "number",
             "example": 61955557
+          },
+          "pdf_url": {
+            "description": "pdf url invoice",
+            "type": "string",
+            "example": "https://www.dmcard.com/pdf"
           },
           "transactions": {
             "description": "transactions invoice",

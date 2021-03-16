@@ -21,4 +21,9 @@ class InvoiceLegacyService:
         dm_card_legacy_connection = DMCardLegacyConnection(host=settings.DM_CARD_LEGACY_API_URL)
         associated_code = card_id.split(':')[0]
         invoices_legacy = dm_card_legacy_connection.get_invoices(associated_code=associated_code)
-        return DMCardLegacyParser().invoices_parser(invoices=invoices_legacy)
+        invoices = DMCardLegacyParser().invoices_parser(invoices=invoices_legacy)
+        return DMCardLegacyParser().pdf_link_parser(
+            invoices=invoices,
+            associated_code=associated_code,
+            dm_card_legacy_connection=dm_card_legacy_connection
+        )
