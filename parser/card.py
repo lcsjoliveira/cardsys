@@ -43,7 +43,9 @@ class CardParser:
             "status": status,
             "card_type": card.get("card_type"),
             "provisional_card_link": card.get("provisional_card_link"),
-            "is_provisional": card.get("is_provisional")
+            "is_provisional": card.get("is_provisional"),
+            "closing_invoice_date": self.get_closing_invoice_date(card.get("better_shop_day")),
+            "expiration_date": self.get_expiration_date(card.get("better_shop_day"))
         }
 
     def __get_status(self, card: dict) -> str:
@@ -67,3 +69,9 @@ class CardParser:
             return ACTIVE
 
         raise InvalidCardStatusException
+
+    def get_closing_invoice_date(self, better_shop_day: int) -> int:
+        return 30 if better_shop_day - 1 == 0 else better_shop_day - 1
+
+    def get_expiration_date(self, better_shop_day: int) -> int:
+        return better_shop_day + 14 if better_shop_day < 17 else better_shop_day - 16

@@ -1361,6 +1361,14 @@
           "is_provisional": {
             "description": "is provisional card",
             "type": "boolean"
+          },
+          "closing_invoice_date": {
+            "description": "closing invoice date",
+            "type": "number"
+          },
+          "expiration_date": {
+            "description": "expiration date",
+            "type": "number"
           }
         }
       }
