@@ -89,7 +89,7 @@ TRANSACTIONS_OUTPUT = [
     }
 ]
 
-INVOICES_INPUT = [
+INVOICES_RESPONSE = [
     {
         "TotalJaPago": 0,
         "LayoutTipo": -1,
@@ -99,12 +99,12 @@ INVOICES_INPUT = [
         "MinimoPagar": 0,
         "TotalVencer": 0,
         "Fechado": "A",
-        "LinhaDigitavel": "",
+        "LinhaDigitavel": "23793.37302 90012.681640 19000.106500 8 00000000000191",
         "MovimentosFatura": [
             {
                 "CodFatura": 0,
                 "Lancamento": "SALDO FATURA ANTERIOR",
-                "Data": null,
+                "Data": None,
                 "Cartao": "",
                 "Valor": 314.88,
                 "Sinal": "+",
@@ -114,7 +114,7 @@ INVOICES_INPUT = [
             {
                 "CodFatura": 0,
                 "Lancamento": "ANUIDADE REDUZIDA (ECOFATURA)",
-                "Data": null,
+                "Data": None,
                 "Cartao": "",
                 "Valor": 8.9,
                 "Sinal": "+",
@@ -225,7 +225,7 @@ INVOICES_INPUT = [
         "MinimoPagar": 40.47,
         "TotalVencer": 0,
         "Fechado": "S",
-        "LinhaDigitavel": "",
+        "LinhaDigitavel": "23793.37302 90012.681640 19000.106500 8 00000000000192",
         "MovimentosFatura": [
             {
                 "CodFatura": 61033104,
@@ -271,6 +271,139 @@ INVOICES_INPUT = [
     }
 ]
 
-INVOICES_OUTPUT = []
-
-
+INVOICES_OUTPUT = [
+    {
+        "total": 263.88,
+        "paid": 0.0,
+        "minimum": 0.0,
+        "amount_due": 0.0,
+        "status": "open",
+        "digitable": "23793373029001268164019000106500800000000000191",
+        "due_date": "28/03/2021",
+        "invoice_code": 0,
+        "transactions": [
+            {
+                "type": "c",
+                "description": "SALDO FATURA ANTERIOR",
+                "value": 314.88,
+                "invoice_code": 0,
+                "date": None
+            },
+            {
+                "type": "c",
+                "description": "ANUIDADE REDUZIDA (ECOFATURA)",
+                "value": 8.9,
+                "invoice_code": 0,
+                "date": None
+            },
+            {
+                "type": "d",
+                "description": "PAGAMENTOS EFETUADOS",
+                "value": 314.88,
+                "invoice_code": 0,
+                "date": "21/01/2021"
+            },
+            {
+                "type": "c",
+                "description": "COMPRA NO ROTATIVO",
+                "value": 51.97,
+                "invoice_code": 0,
+                "date": "28/01/2021"
+            },
+            {
+                "type": "c",
+                "description": "COMPRA NO ROTATIVO",
+                "value": 203.01,
+                "invoice_code": 0,
+                "date": "28/01/2021"
+            }
+        ]
+    },
+    {
+        "total": 314.88,
+        "paid": 314.88,
+        "minimum": 94.46,
+        "amount_due": 0.0,
+        "status": "paid",
+        "digitable": "23793373029001268164019000106500800000000000000",
+        "due_date": "28/01/2021",
+        "invoice_code": 61955557,
+        "transactions": [
+            {
+                "type": "c",
+                "description": "FATURA ANTERIOR",
+                "value": 134.89,
+                "invoice_code": 61955557,
+                "date": "28/12/2020"
+            },
+            {
+                "type": "c",
+                "description": "COMPRA",
+                "value": 149.78,
+                "invoice_code": 61955557,
+                "date": "23/12/2020"
+            },
+            {
+                "type": "d",
+                "description": "PAGAMENTOS EFETUADOS",
+                "value": 134.89,
+                "invoice_code": 61955557,
+                "date": "23/12/2020"
+            },
+            {
+                "type": "c",
+                "description": "COMPRA",
+                "value": 156.2,
+                "invoice_code": 61955557,
+                "date": "31/12/2020"
+            },
+            {
+                "type": "c",
+                "description": "ANUIDADE REDUZIDA (ECOFATURA)",
+                "value": 8.9,
+                "invoice_code": 61955557,
+                "date": "13/01/2021"
+            }
+        ]
+    },
+    {
+        "total": 134.89,
+        "paid": 134.89,
+        "minimum": 40.47,
+        "amount_due": 0.0,
+        "status": "paid",
+        "digitable": "23793373029001268164019000106500800000000000192",
+        "due_date": "28/12/2020",
+        "invoice_code": 61033104,
+        "transactions": [
+            {
+                "type": "c",
+                "description": "FATURA ANTERIOR",
+                "value": 307.45,
+                "invoice_code": 61033104,
+                "date": "28/11/2020"
+            },
+            {
+                "type": "d",
+                "description": "PAGAMENTOS EFETUADOS",
+                "value": 307.45,
+                "invoice_code": 61033104,
+                "date": "23/11/2020"
+            },
+            {
+                "type": "c",
+                "description": "COMPRA",
+                "value": 125.99,
+                "invoice_code": 61033104,
+                "date": "30/11/2020"
+            },
+            {
+                "type": "c",
+                "description": "ANUIDADE REDUZIDA (ECOFATURA)",
+                "value": 8.9,
+                "invoice_code": 61033104,
+                "date": "13/12/2020"
+            }
+        ]
+    }
+]

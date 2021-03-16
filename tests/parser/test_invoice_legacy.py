@@ -1,4 +1,5 @@
 import unittest
+from datetime import datetime, timedelta
 
 import pytest
 
@@ -53,7 +54,7 @@ class DMCardLegacyParserTest(unittest.TestCase):
             status='A',
             paid=100.00,
             minimum=20.00,
-            due_date='21/01/2021'
+            due_date=datetime.strftime(datetime.now(), '%d/%m/%Y')
         )
 
         assert status == 'open'
@@ -63,7 +64,27 @@ class DMCardLegacyParserTest(unittest.TestCase):
             status='S',
             paid=100.00,
             minimum=20.00,
-            due_date='21/01/2021'
+            due_date=datetime.strftime(datetime.now(), '%d/%m/%Y')
         )
 
         assert status == 'paid'
+
+    def test_get_status_overdue(self):
+        status = DMCardLegacyParser().get_status(
+            status='S',
+            paid=100.00,
+            minimum=120.00,
+            due_date=datetime.strftime(datetime.now() - timedelta(days=70), '%d/%m/%Y')
+        )
+
+        assert status == 'overdue'
+
+    def test_get_status_closed(self):
+        status = DMCardLegacyParser().get_status(
+            status='S',
+            paid=100.00,
+            minimum=120.00,
+            due_date=datetime.strftime(datetime.now(), '%d/%m/%Y')
+        )
+
+        assert status == 'closed'

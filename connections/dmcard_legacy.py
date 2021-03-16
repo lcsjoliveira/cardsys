@@ -22,7 +22,7 @@ class DMCardLegacyConnection(Requests):
             - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
         """
         try:
-            LOGGER.debug(f'Invoices at DMCardLegacy: {associated_code}')
+            LOGGER.debug(f'Invoices at DMCardLegacy')
             response = self.post(
                 url=f'{self.host}/Faturas/GetFaturas',
                 json={
@@ -32,8 +32,7 @@ class DMCardLegacyConnection(Requests):
                     'api-version': '6'
                 }
             )
-            LOGGER.debug(f'Response: {response[0]}')
-            if response[0].get('MovimentosFatura'):
+            if response[0].get('Vencimento') or response[0].get('MovimentosFatura'):
                 LOGGER.debug('Invoices at DMCardLegacy')
                 return response
             LOGGER.error(f'Error at DMCardLegacy invoices: {response}')
@@ -47,5 +46,5 @@ class DMCardLegacyConnection(Requests):
             raise error
 
         except Exception as error:
-            LOGGER.critical(f"Unkown error on DMCardLegacy invoices endpoint: {response}")
+            LOGGER.critical("Unkown error on DMCardLegacy invoices endpoint")
             raise ServerException from error

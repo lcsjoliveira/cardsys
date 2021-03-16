@@ -11,6 +11,7 @@ YEAR = slice(0, 4)
 class DMCardLegacyParser:
 
     def invoices_parser(self, invoices: List[Dict]) -> List[Dict]:
+        LOGGER.debug('Getting invoices legacy parser')
         return [self.invoice_parser(invoice) for invoice in invoices]
 
     def invoice_parser(self, invoice: dict) -> dict:
@@ -32,6 +33,7 @@ class DMCardLegacyParser:
         }
 
     def transactions_parser(self, transactions: List[Dict]) -> List[Dict]:
+        LOGGER.debug('Getting transactions legacy parser')
         return [self.__transaction_parser(transaction) for transaction in transactions]
 
     def __transaction_parser(self, transaction: dict) -> dict:
