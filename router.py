@@ -54,7 +54,7 @@ class Router:
                 methods=['GET']
             ),
             Route(
-                f'{BASE_PATH}/cards/' + '{card_id}' + '/change_password',
+                f"{BASE_PATH}/cards/{{card_id}}/change_password",
                 CardAction().change_card_password,
                 methods=['POST']
             ),
