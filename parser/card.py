@@ -47,8 +47,16 @@ class CardParser:
             "card_type": card.get("card_type"),
             "provisional_card_link": card.get("provisional_card_link"),
             "is_provisional": card.get("is_provisional"),
-            "closing_invoice_date": self.get_date(card.get("better_shop_day"), -1),
-            "expiration_date": self.get_date(card.get("better_shop_day"), 14)
+            "closing_invoice_date": self.get_date(
+                better_shop_day=card.get("better_shop_day"),
+                days=-1,
+                today=datetime.now().date()
+            ),
+            "expiration_date": self.get_date(
+                better_shop_day=card.get("better_shop_day"),
+                days=14,
+                today=datetime.now().date()
+            )
         }
 
     def __get_status(self, card: dict) -> str:
@@ -73,8 +81,7 @@ class CardParser:
 
         raise InvalidCardStatusException
 
-    def get_date(self, better_shop_day: int, days: int):
-        today = datetime.now().date()
+    def get_date(self, better_shop_day: int, days: int, today) -> str:
         better_shop_day_datetime = today.replace(day=better_shop_day)
         date = better_shop_day_datetime + timedelta(days=days)
         if date < today:
