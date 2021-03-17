@@ -1,6 +1,7 @@
 import logging
-from dateutil.relativedelta import relativedelta
 from datetime import datetime, timedelta
+
+from dateutil.relativedelta import relativedelta
 
 from exceptions.card import InvalidCardStatusException
 
@@ -46,8 +47,8 @@ class CardParser:
             "card_type": card.get("card_type"),
             "provisional_card_link": card.get("provisional_card_link"),
             "is_provisional": card.get("is_provisional"),
-            "closing_invoice_date": self.get_closing_invoice_date(card.get("better_shop_day")),
-            "expiration_date": self.get_expiration_date(card.get("better_shop_day"))
+            "closing_invoice_date": self.get_date(card.get("better_shop_day"), -1),
+            "expiration_date": self.get_date(card.get("better_shop_day"), 14)
         }
 
     def __get_status(self, card: dict) -> str:
@@ -72,18 +73,10 @@ class CardParser:
 
         raise InvalidCardStatusException
 
-    def get_closing_invoice_date(self, better_shop_day: int) -> str:
+    def get_date(self, better_shop_day: int, days: int):
         tomorrow = datetime.now().date() + timedelta(days=1)
         better_shop_day_datetime = tomorrow.replace(day=better_shop_day)
-        closing_invoice_date = better_shop_day_datetime - timedelta(days=1)
-        if closing_invoice_date < datetime.now().date():
-            closing_invoice_date = closing_invoice_date + relativedelta(months=+1)
-        return closing_invoice_date.strftime('%d/%m')
-
-    def get_expiration_date(self, better_shop_day: int) -> str:
-        tomorrow = datetime.now().date() + timedelta(days=1)
-        better_shop_day_datetime = tomorrow.replace(day=better_shop_day)
-        expiration_date = better_shop_day_datetime + timedelta(days=14)
-        if expiration_date < datetime.now().date():
-            expiration_date = expiration_date + relativedelta(months=+1)
-        return expiration_date.strftime('%d/%m')
+        date = better_shop_day_datetime + timedelta(days=days)
+        if date < datetime.now().date():
+            date = date + relativedelta(months=+1)
+        return date.strftime('%d/%m')
