@@ -1324,7 +1324,8 @@
           },
           "better_shop_day": {
             "description": "best day to buy",
-            "type": "number"
+            "type": "number",
+            "example": 3
           },
           "total_limit": {
             "description": "card total limit",
@@ -1364,11 +1365,13 @@
           },
           "closing_invoice_date": {
             "description": "closing invoice date",
-            "type": "number"
+            "type": "string",
+            "example": "02/04"
           },
           "expiration_date": {
             "description": "expiration date",
-            "type": "number"
+            "type": "string",
+            "example": "17/03"
           }
         }
       }

@@ -1,4 +1,6 @@
 import logging
+from dateutil.relativedelta import relativedelta
+from datetime import datetime, timedelta
 
 from exceptions.card import InvalidCardStatusException
 
@@ -70,8 +72,18 @@ class CardParser:
 
         raise InvalidCardStatusException
 
-    def get_closing_invoice_date(self, better_shop_day: int) -> int:
-        return 30 if better_shop_day - 1 == 0 else better_shop_day - 1
+    def get_closing_invoice_date(self, better_shop_day: int) -> str:
+        tomorrow = datetime.now().date() + timedelta(days=1)
+        better_shop_day_datetime = tomorrow.replace(day=better_shop_day)
+        closing_invoice_date = better_shop_day_datetime - timedelta(days=1)
+        if closing_invoice_date < datetime.now().date():
+            closing_invoice_date = closing_invoice_date + relativedelta(months=+1)
+        return closing_invoice_date.strftime('%d/%m')
 
-    def get_expiration_date(self, better_shop_day: int) -> int:
-        return better_shop_day + 14 if better_shop_day < 17 else better_shop_day - 16
+    def get_expiration_date(self, better_shop_day: int) -> str:
+        tomorrow = datetime.now().date() + timedelta(days=1)
+        better_shop_day_datetime = tomorrow.replace(day=better_shop_day)
+        expiration_date = better_shop_day_datetime + timedelta(days=14)
+        if expiration_date < datetime.now().date():
+            expiration_date = expiration_date + relativedelta(months=+1)
+        return expiration_date.strftime('%d/%m')
