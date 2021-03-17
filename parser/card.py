@@ -74,9 +74,9 @@ class CardParser:
         raise InvalidCardStatusException
 
     def get_date(self, better_shop_day: int, days: int):
-        tomorrow = datetime.now().date() + timedelta(days=1)
-        better_shop_day_datetime = tomorrow.replace(day=better_shop_day)
+        today = datetime.now().date()
+        better_shop_day_datetime = today.replace(day=better_shop_day)
         date = better_shop_day_datetime + timedelta(days=days)
-        if date < datetime.now().date():
+        if date < today:
             date = date + relativedelta(months=+1)
         return date.strftime('%d/%m')
