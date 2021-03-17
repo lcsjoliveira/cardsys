@@ -10,17 +10,6 @@ YEAR = slice(0, 4)
 
 class DMCardLegacyParser:
 
-    def pdf_link_parser(self, invoices: List[Dict], associated_code: str, dm_card_legacy_connection) -> List[Dict]:
-        LOGGER.debug('PDF link parser')
-        for invoice in invoices:
-            if invoice.get('status') == 'closed' or invoice.get('status') == 'overdue':
-                pdf_url = dm_card_legacy_connection.get_pdf_link(
-                    associated_code=associated_code,
-                    invoice_code=invoice.get('invoice_code')
-                )
-                invoice['pdf_url'] = pdf_url
-        return invoices
-
     def invoices_parser(self, invoices: List[Dict]) -> List[Dict]:
         LOGGER.debug('Getting invoices legacy parser')
         return [self.invoice_parser(invoice) for invoice in invoices]
@@ -86,3 +75,11 @@ class DMCardLegacyParser:
         elif status == 'S' and paid < minimum:
             result = 'closed'
         return result
+
+    def data_pdf_link_parser(self, associated_code: str, invoice_code: int) -> dict:
+        return {
+            'codAssociado': associated_code,
+            'tipo': 1,
+            'CodOperadora': 14,
+            'CodFatura': invoice_code
+        }

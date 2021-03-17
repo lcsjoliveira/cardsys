@@ -21,9 +21,15 @@ class InvoiceLegacyService:
         dm_card_legacy_connection = DMCardLegacyConnection(host=settings.DM_CARD_LEGACY_API_URL)
         associated_code = card_id.split(':')[0]
         invoices_legacy = dm_card_legacy_connection.get_invoices(associated_code=associated_code)
-        invoices = DMCardLegacyParser().invoices_parser(invoices=invoices_legacy)
-        return DMCardLegacyParser().pdf_link_parser(
-            invoices=invoices,
-            associated_code=associated_code,
-            dm_card_legacy_connection=dm_card_legacy_connection
-        )
+        dm_legacy_parser = DMCardLegacyParser()
+        invoices = dm_legacy_parser.invoices_parser(invoices=invoices_legacy)
+        for invoice in invoices:
+            if invoice.get('status') == 'closed' or invoice.get('status') == 'overdue':
+                pdf_url = dm_card_legacy_connection.get_pdf_link(
+                    data=dm_legacy_parser.data_pdf_link_parser(
+                        associated_code=associated_code,
+                        invoice_code=invoice.get('invoice_code')
+                    )
+                )
+                invoice['pdf_url'] = pdf_url
+        return invoices

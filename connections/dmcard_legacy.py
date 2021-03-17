@@ -49,7 +49,7 @@ class DMCardLegacyConnection(Requests):
             LOGGER.critical("Unkown error on DMCardLegacy invoices endpoint")
             raise ServerException from error
 
-    def get_pdf_link(self, associated_code: str, invoice_code: int) -> str:
+    def get_pdf_link(self, data: dict) -> str:
         """
         Exceptions:
             - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
@@ -60,12 +60,7 @@ class DMCardLegacyConnection(Requests):
             response = self.post(
                 url=f'{self.host}/Faturas/GetLinkFaturas',
                 format_response=False,
-                json={
-                    'codAssociado': associated_code,
-                    'tipo': 1,
-                    'CodOperadora': 14,
-                    'CodFatura': invoice_code
-                },
+                json=data,
                 headers={
                     'api-version': '5'
                 }
