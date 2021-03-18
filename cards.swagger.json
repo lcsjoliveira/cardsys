@@ -1452,7 +1452,8 @@
           },
           "better_shop_day": {
             "description": "best day to buy",
-            "type": "number"
+            "type": "number",
+            "example": 3
           },
           "total_limit": {
             "description": "card total limit",
@@ -1493,6 +1494,16 @@
           "is_expired": {
             "description": "is expired provisional card",
             "type": "boolean"
+          },
+          "closing_invoice_date": {
+            "description": "closing invoice date",
+            "type": "string",
+            "example": "02/04"
+          },
+          "expiration_date": {
+            "description": "expiration date",
+            "type": "string",
+            "example": "17/03"
           }
         }
       }

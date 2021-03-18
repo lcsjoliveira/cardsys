@@ -1,4 +1,5 @@
 import unittest
+from datetime import datetime
 
 import pytest
 
@@ -14,7 +15,6 @@ from parser.card import CardParser
 
 
 class CardParserTest(unittest.TestCase):
-
     mocker = None
 
     @pytest.fixture(autouse=True)
@@ -74,3 +74,21 @@ class CardParserTest(unittest.TestCase):
         )
 
         assert cards == []
+
+    def test_closing_invoice_date(self):
+        card_parser = CardParser()
+        result = card_parser.get_date(
+            better_shop_day=4,
+            days=-1,
+            today=datetime.strptime('29/03/2021', '%d/%m/%Y')
+        )
+        assert result == '03/04'
+
+    def test_expiration_date(self):
+        card_parser = CardParser()
+        result = card_parser.get_date(
+            better_shop_day=4,
+            days=14,
+            today=datetime.strptime('29/03/2021', '%d/%m/%Y')
+        )
+        assert result == '18/04'

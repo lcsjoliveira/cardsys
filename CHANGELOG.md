@@ -4,6 +4,10 @@ All notable changes to CardSys project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## Release [0.8.11] - 2021-03-16
+### Added
+- Added key closing_invoice_date and expiration_date in card [Ramiro Alvaro](https://github.com/ramiroalvaro)
+
 ## Release [0.8.10] - 2021-03-11
 ### Fixed
 - Encode card id before create http requisitions to DMCard server [Ramiro Alvaro](https://github.com/ramiroalvaro)
@@ -15,6 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ## Release [0.8.8] - 2021-03-09
 ### Added
 - Added integration to change card password [Mateus Souza](https://github.com/mateusmsouza)
+
 ## Release [0.8.7] - 2021-03-16
 ### Added
 - Added key pdf_url in invoices endpoint [Ramiro Alvaro](https://github.com/ramiroalvaro)
