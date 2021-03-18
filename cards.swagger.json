@@ -82,7 +82,7 @@
         "x-throttling-tier": "Unlimited"
       }
     },
-    "/card/{card_id}/transactions": {
+    "/card/{card_id}/invoices": {
       "get": {
         "security": [
           {
@@ -105,18 +105,6 @@
             "type": "string",
             "required": true,
             "description": "Card ID"
-          },
-          {
-            "in": "query",
-            "name": "month",
-            "type": "string",
-            "description": "Month and year - 02/2019 - MM/YYYY"
-          },
-          {
-            "in": "query",
-            "name": "view",
-            "type": "string",
-            "description": "Type of view"
           }
         ],
         "produces": [
@@ -128,19 +116,13 @@
             "schema": {
               "properties": {
                 "data": {
-                  "$ref": "#/definitions/card_transactions"
+                  "$ref": "#/definitions/card_invoices"
                 },
                 "message": {
-                  "items": {
-                    "type": "object"
-                  },
-                  "type": "array"
+                  "example": []
                 },
                 "notice": {
-                  "items": {
-                    "type": "object"
-                  },
-                  "type": "array"
+                  "example": []
                 },
                 "token": {
                   "type": "string"
@@ -148,8 +130,8 @@
               }
             }
           },
-          "422": {
-            "description": "Payload error",
+          "404": {
+            "description": "Card not found",
             "schema": {
               "properties": {
                 "data": {
@@ -170,16 +152,13 @@
                   },
                   "example": [
                     {
-                      "code": "E031",
-                      "message": "Invalid date format"
+                      "code": "E235",
+                      "message": "Card not found"
                     }
                   ]
                 },
                 "notice": {
-                  "items": {
-                    "type": "object"
-                  },
-                  "type": "array"
+                  "example": []
                 },
                 "token": {
                   "type": "string"
@@ -192,7 +171,7 @@
             "schema": {
               "properties": {
                 "data": {
-                  "example": []
+                  "type": "object"
                 },
                 "message": {
                   "type": "array",
@@ -209,20 +188,49 @@
                   },
                   "example": [
                     {
-                      "code": "E115",
-                      "message": "Não foi possivel obter a fatura, tente novamente mais tarde"
-                    },
-                    {
                       "code": "C000",
                       "message": "Unknown error"
                     }
                   ]
                 },
                 "notice": {
+                  "example": []
+                },
+                "token": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
+            "schema": {
+              "properties": {
+                "data": {
+                  "type": "object"
+                },
+                "message": {
+                  "type": "array",
                   "items": {
-                    "type": "object"
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    }
                   },
-                  "type": "array"
+                  "example": [
+                    {
+                      "code": "C002",
+                      "message": "Service unavailable"
+                    }
+                  ]
+                },
+                "notice": {
+                  "example": []
                 },
                 "token": {
                   "type": "string"
@@ -769,85 +777,6 @@
         "x-throttling-tier": "Unlimited"
       }
     },
-    "/card_invoice_month_year": {
-      "get": {
-        "security": [
-          {
-            "Bearer": []
-          }
-        ],
-        "tags": [
-          "search customer cards"
-        ],
-        "parameters": [
-          {
-            "name": "X-Authorization",
-            "in": "header",
-            "required": true,
-            "type": "string"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Month and year to show in invoice",
-            "schema": {
-              "properties": {
-                "data": {
-                  "$ref": "#/definitions/month_year"
-                },
-                "message": {
-                  "items": {
-                    "type": "object"
-                  },
-                  "type": "array"
-                },
-                "notice": {
-                  "items": {
-                    "type": "object"
-                  },
-                  "type": "array"
-                },
-                "token": {
-                  "type": "string"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Error on processing request",
-            "schema": {
-              "properties": {
-                "data": {
-                  "example": []
-                },
-                "message": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "properties": {
-                      "code": {
-                        "type": "string"
-                      },
-                      "message": {
-                        "type": "string"
-                      }
-                    }
-                  },
-                  "example": [
-                    {
-                      "code": "C000",
-                      "message": "Unknown error"
-                    }
-                  ]
-                }
-              }
-            }
-          }
-        },
-        "x-auth-type": "Application & Application User",
-        "x-throttling-tier": "Unlimited"
-      }
-    },
     "/card/{card_id}/invoice_expiration": {
       "get": {
         "security": [
@@ -1372,17 +1301,6 @@
     }
   },
   "definitions": {
-    "month_year": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "example": [
-        "06/2020",
-        "05/2020",
-        "04/2020"
-      ]
-    },
     "message": {
       "type": "array",
       "items": {
@@ -1407,38 +1325,70 @@
         }
       ]
     },
-    "card_transactions": {
+    "card_invoices": {
       "type": "array",
       "items": {
         "type": "object",
         "properties": {
-          "type": {
-            "description": "transaction type c or d",
-            "type": "string"
+          "total": {
+            "description": "total invoice",
+            "type": "number",
+            "example": 263.88
           },
-          "description": {
-            "description": "transaction description",
-            "type": "string"
+          "paid": {
+            "description": "paid invoice",
+            "type": "number",
+            "example": 123
           },
-          "value": {
-            "description": "transaction value",
-            "type": "number"
+          "minimum": {
+            "description": "minimun invoice",
+            "type": "number",
+            "example": 83.2
+          },
+          "amount_due": {
+            "description": "amount due invoice",
+            "type": "number",
+            "example": 123.45
+          },
+          "status": {
+            "description": "status invoice",
+            "type": "string",
+            "example": "open"
+          },
+          "digitable": {
+            "description": "digitable invoice",
+            "type": "string",
+            "example": 2379337302
+          },
+          "due_date": {
+            "description": "due date invoice",
+            "type": "string",
+            "example": "28/03/2021"
           },
           "invoice_code": {
-            "description": "invoice id",
-            "type": "string"
+            "description": "code invoice",
+            "type": "number",
+            "example": 61955557
           },
-          "date": {
-            "description": "transaction date",
-            "type": "string"
+          "pdf_url": {
+            "description": "pdf url invoice",
+            "type": "string",
+            "example": "https://www.dmcard.com/pdf"
+          },
+          "transactions": {
+            "description": "transactions invoice",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "example": {
+                "type": "c",
+                "description": "FATURA ANTERIOR",
+                "value": 134.89,
+                "invoice_code": 61955557,
+                "date": "28/12/2020"
+              }
+            }
           }
-        },
-        "example": {
-          "type": "d",
-          "description": "Compra Débito",
-          "value": 10,
-          "invoice_code": 123,
-          "date": "01/01/2020"
         }
       }
     },
