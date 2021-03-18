@@ -1,4 +1,5 @@
 import logging
+from datetime import datetime
 
 from exceptions.card import InvalidCardStatusException
 
@@ -43,7 +44,11 @@ class CardParser:
             "status": status,
             "card_type": card.get("card_type"),
             "provisional_card_link": card.get("provisional_card_link"),
-            "is_provisional": card.get("is_provisional")
+            "is_provisional": card.get("is_provisional"),
+            "is_expired": self.__is_expired(
+                expiration_date=card.get("expiration_date"),
+                provisional=card.get("is_provisional")
+            )
         }
 
     def __get_status(self, card: dict) -> str:
@@ -67,3 +72,9 @@ class CardParser:
             return ACTIVE
 
         raise InvalidCardStatusException
+
+    def __is_expired(self, expiration_date: str, provisional: bool) -> bool:
+        if not provisional:
+            return False
+        expiration_date = datetime.strptime(expiration_date, '%d%m%y')
+        return expiration_date.date() < datetime.now().date()

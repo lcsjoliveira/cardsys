@@ -1361,6 +1361,10 @@
           "is_provisional": {
             "description": "is provisional card",
             "type": "boolean"
+          },
+          "is_expired": {
+            "description": "is expired provisional card",
+            "type": "boolean"
           }
         }
       }
