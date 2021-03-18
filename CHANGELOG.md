@@ -10,7 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## Release [0.8.10] - 2021-03-11
 ### Fixed
-- Encode card id before create http requisitions to DMCard server [Ramiro Alvaro](https://github.com/ramiroalvaro)
+- Encode card id before create http requisitions to DMCard server [Mateus Souza](https://github.com/mateusmsouza)
 
 ## Release [0.8.9] - 2021-03-10
 ### Added
