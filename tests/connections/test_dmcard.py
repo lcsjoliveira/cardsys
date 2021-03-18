@@ -42,3 +42,42 @@ class DmCardConnectionTest(unittest.TestCase):
             dmcard_connection.get_cards(
                 tax_id=tax_id
             )
+
+    def test_dmcard_connection_success_update_password(self):
+        self.mocker.patch.object(DMCardConnection, 'put', return_value=None)
+        fake_data = {
+            "current_password": "576212",
+            "new_password": "325445",
+            "card_end": "1234"
+        }
+        card_id = "compre OIBR3 e PETR4 apenas"
+        tax_id = "00000000191"
+
+        dmcard_connection = DMCardConnection(host=settings.DM_CARD_API_URL)
+
+        updated = dmcard_connection.update_card_password(
+            payload=fake_data,
+            card_id=card_id,
+            tax_id=tax_id
+        )
+
+        assert updated
+
+    def test_dmcard_connection_raise_exception_update_password_fail(self):
+        self.mocker.patch.object(DMCardConnection, 'put', side_effect=Exception)
+        fake_data = {
+            "current_password": "576212",
+            "new_password": "325445",
+            "card_end": "1234"
+        }
+        card_id = "compre na alta e venda na baixa"
+        tax_id = "00000000191"
+
+        dmcard_connection = DMCardConnection(host=settings.DM_CARD_API_URL)
+
+        with pytest.raises(ServerException):
+            dmcard_connection.update_card_password(
+                payload=fake_data,
+                card_id=card_id,
+                tax_id=tax_id
+            )

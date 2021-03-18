@@ -25,6 +25,13 @@ class CardParser:
 
         return cards_parsed
 
+    def change_password_card(self, payload: dict) -> dict:
+        return {
+            'newPassword': payload.get('new_password'),
+            'password': payload.get('password'),
+            'cardEnd': payload.get('card_end')
+        }
+
     def __card_from_dmcard_to_response(self, card: dict) -> dict:
         """
         Raises:

@@ -67,6 +67,22 @@ class CardService:
         except Exception:
             raise RetrieveCardFailedException
 
+    def update_card_password(self, payload: dict, card_id: str, tax_id: str) -> bool:
+        """
+        Exceptions:
+            - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
+            - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
+        """
+        parsed_payload = CardParser().change_password_card(
+            payload=payload,
+        )
+
+        return DMCardConnection(settings.DM_CARD_API_URL).update_card_password(
+            payload=parsed_payload,
+            card_id=card_id,
+            tax_id=tax_id
+        )
+
     def update_card_invoice_expiration_date(self, card_id: str, expiration_day: str) -> dict:
 
         dmcard_connection = DMCardConnection(settings.DM_CARD_API_URL)

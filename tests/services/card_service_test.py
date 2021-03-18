@@ -137,6 +137,24 @@ class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
         with self.assertRaises(RetrieveCardFailedException):
             card_interface.get_customer_cards_by_tax_id(tax_id)
 
+    def test_change_card_password_return_true(self):
+        self.mocker.patch.object(DMCardConnection, 'put', return_value=None)
+        tax_id = "00000000191"
+        card_id = "any"
+        payload = {
+            "current_password": "576212",
+            "new_password": "325445",
+            "card_end": "1234"
+        }
+
+        password_updated = CardService().update_card_password(
+            payload=payload,
+            card_id=card_id,
+            tax_id=tax_id
+        )
+
+        assert password_updated
+
     def test_should_raise_cannot_change_card_expire_invoice(self):
         card_mock = self.mocker.patch.object(Requests, 'put', side_effect=RequestError(
             code='400', body={
