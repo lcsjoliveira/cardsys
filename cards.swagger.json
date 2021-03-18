@@ -1372,6 +1372,10 @@
             "description": "expiration date",
             "type": "string",
             "example": "17/03"
+          },
+          "is_expired": {
+            "description": "is expired provisional card",
+            "type": "boolean"
           }
         }
       }

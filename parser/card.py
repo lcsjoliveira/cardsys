@@ -1,6 +1,6 @@
 import logging
-from datetime import datetime, timedelta
 
+from datetime import datetime, timedelta
 from dateutil.relativedelta import relativedelta
 
 from exceptions.card import InvalidCardStatusException
@@ -56,6 +56,11 @@ class CardParser:
                 better_shop_day=card.get("better_shop_day"),
                 days=14,
                 today=datetime.now().date()
+            ),
+            "is_expired": self.__is_expired(
+                expiration_date=card.get("expiration_date"),
+                provisional=card.get("is_provisional")
+
             )
         }
 
@@ -87,3 +92,9 @@ class CardParser:
         if date < today:
             date = date + relativedelta(months=+1)
         return date.strftime('%d/%m')
+
+    def __is_expired(self, expiration_date: str, provisional: bool) -> bool:
+        if not provisional:
+            return False
+        expiration_date = datetime.strptime(expiration_date, '%d%m%y')
+        return expiration_date.date() < datetime.now().date()
