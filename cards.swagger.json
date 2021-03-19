@@ -1365,6 +1365,11 @@
             "type": "string",
             "example": "28/03/2021"
           },
+          "closing_invoice_date": {
+            "description": "closing invoice date",
+            "type": "string",
+            "example": "13/03/2021"
+          },
           "invoice_code": {
             "description": "code invoice",
             "type": "number",

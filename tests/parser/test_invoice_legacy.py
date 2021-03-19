@@ -88,3 +88,10 @@ class DMCardLegacyParserTest(unittest.TestCase):
         )
 
         assert status == 'closed'
+
+    def test_get_closing_invoice_date(self):
+        result = DMCardLegacyParser().get_closing_invoice_date(
+            due_date='18/03/2021',
+            days=15
+        )
+        assert result == '03/03/2021'

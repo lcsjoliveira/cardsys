@@ -31,5 +31,5 @@ class InvoiceLegacyService:
                         invoice_code=invoice.get('invoice_code')
                     )
                 )
-                invoice['pdf_url'] = pdf_url
+                invoice['pdf_url'] = pdf_url.strip('\"')
         return invoices
