@@ -180,7 +180,7 @@ class DMCardConnection(Requests):
             LOGGER.debug('Updating card password')
             self.put(
                 url=f'{self.host}/associados/{tax_id}/cartoes/{card_id}/senha',
-                data=payload
+                json=payload
             )
 
             return True

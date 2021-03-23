@@ -3,7 +3,7 @@ from typing import List
 
 import settings
 from connections.dmcard import DMCardConnection
-from parsers.dmcard import DMCardParser
+from parser.dmcard.dmcard import DMCardParser
 
 LOGGER = logging.getLogger('sLogger')
 

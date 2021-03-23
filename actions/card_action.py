@@ -8,12 +8,9 @@ from utilslib.exceptions.server import (
     RequestError,
     ServerException
 )
-
+from exceptions.card import RetrieveCardFailedException
 from parser.dmcard.dmcard import DMCardParser
-from services.card_service import (
-    CardService,
-    RetrieveCardFailedException
-)
+from services.card_service import CardService
 from services.cvc_card import CVCCardService
 from services.invoice_expiration_card import InvoiceExpirationService
 from services.invoice_legacy import InvoiceLegacyService
