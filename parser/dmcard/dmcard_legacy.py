@@ -28,6 +28,10 @@ class DMCardLegacyParser:
             ),
             'digitable': self.sanitize_digitable(digitable=invoice.get('LinhaDigitavel')),
             'due_date': self.format_date(invoice.get('Vencimento')),
+            'closing_invoice_date': self.get_closing_invoice_date(
+                due_date=self.format_date(invoice.get('Vencimento')),
+                days=15
+            ),
             'invoice_code': invoice.get('Cod_Fatura'),
             'pdf_url': '',
             'transactions': self.transactions_parser(transactions=invoice.get('MovimentosFatura'))
@@ -83,3 +87,8 @@ class DMCardLegacyParser:
             'CodOperadora': 14,
             'CodFatura': invoice_code
         }
+
+    def get_closing_invoice_date(self, due_date: str, days: int) -> str:
+        due_date = datetime.strptime(due_date, '%d/%m/%Y')
+        closing_invoice_date = due_date.date() - timedelta(days=days)
+        return closing_invoice_date.strftime('%d/%m/%Y')
