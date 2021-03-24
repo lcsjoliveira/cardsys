@@ -1438,6 +1438,15 @@
             "description": "card invoice closing",
             "type": "number",
             "example": 10
+          },
+          "invoice_expiration_editing": {
+            "description": "invoice expiration editing",
+            "type": "object",
+            "example": {
+              "editable_now": false,
+              "start_time": "06:00",
+              "end_time": "00:00"
+            }
           }
         }
       }

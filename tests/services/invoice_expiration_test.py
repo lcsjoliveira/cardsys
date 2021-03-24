@@ -1,5 +1,7 @@
 import pytest
 import unittest
+
+from parsers.dmcard import DMCardParser
 from utilslib.connections.base_request import Requests
 from utilslib.exceptions.server import RequestError
 
@@ -23,6 +25,11 @@ class TestInvoiceExpirationService(unittest.TestCase):
             Requests,
             'get',
             return_value=INVOICE_EXPIRATION_DMCARD
+        )
+        self.mocker.patch.object(
+            DMCardParser,
+            'is_editable_now',
+            return_value=True
         )
         result = InvoiceExpirationService.invoice_expiration_day(card_id='1290543:4533548')
         assert result == INVOICE_EXPIRATION
