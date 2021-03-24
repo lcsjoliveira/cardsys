@@ -459,7 +459,7 @@ class CardAction:
         except ChangePeriodNotAllowed as exception:
             LOGGER.debug('Period to change, not possible to update')
             return response_generator.generate(
-                message=exception.message,
+                message=[exception.message],
                 status_code=422,
                 token=account_data.get('token')
             )

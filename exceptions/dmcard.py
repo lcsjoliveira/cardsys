@@ -14,7 +14,7 @@ class ChangeInvoiceExpireException(Exception):
 
 
 class ChangePeriodNotAllowed(Exception):
-    """  """
+    """ Raised when time is not allowed to update invoice day """
 
     def __init__(self):
         self.message = PERIOD_NOT_ALLOWED
