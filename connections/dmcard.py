@@ -1,5 +1,4 @@
 import logging
-from typing import List
 
 from utilslib.connections.base_request import Requests
 from utilslib.exceptions.server import (
