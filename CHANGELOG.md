@@ -4,6 +4,10 @@ All notable changes to CardSys project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## Release [0.8.14] - 2021-03-25
+### Fixed
+- Block and unblock connection to use proxy api [Leonardo Said](https://github.com/leonardosaid)
+
 ## Release [0.8.13] - 2021-03-24
 ### Fixed
 - Get cards invalid create_at field and fixed client_reason var type [Leonardo Said](https://github.com/leonardosaid)
