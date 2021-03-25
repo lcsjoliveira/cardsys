@@ -1,9 +1,15 @@
 """Module representation to external card service"""
 
+from datetime import datetime, time, timedelta
+
 import settings
+from settings import LOGGER
 from connections.dmcard import DMCardConnection
-from exceptions.dmcard import RetrieveCardFailedException, InvalidCardNumberException
+from exceptions.dmcard import RetrieveCardFailedException, InvalidCardNumberException, ChangePeriodNotAllowed
 from parser.dmcard.dmcard import DMCardParser
+
+FORBIDDEN_PERIOD_START_TIME = time(0)
+FORBIDDEN_PERIOD_END_TIME = time(6)
 
 
 class CardService:
@@ -77,10 +83,20 @@ class CardService:
             raise RetrieveCardFailedException
 
     def update_card_invoice_expiration_date(self, card_id: str, expiration_day: str) -> dict:
-
+        if self.is_not_allowed_time_to_update_card_invoice_expiration():
+            LOGGER.debug('Not allowed time to update card invoice expiration')
+            raise ChangePeriodNotAllowed()
         dmcard_connection = DMCardConnection(settings.DM_CARD_API_URL)
         response = dmcard_connection.update_card_invoice_expiration_date(card_id, expiration_day)
-
         return {
             "invoice_expiration": response.get('DiaVencimento')
         }
+
+    @staticmethod
+    def is_not_allowed_time_to_update_card_invoice_expiration():
+        LOGGER.debug('Verifying if time to update card invoice expiration are allowed')
+        is_not_allowed = True
+        now = datetime.utcnow() - timedelta(hours=3)
+        if not FORBIDDEN_PERIOD_START_TIME <= now.time() <= FORBIDDEN_PERIOD_END_TIME:
+            is_not_allowed = False
+        return is_not_allowed

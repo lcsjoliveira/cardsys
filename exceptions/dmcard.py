@@ -1,3 +1,6 @@
+from utils.system_messages import PERIOD_NOT_ALLOWED
+
+
 class RetrieveCardFailedException(Exception):
     """Raised when failed to communicate to card service external API"""
 
@@ -8,3 +11,10 @@ class InvalidCardNumberException(Exception):
 
 class ChangeInvoiceExpireException(Exception):
     """Raised when an error happens when try to change invoice expire day"""
+
+
+class ChangePeriodNotAllowed(Exception):
+    """ Raised when time is not allowed to update invoice day """
+
+    def __init__(self):
+        self.message = PERIOD_NOT_ALLOWED
