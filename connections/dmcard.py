@@ -60,8 +60,7 @@ class DMCardConnection(Requests):
             )
 
         except RequestError as error:
-            LOGGER.debug(
-                f"Request Error, status_code: {error.code}, body: {error.body}")
+            LOGGER.debug(f"Request Error, status_code: {error.code}, body: {error.body}")
             raise error
 
         except ServerException as error:

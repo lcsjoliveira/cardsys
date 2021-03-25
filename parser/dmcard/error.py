@@ -10,7 +10,6 @@ class ErrorMessage:
 
     def cannot_change_expire_invoice_due_recent_changes(self, message: str) -> (dict, dict):
         LOGGER.debug("Checking if is error because recent changes was made in card invoice expire")
-
         if message.get("message"):
             regex = re.compile(r"Erro ao alterar data de vencimento do cartão: Já foi feita uma alteração recente")
             if re.match(regex, message.get("message")):
