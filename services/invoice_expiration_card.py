@@ -11,7 +11,7 @@ LOGGER = logging.getLogger('sLogger')
 class InvoiceExpirationService:
 
     @staticmethod
-    def invoice_expiration_day(card_id: str) -> List[dict]:
+    def invoice_expiration_day(card_id: str, tax_id: str) -> List[dict]:
         """
             Exceptions:
                 - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
@@ -19,6 +19,5 @@ class InvoiceExpirationService:
         """
         LOGGER.debug('Invoice expiration day service')
         dm_card_connection = DMCardConnection(host=settings.DM_CARD_API_URL)
-        invoice_id = card_id.split(':')[0]
-        invoice_expiration_data = dm_card_connection.get_invoice_expirations(invoice_id=invoice_id)
-        return DMCardParser().invoice_expiration_day(invoice_expiration_data=invoice_expiration_data)
+        invoice_expirations = dm_card_connection.get_invoice_expirations(card_id=card_id, tax_id=tax_id)
+        return DMCardParser().invoice_expiration_day(invoice_expirations=invoice_expirations)

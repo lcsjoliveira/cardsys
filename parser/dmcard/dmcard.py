@@ -40,3 +40,10 @@ class DMCardParser:
     @staticmethod
     def encode_card_id(card_id: str) -> str:
         return quote(card_id)
+
+    @staticmethod
+    def update_card_invoice_expiration_date_parser(response: dict) -> dict:
+        invoice_expiration = response.get('diaVencimento')
+        return {
+            "invoice_expiration": invoice_expiration
+        }

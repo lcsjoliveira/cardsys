@@ -16,12 +16,11 @@ class DMCardParser:
     @staticmethod
     def __invoice_expiration(invoice_expiration: dict) -> dict:
         invoice_expiration = {
-            'invoice_expiration': invoice_expiration.get('dia'),
-            'better_shop_day': invoice_expiration.get('melhorDiaCompra'),
-            'invoice_closing': invoice_expiration.get('diaFechamento')
+            'invoice_expiration': invoice_expiration.get('Dia'),
+            'better_shop_day': invoice_expiration.get('MelhorDiaCompra'),
+            'invoice_closing': invoice_expiration.get('DiaFechamento')
         }
         return invoice_expiration
 
-    def invoice_expiration_day(self, invoice_expiration_data: dict) -> List[dict]:
-        expirations = invoice_expiration_data.get("possiveisDiasVencimento")
-        return [self.__invoice_expiration(invoice_expiration) for invoice_expiration in expirations]
+    def invoice_expiration_day(self, invoice_expirations: List[dict]) -> List[dict]:
+        return [self.__invoice_expiration(invoice_expiration) for invoice_expiration in invoice_expirations]
