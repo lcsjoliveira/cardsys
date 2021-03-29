@@ -128,8 +128,9 @@ class CardAction:
     async def get_cvc(self, request, account_data):
         try:
             LOGGER.debug('CVC card')
+            tax_id = account_data["account"]["tax_id"]
             card_id = request.path_params.get('card_id')
-            cvc = CVCCardService.cvc_card(card_id=card_id)
+            cvc = CVCCardService.cvc_card(card_id=card_id, tax_id=tax_id)
             return response_generator.generate(
                 data=cvc,
                 message=[CVC_CARD],

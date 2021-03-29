@@ -9,7 +9,7 @@ LOGGER = logging.getLogger('sLogger')
 class CVCCardService:
 
     @staticmethod
-    def cvc_card(card_id: str) -> dict:
+    def cvc_card(card_id: str, tax_id: str) -> dict:
         """
             Exceptions:
                 - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
@@ -17,5 +17,5 @@ class CVCCardService:
         """
         LOGGER.debug('CVC at cvc_card service')
         dm_card_connection = DMCardConnection(host=settings.DM_CARD_API_URL)
-        cvc_data = dm_card_connection.get_cvc(card_id=card_id)
+        cvc_data = dm_card_connection.get_cvc(card_id=card_id, tax_id=tax_id)
         return DMCardParser.cvc_card(cvc_data=cvc_data)
