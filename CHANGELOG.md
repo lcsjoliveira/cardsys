@@ -4,6 +4,10 @@ All notable changes to CardSys project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## Release [0.9.17] - 2021-03-30
+### Changed
+- DMCard endpoint to get invoice expiration [Ramiro Alvaro](https://github.com/ramiroalvaro)
+
 ## Release [0.9.16] - 2021-03-26
 ### Changed
 - DMCard endpoint to get dynamic CVC card [Mateus Souza](https://github.com/mateusmsouza)

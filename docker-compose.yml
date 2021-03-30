@@ -110,6 +110,7 @@ services:
       - logs:/app/logs
     networks:
       - card-network
+    restart: on-failure
 
   card:
     build: .
