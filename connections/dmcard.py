@@ -52,7 +52,7 @@ class DMCardConnection(Requests):
 
             card_id_encoded = DMCardParser.encode_card_id(card_id)
             url = f'{self.host}/associados/{tax_id}/cartoes/{card_id_encoded}/vencimento'
-            data = expiration_day
+            data = str(expiration_day)
 
             response = self.put(
                 url=url,
