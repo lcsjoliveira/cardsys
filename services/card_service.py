@@ -95,7 +95,11 @@ class CardService:
             LOGGER.debug('Not allowed time to update card invoice expiration')
             raise ChangePeriodNotAllowed()
         dmcard_connection = DMCardConnection(settings.DM_CARD_API_URL)
-        response = dmcard_connection.update_card_invoice_expiration_date(card_id, expiration_day, tax_id)
+        response = dmcard_connection.update_card_invoice_expiration_date(
+            card_id=card_id,
+            expiration_day=expiration_day,
+            tax_id=tax_id
+        )
         return DMCardParser.update_card_invoice_expiration_date_parser(response=response)
 
     @staticmethod

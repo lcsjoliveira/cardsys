@@ -68,7 +68,7 @@ class DMCardConnection(Requests):
                 )
 
         except RecentlyChangedDueDate as error:
-            LOGGER.debug("")
+            LOGGER.debug("Error because recent changes was made in card invoice expire")
             raise error
 
         except RequestError as error:
