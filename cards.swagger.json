@@ -1144,6 +1144,31 @@
             "type": "string",
             "required": true,
             "description": "Card ID"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "properties": {
+                "new_password": {
+                  "example": "325445",
+                  "type": "string"
+                },
+                "current_password": {
+                  "example": "576212",
+                  "type": "string"
+                },
+                "card_end": {
+                  "example": "1234",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "invoice_expiration"
+              ],
+              "type": "object"
+            }
           }
         ],
         "responses": {
@@ -1168,8 +1193,8 @@
                   },
                   "example": [
                     {
-                      "code": "E077",
-                      "message": "Not possible retrieve customer's cards"
+                      "code": "I029",
+                      "message": "Password updated successfully"
                     }
                   ],
                   "type": "array"
