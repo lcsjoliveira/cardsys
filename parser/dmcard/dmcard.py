@@ -1,6 +1,6 @@
 import logging
 from typing import List
-# from urllib.parse import urlencode
+from urllib.parse import quote
 
 from parser.dmcard.error import ErrorMessage
 from utils.system_messages import COMUNICATION_ERROR
@@ -40,7 +40,7 @@ class DMCardParser:
 
     @staticmethod
     def encode_card_id(card_id: str) -> str:
-        return card_id.replace(":", "%3A7")
+        return card_id.replace(':', '%3A')
 
     @staticmethod
     def cvc_card(cvc_data: dict) -> dict:
