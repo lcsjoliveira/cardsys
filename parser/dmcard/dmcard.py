@@ -40,7 +40,7 @@ class DMCardParser:
 
     @staticmethod
     def encode_card_id(card_id: str) -> str:
-        return card_id.replace(':', '%3A')
+        return quote(card_id.encode('utf-8'))
 
     @staticmethod
     def cvc_card(cvc_data: dict) -> dict:
