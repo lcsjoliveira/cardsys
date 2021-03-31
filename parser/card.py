@@ -66,16 +66,14 @@ class CardParser:
                 days=14,
                 today=datetime.now().date()
             ),
-            "expiration_date": self.__get_expiration_date(card.get("expiration_date"))
+            "expiration_date": self.__get_expiration_date("expiration_date")
         }
 
     def __get_expiration_date(self, expiration_date: str) -> str:
         if len(expiration_date) == 4:
-            expiration_date = datetime.strptime(expiration_date, '%m%y')
-            return expiration_date.date() < datetime.now().date()
+            return expiration_date.strftime('%m/%y')
         elif len(expiration_date) == 6:
-            expiration_date = datetime.strptime(expiration_date, '%d%m%y')
-            return expiration_date.date() < datetime.now().date()
+            return expiration_date.strftime('%d/%m/%y')
 
     def __get_status(self, card: dict) -> str:
         """
