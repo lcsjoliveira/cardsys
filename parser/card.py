@@ -28,7 +28,7 @@ class CardParser:
     def change_password_card(self, payload: dict) -> dict:
         return {
             'newPassword': payload.get('new_password'),
-            'password': payload.get('password'),
+            'password': payload.get('current_password'),
             'cardEnd': payload.get('card_end')
         }
 
