@@ -1,8 +1,10 @@
 """Module to handler requests to card actions"""
 import logging
 import traceback
+from datetime import datetime
 
 from authlib.authlib import require_authentication
+from dateutil.relativedelta import relativedelta
 from utilslib import response_generator
 from utilslib.exceptions.server import (
     RequestError,
@@ -14,6 +16,13 @@ from services.card_service import CardService
 from services.cvc_card import CVCCardService
 from services.invoice_expiration_card import InvoiceExpirationService
 from services.invoice_legacy import InvoiceLegacyService
+from services.card_service import (
+    CardService,
+    RetrieveCardFailedException,
+    InvalidCardNumberException,
+    ChangePeriodNotAllowed
+)
+
 from utils.system_messages import (
     CRITICAL_ERROR,
     PROBLEM_RETRIEVING_CARDS,
@@ -116,8 +125,9 @@ class CardAction:
     async def get_cvc(self, request, account_data):
         try:
             LOGGER.debug('CVC card')
+            tax_id = account_data["account"]["tax_id"]
             card_id = request.path_params.get('card_id')
-            cvc = CVCCardService.cvc_card(card_id=card_id)
+            cvc = CVCCardService.cvc_card(card_id=card_id, tax_id=tax_id)
             return response_generator.generate(
                 data=cvc,
                 message=[CVC_CARD],
@@ -199,11 +209,10 @@ class CardAction:
             body = await request.json()
             LOGGER.debug(f'Updating card invoice expire day to account {account_data["account"]["id"]}')
 
-            card_service = CardService()
             card_id = request.path_params.get('card_id')
             expiration_day = body.get('invoice_expiration')
 
-            new_expiration_date = card_service.update_card_invoice_expiration_date(card_id, expiration_day)
+            new_expiration_date = CardService().update_card_invoice_expiration_date(card_id, expiration_day)
 
             return response_generator.generate(
                 data=new_expiration_date,
@@ -212,8 +221,7 @@ class CardAction:
 
         except RequestError as error:
             LOGGER.warning('DMCard server respond with a error')
-            parser = DMCardParser()
-            message, data = parser.error_message(error.body)
+            message, data = DMCardParser.error_message(error.body)
 
             return response_generator.generate(
                 data=data,
@@ -225,6 +233,7 @@ class CardAction:
         except RetrieveCardFailedException:
             LOGGER.debug(traceback.format_exc())
             LOGGER.critical('Failed to retrieve card from dmcard')
+
             return response_generator.generate(
                 data=[],
                 message=[SERVICE_UNAVAILABLE],
@@ -232,9 +241,17 @@ class CardAction:
                 token=account_data.get('token')
             )
 
-        except Exception:
+        except ChangePeriodNotAllowed as exception:
+            LOGGER.debug('Period to change, not possible to update')
+            return response_generator.generate(
+                message=[exception.message],
+                status_code=422,
+                token=account_data.get('token')
+            )
+
+        except Exception as ex:
             LOGGER.debug(traceback.format_exc())
-            LOGGER.critical(f'Unknown exception when trying to change expire invoice')
+            LOGGER.critical(f'Unknown exception when trying to change expire invoice: {ex}')
 
             return response_generator.generate(
                 data=[],

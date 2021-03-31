@@ -16,7 +16,7 @@ class DMCardParser:
         error_translate = ErrorMessage()
 
         validations = [
-            func for func in dir(ErrorMessage) if callable(getattr(ErrorMessage, func)) and not func.startswith("__")
+            func for func in dir(ErrorMessage) if callable(getattr(ErrorMessage, func)) and not func.startswith("_")
         ]
 
         for validation in validations:

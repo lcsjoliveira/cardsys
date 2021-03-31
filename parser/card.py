@@ -42,7 +42,7 @@ class CardParser:
         return {
             "id": card.get("id"),
             "card": card.get("card"),
-            "created_at": card.get("create_at"),
+            "created_at": card.get("created_at"),
             "better_shop_day": card.get("better_shop_day"),
             "total_limit": card.get("total_limit"),
             "used_limit": card.get("used_limit"),
@@ -78,9 +78,9 @@ class CardParser:
         status = card["status"]
 
         if client_status == "Q":
-            if client_status_reason in ["100", "102"]:
+            if client_status_reason in [100, 102]:
                 return TEMPORARY_BLOCK
-            elif client_status_reason == "103":
+            elif client_status_reason == 103:
                 return INACTIVE
 
         if status == "B":

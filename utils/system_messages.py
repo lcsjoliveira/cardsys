@@ -18,3 +18,7 @@ COMUNICATION_ERROR = {
     "code": "E066",
     "message": "Error communicating to our server"
 }
+PERIOD_NOT_ALLOWED = {
+    "code": "E242",
+    "message": "Do not allow changing the expiration date between 00:00 and 06:00 due to the cutting process"
+}

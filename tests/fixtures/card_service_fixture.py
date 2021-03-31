@@ -35,7 +35,7 @@ CARD_LIST = [
         "company_name": "FARMACONDE",
         "status": "B",
         "client_status": "Q",
-        "client_status_reason": "100"
+        "client_status_reason": 100
     },
     {
         "card": "6048 **** **** 3800",
@@ -46,7 +46,7 @@ CARD_LIST = [
         "company_name": "FARMACONDE",
         "status": "L",
         "client_status": "Q",
-        "client_status_reason": "100"
+        "client_status_reason": 100
     }
 ]
 
@@ -54,7 +54,7 @@ CARD_LIST_CLIENT_Q_100 = [
     {
         "id": "2550567:4533765",
         "card": "9955 **** **** 6519",
-        "create_at": "2021-02-10T15:01:25.939Z",
+        "created_at": "2021-02-10T15:01:25.939Z",
         "better_shop_day": 6,
         "total_limit": 800,
         "used_limit": 300,
@@ -62,7 +62,7 @@ CARD_LIST_CLIENT_Q_100 = [
         "company_name": "DISCO SUPERMERCADOS",
         "status": "L",
         "client_status": "Q",
-        "client_status_reason": "100"
+        "client_status_reason": 100
     }
 ]
 
@@ -70,7 +70,7 @@ CARD_LIST_CLIENT_Q_102 = [
     {
         "id": "2550567:4533765",
         "card": "9955 **** **** 6519",
-        "create_at": "2021-02-10T15:01:25.939Z",
+        "created_at": "2021-02-10T15:01:25.939Z",
         "better_shop_day": 6,
         "total_limit": 800,
         "used_limit": 300,
@@ -78,7 +78,7 @@ CARD_LIST_CLIENT_Q_102 = [
         "company_name": "DISCO SUPERMERCADOS",
         "status": "L",
         "client_status": "Q",
-        "client_status_reason": "102"
+        "client_status_reason": 102
     }
 ]
 
@@ -86,7 +86,7 @@ CARD_LIST_CLIENT_Q_103 = [
     {
         "id": "2550567:4533765",
         "card": "9955 **** **** 6519",
-        "create_at": "2021-02-10T15:01:25.939Z",
+        "created_at": "2021-02-10T15:01:25.939Z",
         "better_shop_day": 6,
         "total_limit": 800,
         "used_limit": 300,
@@ -94,7 +94,7 @@ CARD_LIST_CLIENT_Q_103 = [
         "company_name": "DISCO SUPERMERCADOS",
         "status": "L",
         "client_status": "Q",
-        "client_status_reason": "103"
+        "client_status_reason": 103
     }
 ]
 
@@ -102,7 +102,7 @@ CARD_LIST_CLIENT_B = [
     {
         "id": "2550567:4533765",
         "card": "9955 **** **** 6519",
-        "create_at": "2021-02-10T15:01:25.939Z",
+        "created_at": "2021-02-10T15:01:25.939Z",
         "better_shop_day": 6,
         "total_limit": 800,
         "used_limit": 300,
@@ -110,7 +110,7 @@ CARD_LIST_CLIENT_B = [
         "company_name": "DISCO SUPERMERCADOS",
         "status": "B",
         "client_status": "Q",
-        "client_status_reason": "009"
+        "client_status_reason": 9
     }
 ]
 
@@ -118,7 +118,7 @@ CARD_LIST_CLIENT_L = [
     {
         "id": "2550567:4533765",
         "card": "9955 **** **** 6519",
-        "create_at": "2021-02-10T15:01:25.939Z",
+        "created_at": "2021-02-10T15:01:25.939Z",
         "better_shop_day": 6,
         "total_limit": 800,
         "used_limit": 300,
@@ -126,7 +126,7 @@ CARD_LIST_CLIENT_L = [
         "company_name": "DISCO SUPERMERCADOS",
         "status": "L",
         "client_status": "Q",
-        "client_status_reason": "009"
+        "client_status_reason": 9
     }
 ]
 
@@ -134,7 +134,7 @@ CARD_LIST_OTHER_CLIENTS = [
     {
         "id": "2550567:4533765",
         "card": "9955 **** **** 6519",
-        "create_at": "2021-02-10T15:01:25.939Z",
+        "created_at": "2021-02-10T15:01:25.939Z",
         "better_shop_day": 6,
         "total_limit": 800,
         "used_limit": 300,
@@ -142,7 +142,7 @@ CARD_LIST_OTHER_CLIENTS = [
         "company_name": "DISCO SUPERMERCADOS",
         "status": "Y",
         "client_status": "Q",
-        "client_status_reason": "009"
+        "client_status_reason": 9
     }
 ]
 

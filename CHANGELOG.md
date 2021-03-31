@@ -4,9 +4,29 @@ All notable changes to CardSys project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
-## Release [0.8.12] - 2021-03-23
+## Release [0.9.17] - 2021-03-23
 ### Fixed
 - Error in the endpoint of changing card password [Lucas Oliveira](https://github.com/lcsjoliveira)
+
+## Release [0.9.16] - 2021-03-26
+### Changed
+- DMCard endpoint to get dynamic CVC card [Mateus Souza](https://github.com/mateusmsouza)
+
+## Release [0.8.15] - 2021-03-24
+### Added
+- DMCard messages handling [Allan Santos](https://github.com/allsou)
+
+## Release [0.8.14] - 2021-03-25
+### Fixed
+- Block and unblock connection to use proxy api [Leonardo Said](https://github.com/leonardosaid)
+
+## Release [0.8.13] - 2021-03-24
+### Fixed
+- Get cards invalid create_at field and fixed client_reason var type [Leonardo Said](https://github.com/leonardosaid)
+
+## Release [0.8.12] - 2021-03-18
+### Added
+- Added key closing_invoice_date in card invoices [Ramiro Alvaro](https://github.com/ramiroalvaro)
 
 ## Release [0.8.11] - 2021-03-16
 ### Added
