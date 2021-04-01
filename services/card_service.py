@@ -5,8 +5,8 @@ from datetime import time, datetime, timedelta
 import settings
 from connections.dmcard import DMCardConnection
 from exceptions.dmcard import RetrieveCardFailedException, InvalidCardNumberException, ChangePeriodNotAllowed
-from parser.card import CardParser
-from parser.dmcard.dmcard import DMCardParser
+from parsers.card import CardParser
+from parsers.dmcard.dmcard import DMCardParser
 from settings import LOGGER
 
 FORBIDDEN_PERIOD_START_TIME = time(0)

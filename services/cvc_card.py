@@ -1,7 +1,7 @@
 import logging
 import settings
 from connections.dmcard import DMCardConnection
-from parsers.dmcard import DMCardParser
+from parsers.dm_parser import DMCardParser
 
 LOGGER = logging.getLogger('sLogger')
 

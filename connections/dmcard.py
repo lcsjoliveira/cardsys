@@ -7,7 +7,7 @@ from utilslib.exceptions.server import (
     ServerException
 )
 
-from parser.dmcard.dmcard import DMCardParser
+from parsers.dmcard.dmcard import DMCardParser
 
 LOGGER = logging.getLogger('sLogger')
 
