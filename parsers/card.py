@@ -35,7 +35,7 @@ class CardParser:
     def change_password_card(self, payload: dict) -> dict:
         return {
             'newPassword': payload.get('new_password'),
-            'password': payload.get('password'),
+            'password': payload.get('current_password'),
             'cardEnd': payload.get('card_end')
         }
 
@@ -85,32 +85,38 @@ class CardParser:
         client_status_reason = card["client_status_reason"]
         status = card["status"]
 
+        parsed_status = None
+
         if client_status == JUDICIAL_CLIENT_STATUS:
             LOGGER.info('Client with judicial restriction')
-            return LEGAL_CARD_STATUS
+            parsed_status = LEGAL_CARD_STATUS
 
-        if client_status == AUDITION_CLIENT_STATUS:
+        elif client_status == AUDITION_CLIENT_STATUS:
             LOGGER.info('Client with audition restriction')
-            return AUDITION_CARD_STATUS
+            parsed_status = AUDITION_CARD_STATUS
 
-        if client_status == BLOCKED_CLIENT_STATUS:
+        elif client_status == BLOCKED_CLIENT_STATUS:
             LOGGER.info('Client blocked')
             if client_status_reason in [100, 102]:
                 LOGGER.debug('Temporary block')
-                return TEMPORARY_BLOCK
+                parsed_status = TEMPORARY_BLOCK
             elif client_status_reason == 103:
                 LOGGER.debug('Inactive block')
-                return INACTIVE
+                parsed_status = INACTIVE
             else:
                 LOGGER.debug('Blocked with no reason handle')
-                return BLOCKED
+                parsed_status = BLOCKED
 
-        if status == "B":
-            return BLOCKED
-        elif status == "L":
-            return ACTIVE
+        else:
+            if status == "B":
+                parsed_status = BLOCKED
+            elif status == "L":
+                parsed_status = ACTIVE
 
-        raise InvalidCardStatusException
+        if not parsed_status:
+            raise InvalidCardStatusException
+
+        return parsed_status
 
     def __is_expired(self, expiration_date: str, provisional: bool) -> bool:
         if not provisional:
