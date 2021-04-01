@@ -104,7 +104,7 @@ rebuild-local-mock:
 rebuild-local-contracts:
 	make remove-containers ARGS=contracts
 	docker build -t 879473356390.dkr.ecr.sa-east-1.amazonaws.com/contracts:$(ENVIRONMENT_TAG) ../contracts
-	$(AUTH) $(shell $(DEV) && echo $(AUTH_DEV)) up -d contracts
+	$(CARD) $(shell $(DEV) && echo $(CARD_DEV)) up -d contracts
 
 circleci:
 	circleci config process .circleci/config.yml > process.yml
