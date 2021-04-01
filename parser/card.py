@@ -66,7 +66,7 @@ class CardParser:
                 days=14,
                 today=datetime.now().date()
             ),
-            "expiration_date": self.__get_expiration_date("expiration_date")
+            "expiration_date": self.__get_expiration_date(card.get("expiration_date"))
         }
 
     def __get_expiration_date(self, expiration_date: str) -> str:
