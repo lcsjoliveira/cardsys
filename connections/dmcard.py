@@ -1,5 +1,4 @@
 import logging
-from typing import List
 
 from utilslib.connections.base_request import Requests
 from utilslib.exceptions.server import (
@@ -150,7 +149,7 @@ class DMCardConnection(Requests):
             LOGGER.critical("Unkown error on DMCard cvc card endpoint")
             raise ServerException from error
 
-    def get_invoice_expirations(self, invoice_id: str) -> List[dict]:
+    def get_invoice_expirations(self, invoice_id: str) -> dict:
         """
         Exceptions:
             - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
