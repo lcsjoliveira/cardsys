@@ -4,6 +4,8 @@ import pytest
 from utilslib.exceptions.server import (
     RequestError
 )
+
+from exceptions.dmcard import RecentlyChangedDueDate
 from tests.fixtures.card_service_fixture import CARD_LIST
 from connections.dmcard import DMCardConnection
 from utilslib.connections.base_request import Requests
@@ -156,27 +158,71 @@ class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
         assert password_updated
 
     def test_should_raise_cannot_change_card_expire_invoice(self):
-        card_mock = self.mocker.patch.object(Requests, 'put', side_effect=RequestError(
-            code='400', body={
-                'message': 'Erro ao alterar data de vencimento do cartão: Já foi feita uma alteração recente.'
+        card_mock = self.mocker.patch.object(
+            Requests,
+            'put',
+            return_value={
+                'descricao': 'Seu vencimento já foi alterado recentemente. Você poderá alterar novamente a partir do '
+                             'dia 25/09/2021',
+                'diaVencimento': 0,
+                'melhorDiaCompra': 0
             }
-        ))
 
-        card_id = "1234"
+        )
+
+        card_id = '4286275:6519123'
+        tax_id = '64085946030'
+        card_interface = CardService()
+
+        with self.assertRaises(RecentlyChangedDueDate):
+            card_interface.update_card_invoice_expiration_date(
+                card_id=card_id,
+                expiration_day='11',
+                tax_id=tax_id
+            )
+        card_mock.assert_called()
+
+    def test_should_raise_request_error_cannot_change_card_expire_invoice(self):
+        card_mock = self.mocker.patch.object(
+            Requests,
+            'put',
+            side_effect=RequestError(
+                code='400',
+                body=''
+            )
+        )
+
+        card_id = '4286275:6519123'
+        tax_id = '64085946030'
         card_interface = CardService()
 
         with self.assertRaises(RequestError):
-            card_interface.update_card_invoice_expiration_date(card_id, '11')
+            card_interface.update_card_invoice_expiration_date(
+                card_id=card_id,
+                expiration_day='11',
+                tax_id=tax_id
+            )
         card_mock.assert_called()
 
     def test_should_change_card_expire_invoice(self):
-        card_mock = self.mocker.patch.object(Requests, 'put', return_value={
-            "DiaVencimento": 15
-        })
+        card_mock = self.mocker.patch.object(
+            Requests,
+            'put',
+            return_value={
+                'descricao': '',
+                'diaVencimento': 15,
+                'melhorDiaCompra': 28
+            }
+        )
 
-        card_id = "1234"
+        card_id = '4286275:6519123'
+        tax_id = '64085946030'
         card_interface = CardService()
 
-        expire_invoice_new_date = card_interface.update_card_invoice_expiration_date(card_id, '15')
+        expire_invoice_new_date = card_interface.update_card_invoice_expiration_date(
+            card_id=card_id,
+            expiration_day='15',
+            tax_id=tax_id
+        )
         assert expire_invoice_new_date['invoice_expiration'] == 15
         card_mock.assert_called()

@@ -1,46 +1,42 @@
-INVOICE_EXPIRATION_DMCARD = {
-    "possiveisDiasVencimento": [
-        {
-            "dia": 3,
-            "melhorDiaCompra": 20,
-            "diaFechamento": 19
-        },
-        {
-            "dia": 8,
-            "melhorDiaCompra": 25,
-            "diaFechamento": 24
-        },
-        {
-            "dia": 11,
-            "melhorDiaCompra": 28,
-            "diaFechamento": 27
-        },
-        {
-            "dia": 16,
-            "melhorDiaCompra": 2,
-            "diaFechamento": 1
-        },
-        {
-            "dia": 23,
-            "melhorDiaCompra": 9,
-            "diaFechamento": 8
-        },
-        {
-            "dia": 28,
-            "melhorDiaCompra": 14,
-            "diaFechamento": 13
-        }
-    ]
-}
+INVOICE_EXPIRATION_DMCARD = [
+    {
+        "Dia": 3,
+        "MelhorDiaCompra": 20,
+        "DiaFechamento": 19
+    },
+    {
+        "Dia": 8,
+        "MelhorDiaCompra": 25,
+        "DiaFechamento": 24
+    },
+    {
+        "Dia": 11,
+        "MelhorDiaCompra": 28,
+        "DiaFechamento": 27
+    },
+    {
+        "Dia": 16,
+        "MelhorDiaCompra": 2,
+        "DiaFechamento": 1
+    },
+    {
+        "Dia": 23,
+        "MelhorDiaCompra": 9,
+        "DiaFechamento": 8
+    },
+    {
+        "Dia": 28,
+        "MelhorDiaCompra": 14,
+        "DiaFechamento": 13
+    }
+]
 
-INVOICE_EXPIRATION_DMCARD_ERROR = {
-    "possiveisDiasVencimento": [
-        {
-            "melhorDiaCompra": 25,
-            "diaFechamento": 24
-        }
-    ]
-}
+INVOICE_EXPIRATION_DMCARD_ERROR = [
+    {
+        "MelhorDiaCompra": 25,
+        "DiaFechamento": 24
+    }
+]
 
 INVOICE_EXPIRATION = [
     {

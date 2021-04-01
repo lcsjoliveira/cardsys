@@ -1,4 +1,5 @@
 import logging
+from typing import List
 
 from utilslib.connections.base_request import Requests
 from utilslib.exceptions.server import (
@@ -7,6 +8,8 @@ from utilslib.exceptions.server import (
 )
 
 from parsers.dmcard.dmcard import DMCardParser
+from exceptions.dmcard import RecentlyChangedDueDate
+from parsers.dmcard.error import ErrorMessage
 
 LOGGER = logging.getLogger('sLogger')
 
@@ -43,20 +46,30 @@ class DMCardConnection(Requests):
             LOGGER.critical("Unkown error getting card list")
             raise ServerException from error
 
-    def update_card_invoice_expiration_date(self, card_id: str, expiration_day: str) -> dict:
+    def update_card_invoice_expiration_date(self, card_id: str, expiration_day: str, tax_id: str) -> dict:
         try:
             LOGGER.debug('Change invoice expire on DMCard')
 
-            account_id = card_id.split(':')[0]
-            url = f'{self.host}/cartoes/{account_id}/vencimentos'
-            data = {
-                "DiaVencimento": int(expiration_day)
-            }
+            card_id_encoded = DMCardParser.encode_card_id(card_id)
+            url = f'{self.host}/associados/{tax_id}/cartoes/{card_id_encoded}/vencimento'
+            data = str(expiration_day)
 
-            return self.put(
+            response = self.put(
                 url=url,
-                json=data
+                data=data
             )
+            if isinstance(response, dict) and not response.get('descricao'):
+                return response
+            elif response.get('descricao'):
+                message = response.get('descricao')
+                messages = ErrorMessage().cannot_change_expire_invoice_due_recent_changes(message=message)
+                raise RecentlyChangedDueDate(
+                    messages=messages
+                )
+
+        except RecentlyChangedDueDate as error:
+            LOGGER.debug("Error because recent changes was made in card invoice expire")
+            raise error
 
         except RequestError as error:
             LOGGER.debug(f"Request Error, status_code: {error.code}, body: {error.body}")
@@ -149,7 +162,7 @@ class DMCardConnection(Requests):
             LOGGER.critical("Unkown error on DMCard cvc card endpoint")
             raise ServerException from error
 
-    def get_invoice_expirations(self, invoice_id: str) -> dict:
+    def get_invoice_expirations(self, card_id: str, tax_id: str) -> List[dict]:
         """
         Exceptions:
             - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
@@ -157,7 +170,8 @@ class DMCardConnection(Requests):
         """
         try:
             LOGGER.debug('Invoice expiration day at DMCard')
-            response = self.get(url=f'{self.host}/cartoes/{invoice_id}/vencimentos')
+            card_id_encoded = DMCardParser.encode_card_id(card_id)
+            response = self.get(url=f'{self.host}/associados/{tax_id}/cartoes/{card_id_encoded}/vencimento')
             LOGGER.debug('Invoice expiration day successfully')
             return response
 

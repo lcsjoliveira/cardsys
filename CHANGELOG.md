@@ -15,6 +15,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Fixed
 - Error in the endpoint of changing card password [Lucas Oliveira](https://github.com/lcsjoliveira)
 
+## Release [0.9.17] - 2021-03-30
+### Changed
+- DMCard endpoint to get invoice expiration [Ramiro Alvaro](https://github.com/ramiroalvaro)
+
 ## Release [0.9.16] - 2021-03-26
 ### Changed
 - DMCard endpoint to get dynamic CVC card [Mateus Souza](https://github.com/mateusmsouza)

@@ -64,3 +64,10 @@ class DMCardParser:
     def invoice_expiration_day(self, invoice_expiration_data: dict) -> List[dict]:
         expirations = invoice_expiration_data.get("possiveisDiasVencimento")
         return [self.__invoice_expiration(invoice_expiration) for invoice_expiration in expirations]
+
+    @staticmethod
+    def update_card_invoice_expiration_date_parser(response: dict) -> dict:
+        invoice_expiration = response.get('diaVencimento')
+        return {
+            "invoice_expiration": invoice_expiration
+        }

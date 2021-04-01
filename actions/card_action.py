@@ -1,30 +1,24 @@
 """Module to handler requests to card actions"""
 import logging
 import traceback
-from datetime import datetime
 
 from authlib.authlib import require_authentication
-from dateutil.relativedelta import relativedelta
 from utilslib import response_generator
 from utilslib.exceptions.server import (
     RequestError,
     ServerException
 )
 from exceptions.card import RetrieveCardFailedException
-from services.card_service import CardService
 
+from exceptions.dmcard import RecentlyChangedDueDate
 from parsers.dmcard.dmcard import DMCardParser
-from services.card_service import (
-    CardService,
-    RetrieveCardFailedException
-)
+
 from services.cvc_card import CVCCardService
 from services.invoice_expiration_card import InvoiceExpirationService
 from services.invoice_legacy import InvoiceLegacyService
 from services.card_service import (
     CardService,
     RetrieveCardFailedException,
-    InvalidCardNumberException,
     ChangePeriodNotAllowed
 )
 
@@ -169,8 +163,9 @@ class CardAction:
     async def get_invoice_expirations(self, request, account_data):
         try:
             LOGGER.debug('Invoice expiration day')
+            tax_id = account_data.get('account').get('tax_id')
             card_id = request.path_params.get('card_id')
-            invoice_expiration = InvoiceExpirationService.invoice_expiration_day(card_id=card_id)
+            invoice_expiration = InvoiceExpirationService.invoice_expiration_day(card_id=card_id, tax_id=tax_id)
             return response_generator.generate(
                 data=invoice_expiration,
                 message=[],
@@ -213,10 +208,11 @@ class CardAction:
             body = await request.json()
             LOGGER.debug(f'Updating card invoice expire day to account {account_data["account"]["id"]}')
 
+            tax_id = account_data.get('account').get('tax_id')
             card_id = request.path_params.get('card_id')
             expiration_day = body.get('invoice_expiration')
 
-            new_expiration_date = CardService().update_card_invoice_expiration_date(card_id, expiration_day)
+            new_expiration_date = CardService().update_card_invoice_expiration_date(card_id, expiration_day, tax_id)
 
             return response_generator.generate(
                 data=new_expiration_date,
@@ -249,6 +245,14 @@ class CardAction:
             LOGGER.debug('Period to change, not possible to update')
             return response_generator.generate(
                 message=[exception.message],
+                status_code=422,
+                token=account_data.get('token')
+            )
+
+        except RecentlyChangedDueDate as exception:
+            LOGGER.debug('Recently changed due date')
+            return response_generator.generate(
+                message=[exception.messages],
                 status_code=422,
                 token=account_data.get('token')
             )

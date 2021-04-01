@@ -29,6 +29,7 @@ update-images:
 	docker pull 879473356390.dkr.ecr.sa-east-1.amazonaws.com/account:$(ENVIRONMENT_TAG)
 	docker pull 879473356390.dkr.ecr.sa-east-1.amazonaws.com/auth:$(ENVIRONMENT_TAG)
 	docker pull 879473356390.dkr.ecr.sa-east-1.amazonaws.com/notification:$(ENVIRONMENT_TAG)
+	docker pull 879473356390.dkr.ecr.sa-east-1.amazonaws.com/contracts:$(ENVIRONMENT_TAG)
 
 build:
 	$(CARD) $(shell $(DEV) && echo $(CARD_DEV)) build --build-arg VERSION=$(VERSION)
@@ -62,7 +63,7 @@ coverage:
 
 test-unit:
 ifeq ($(DEV), true)
-	$(CARD) $(shell $(DEV) && echo $(CARD_DEV)) stop mongo rabbit-mq redis account auth notification
+	$(CARD) $(shell $(DEV) && echo $(CARD_DEV)) stop mongo rabbit-mq redis account auth notification contracts
 endif
 	$(CARD) $(shell $(DEV) && echo $(CARD_DEV)) exec card pytest tests
 ifeq ($(DEV), true)
@@ -99,7 +100,7 @@ rebuild-local-mock:
 	docker build -t 879473356390.dkr.ecr.sa-east-1.amazonaws.com/gypz-mock:$(ENVIRONMENT_TAG) ../mock
 	$(CARD) $(shell $(DEV) && echo $(CARD_DEV)) up -d mock
 	$(CARD) $(shell $(DEV) && echo $(CARD_DEV)) exec mock await_mock
-	$(CARD) $(shell $(DEV) && echo $(CARD_DEV)) restart account auth card notification
+	$(CARD) $(shell $(DEV) && echo $(CARD_DEV)) restart account auth card notification contracts
 
 rebuild-local-contracts:
 	make remove-containers ARGS=contracts
