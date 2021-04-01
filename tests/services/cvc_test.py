@@ -34,10 +34,7 @@ class TestCVCCardService(unittest.TestCase):
             )
         )
         with self.assertRaises(RequestError):
-            CVCCardService.cvc_card(
-                card_id='8036014:9984008',
-                tax_id='00000000191'
-            )
+            CVCCardService.cvc_card(card_id='8036014:9984008', tax_id='00000000191')
 
     def test_cvc_failure_data_error(self):
         self.mocker.patch.object(
@@ -46,7 +43,4 @@ class TestCVCCardService(unittest.TestCase):
             return_value=CVC_DMCARD_ERROR
         )
         with self.assertRaises(RequestError):
-            CVCCardService.cvc_card(
-                card_id='8036014:9984008',
-                tax_id='00000000191'
-            )
+            CVCCardService.cvc_card(card_id='8036014:9984008', tax_id='00000000191')

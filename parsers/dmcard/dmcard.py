@@ -2,7 +2,7 @@ import logging
 from typing import List
 from urllib.parse import quote
 
-from parser.dmcard.error import ErrorMessage
+from parsers.dmcard.error import ErrorMessage
 from utils.system_messages import COMUNICATION_ERROR
 
 LOGGER = logging.getLogger("sLogger")

@@ -11,8 +11,13 @@ from utilslib.exceptions.server import (
     ServerException
 )
 from exceptions.card import RetrieveCardFailedException
-from parser.dmcard.dmcard import DMCardParser
 from services.card_service import CardService
+
+from parsers.dmcard.dmcard import DMCardParser
+from services.card_service import (
+    CardService,
+    RetrieveCardFailedException
+)
 from services.cvc_card import CVCCardService
 from services.invoice_expiration_card import InvoiceExpirationService
 from services.invoice_legacy import InvoiceLegacyService
@@ -125,9 +130,8 @@ class CardAction:
     async def get_cvc(self, request, account_data):
         try:
             LOGGER.debug('CVC card')
-            tax_id = account_data["account"]["tax_id"]
             card_id = request.path_params.get('card_id')
-            cvc = CVCCardService.cvc_card(card_id=card_id, tax_id=tax_id)
+            cvc = CVCCardService.cvc_card(card_id=card_id, tax_id=account_data["account"]["tax_id"])
             return response_generator.generate(
                 data=cvc,
                 message=[CVC_CARD],
@@ -299,7 +303,7 @@ class CardAction:
                 token=account_data.get('token')
             )
 
-        except Exception as exception:
+        except Exception:
             LOGGER.debug(traceback.format_exc())
             LOGGER.critical('Unknow error on update card password')
 
