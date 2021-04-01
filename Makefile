@@ -101,6 +101,11 @@ rebuild-local-mock:
 	$(CARD) $(shell $(DEV) && echo $(CARD_DEV)) exec mock await_mock
 	$(CARD) $(shell $(DEV) && echo $(CARD_DEV)) restart account auth card notification
 
+rebuild-local-contracts:
+	make remove-containers ARGS=contracts
+	docker build -t 879473356390.dkr.ecr.sa-east-1.amazonaws.com/contracts:$(ENVIRONMENT_TAG) ../contracts
+	$(CARD) $(shell $(DEV) && echo $(CARD_DEV)) up -d contracts
+
 circleci:
 	circleci config process .circleci/config.yml > process.yml
 	circleci local execute -c process.yml --job $$JOB

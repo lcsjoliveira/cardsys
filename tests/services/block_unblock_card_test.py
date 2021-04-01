@@ -17,45 +17,53 @@ class TestBlockUnblockCardService(unittest.TestCase):
     def test_block_card_successfully(self):
         self.mocker.patch.object(
             Requests,
-            'post',
-            return_value={}
+            'put',
+            return_value=None
         )
-        result = BlockUnblockCardService.block_card(card_id='1290543:4533548')
+        result = BlockUnblockCardService.block_card(
+            tax_id='00000000191',
+            card_id='1290543:4533548'
+        )
         assert result is True
 
     def test_block_card_failure(self):
         self.mocker.patch.object(
             Requests,
-            'post',
+            'put',
             side_effect=RequestError(
                 code='400',
-                body='O id da conta é inválido: 8036014:9984008'
+                body=''
             )
         )
         with self.assertRaises(RequestError):
             BlockUnblockCardService.block_card(
+                tax_id='00000000191',
                 card_id='8036014:9984008'
             )
 
     def test_unblock_card_successfully(self):
         self.mocker.patch.object(
             Requests,
-            'delete',
-            return_value={}
+            'put',
+            return_value=None
         )
-        result = BlockUnblockCardService.unblock_card(card_id='4533548:1290543')
+        result = BlockUnblockCardService.unblock_card(
+            tax_id='00000000191',
+            card_id='4533548:1290543'
+        )
         assert result is True
 
     def test_unblock_card_failure(self):
         self.mocker.patch.object(
             Requests,
-            'delete',
+            'put',
             side_effect=RequestError(
                 code='400',
-                body='O id da conta é inválido: 5622009:2182091'
+                body=''
             )
         )
         with self.assertRaises(RequestError):
             BlockUnblockCardService.unblock_card(
+                tax_id='00000000191',
                 card_id='5622009:2182091'
             )

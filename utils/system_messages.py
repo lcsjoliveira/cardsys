@@ -18,3 +18,10 @@ COMUNICATION_ERROR = {
     "code": "E066",
     "message": "Error communicating to our server"
 }
+PERIOD_NOT_ALLOWED = {
+    "code": "E242",
+    "message": "Do not allow changing the expiration date between 00:00 and 06:00 due to the cutting process"
+}
+INVALID_PASSWORD_TWO_ATTEMPTS = {'code': 'E128', 'message': 'Invalid password, two attempts left'}
+INVALID_PASSWORD_ONE_ATTEMPT = {'code': 'E129', 'message': 'Invalid password, one attempt left'}
+CARD_BLOCKED_TOO_MANY_ATTEMPTS = {'code': 'E215', 'message': 'Card blocked due to too many invalid access attempts'}

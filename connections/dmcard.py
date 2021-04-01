@@ -6,7 +6,7 @@ from utilslib.exceptions.server import (
     ServerException
 )
 
-from parser.dmcard.dmcard import DMCardParser
+from parsers.dmcard.dmcard import DMCardParser
 
 LOGGER = logging.getLogger('sLogger')
 
@@ -59,8 +59,7 @@ class DMCardConnection(Requests):
             )
 
         except RequestError as error:
-            LOGGER.debug(
-                f"Request Error, status_code: {error.code}, body: {error.body}")
+            LOGGER.debug(f"Request Error, status_code: {error.code}, body: {error.body}")
             raise error
 
         except ServerException as error:
@@ -71,7 +70,7 @@ class DMCardConnection(Requests):
             LOGGER.critical("Unkown error changing invoice expire")
             raise ServerException from error
 
-    def block_card(self, card_id: str) -> bool:
+    def block_card(self, tax_id: str, card_id: str) -> bool:
         """
         Exceptions:
             - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
@@ -79,8 +78,10 @@ class DMCardConnection(Requests):
         """
         try:
             LOGGER.debug('Blocking card at DMCard')
-            card_id_encoded = DMCardParser.encode_card_id(card_id)
-            self.post(url=f'{self.host}/Contas/{card_id_encoded}/Bloqueio')
+            self.put(
+                url=f'{self.host}/associados/{tax_id}/cartoes/{card_id}/bloquear',
+                format_response=False
+            )
             LOGGER.debug('Card blocking successfully')
             return True
 
@@ -95,7 +96,7 @@ class DMCardConnection(Requests):
             LOGGER.critical("Unkown error on DMCard block card endpoint")
             raise ServerException from error
 
-    def unblock_card(self, card_id: str) -> bool:
+    def unblock_card(self, tax_id: str, card_id: str) -> bool:
         """
         Exceptions:
             - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
@@ -103,8 +104,10 @@ class DMCardConnection(Requests):
         """
         try:
             LOGGER.debug('Unblocking card at DMCard')
-            card_id_encoded = DMCardParser.encode_card_id(card_id)
-            self.delete(url=f'{self.host}/Contas/{card_id_encoded}/Bloqueio')
+            self.put(
+                url=f'{self.host}/associados/{tax_id}/cartoes/{card_id}/desbloquear',
+                format_response=False
+            )
             LOGGER.debug('Card unblocking successfully')
             return True
 
@@ -119,7 +122,7 @@ class DMCardConnection(Requests):
             LOGGER.critical("Unkown error on DMCard unblock card endpoint")
             raise ServerException from error
 
-    def get_cvc(self, card_id: str) -> dict:
+    def get_cvc(self, card_id: str, tax_id: str) -> dict:
         """
         Exceptions:
             - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
@@ -128,7 +131,7 @@ class DMCardConnection(Requests):
         try:
             LOGGER.debug('CVC card at DMCard')
             card_id_encoded = DMCardParser.encode_card_id(card_id)
-            response = self.post(url=f'{self.host}/cartoes/{card_id_encoded}/DCVCs')
+            response = self.post(url=f'{self.host}/associados/{tax_id}/cartoes/{card_id_encoded}/cvcdinamico')
             if response.get('Valor'):
                 LOGGER.debug('CVC card successfully')
                 return response
@@ -179,7 +182,8 @@ class DMCardConnection(Requests):
             LOGGER.debug('Updating card password')
             self.put(
                 url=f'{self.host}/associados/{tax_id}/cartoes/{card_id}/senha',
-                data=payload
+                json=payload,
+                format_response=False
             )
 
             return True

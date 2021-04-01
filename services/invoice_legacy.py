@@ -3,7 +3,7 @@ from typing import List, Dict
 
 import settings
 from connections.dmcard_legacy import DMCardLegacyConnection
-from parser.dmcard.dmcard_legacy import DMCardLegacyParser
+from parsers.dmcard.dmcard_legacy import DMCardLegacyParser
 
 LOGGER = logging.getLogger('sLogger')
 

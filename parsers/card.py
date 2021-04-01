@@ -1,12 +1,19 @@
 import logging
 from datetime import datetime, timedelta
 from dateutil.relativedelta import relativedelta
+
 from exceptions.card import InvalidCardStatusException
 
 TEMPORARY_BLOCK = "temporary_block"
 INACTIVE = "inactive"
 BLOCKED = "blocked"
 ACTIVE = "active"
+LEGAL_CARD_STATUS = 'legal'
+AUDITION_CARD_STATUS = 'audit'
+
+JUDICIAL_CLIENT_STATUS = 'J'
+BLOCKED_CLIENT_STATUS = 'Q'
+AUDITION_CLIENT_STATUS = 'U'
 
 LOGGER = logging.getLogger('sLogger')
 
@@ -28,7 +35,7 @@ class CardParser:
     def change_password_card(self, payload: dict) -> dict:
         return {
             'newPassword': payload.get('new_password'),
-            'password': payload.get('password'),
+            'password': payload.get('current_password'),
             'cardEnd': payload.get('card_end')
         }
 
@@ -42,7 +49,7 @@ class CardParser:
         return {
             "id": card.get("id"),
             "card": card.get("card"),
-            "created_at": card.get("create_at"),
+            "created_at": card.get("created_at"),
             "better_shop_day": card.get("better_shop_day"),
             "total_limit": card.get("total_limit"),
             "used_limit": card.get("used_limit"),
@@ -68,7 +75,8 @@ class CardParser:
             )
         }
 
-    def __get_status(self, card: dict) -> str:
+    @staticmethod
+    def __get_status(card: dict) -> str:
         """
         Raises:
             InvalidCardStatusException - raise if status is not valid
@@ -77,18 +85,38 @@ class CardParser:
         client_status_reason = card["client_status_reason"]
         status = card["status"]
 
-        if client_status == "Q":
-            if client_status_reason in ["100", "102"]:
-                return TEMPORARY_BLOCK
-            elif client_status_reason == "103":
-                return INACTIVE
+        parsed_status = None
 
-        if status == "B":
-            return BLOCKED
-        elif status == "L":
-            return ACTIVE
+        if client_status == JUDICIAL_CLIENT_STATUS:
+            LOGGER.info('Client with judicial restriction')
+            parsed_status = LEGAL_CARD_STATUS
 
-        raise InvalidCardStatusException
+        elif client_status == AUDITION_CLIENT_STATUS:
+            LOGGER.info('Client with audition restriction')
+            parsed_status = AUDITION_CARD_STATUS
+
+        elif client_status == BLOCKED_CLIENT_STATUS:
+            LOGGER.info('Client blocked')
+            if client_status_reason in [100, 102]:
+                LOGGER.debug('Temporary block')
+                parsed_status = TEMPORARY_BLOCK
+            elif client_status_reason == 103:
+                LOGGER.debug('Inactive block')
+                parsed_status = INACTIVE
+            else:
+                LOGGER.debug('Blocked with no reason handle')
+                parsed_status = BLOCKED
+
+        else:
+            if status == "B":
+                parsed_status = BLOCKED
+            elif status == "L":
+                parsed_status = ACTIVE
+
+        if not parsed_status:
+            raise InvalidCardStatusException
+
+        return parsed_status
 
     def __is_expired(self, expiration_date: str, provisional: bool) -> bool:
         if not provisional:

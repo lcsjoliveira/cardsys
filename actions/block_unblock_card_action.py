@@ -33,7 +33,8 @@ class BlockUnblockCardAction:
         try:
             LOGGER.debug('Blocking card')
             card_id = request.path_params.get('card_id')
-            if BlockUnblockCardService.block_card(card_id=card_id):
+            tax_id = account_data.get('account').get('tax_id')
+            if BlockUnblockCardService.block_card(tax_id=tax_id, card_id=card_id):
                 return response_generator.generate(
                     message=[BLOCK_CARD],
                     status_code=200,
@@ -56,7 +57,7 @@ class BlockUnblockCardAction:
                 token=account_data.get('token')
             )
 
-        except Exception as exception:
+        except Exception:
             LOGGER.debug(traceback.format_exc())
             LOGGER.critical('Unknow error on block card')
 
@@ -80,7 +81,8 @@ class BlockUnblockCardAction:
         try:
             LOGGER.debug('Unblocking card')
             card_id = request.path_params.get('card_id')
-            if BlockUnblockCardService.unblock_card(card_id=card_id):
+            tax_id = account_data.get('account').get('tax_id')
+            if BlockUnblockCardService.unblock_card(tax_id=tax_id, card_id=card_id):
                 return response_generator.generate(
                     message=[UNBLOCK_CARD],
                     status_code=200,
@@ -102,7 +104,7 @@ class BlockUnblockCardAction:
                 token=account_data.get('token')
             )
 
-        except Exception as exception:
+        except Exception:
             LOGGER.debug(traceback.format_exc())
             LOGGER.critical('Unknow error on unblock card')
 
