@@ -280,11 +280,14 @@ class CardAction:
                 token=account_data.get('token')
             )
 
-        except RequestError:
-            LOGGER.debug('Invalid or non-existent card id')
+        except RequestError as error:
+            LOGGER.warning('DMCard server respond with a error')
+            message, data = DMCardParser.error_message(error.body)
+
             return response_generator.generate(
-                message=[CARD_NOT_FOUND],
-                status_code=404,
+                data=data,
+                message=[message],
+                status_code=422,
                 token=account_data.get('token')
             )
 
