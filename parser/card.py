@@ -71,9 +71,11 @@ class CardParser:
 
     def __get_expiration_date(self, expiration_date: str) -> str:
         if len(expiration_date) == 4:
-            return expiration_date.strftime('%m/%y')
+            formated_date = datetime.strptime(expiration_date, '%m%y')
+            return formated_date.strftime('%m/%y')
         elif len(expiration_date) == 6:
-            return expiration_date.strftime('%d/%m/%y')
+            formated_date = datetime.strptime(expiration_date, '%d%m%y')
+            return formated_date.strftime('%d/%m/%y')
 
     def __get_status(self, card: dict) -> str:
         """
