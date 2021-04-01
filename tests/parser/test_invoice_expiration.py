@@ -2,7 +2,7 @@ import unittest
 from datetime import datetime
 
 import pytest
-from parsers.dmcard import DMCardParser
+from parsers.dm_parser import DMCardParser
 
 
 class DMCardParserTest(unittest.TestCase):

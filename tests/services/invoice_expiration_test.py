@@ -1,7 +1,7 @@
 import pytest
 import unittest
 
-from parsers.dmcard import DMCardParser
+from parsers.dm_parser import DMCardParser
 from utilslib.connections.base_request import Requests
 from utilslib.exceptions.server import RequestError
 
