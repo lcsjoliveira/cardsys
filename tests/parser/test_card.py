@@ -93,10 +93,3 @@ class CardParserTest(unittest.TestCase):
         )
         assert result == '18/04'
 
-    def test_the_cards_expiration_date(self):
-        card_parser = CardParser()
-        result = card_parser.expiration_date(
-            expiration_date,
-            today=datetime.strptime('03/2021', '%m/%Y')
-        )
-        assert result == '04/21'
