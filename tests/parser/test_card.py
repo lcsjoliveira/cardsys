@@ -92,4 +92,3 @@ class CardParserTest(unittest.TestCase):
             today=datetime.strptime('29/03/2021', '%d/%m/%Y')
         )
         assert result == '18/04'
-
