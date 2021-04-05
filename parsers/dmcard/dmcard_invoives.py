@@ -32,7 +32,7 @@ class DMCardInvoicesParser:
                 due_date=self.format_date(invoice.get('vencimento')),
                 days=15
             ),
-            'invoice_code': invoice.get('cod_Fatura'),
+            'invoice_code': str(invoice.get('cod_Fatura')),
             'pdf_url': invoice.get('linkPagamento'),
             'transactions': self.transactions_parser(transactions=invoice.get('lancamentos'))
         }

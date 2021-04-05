@@ -167,7 +167,7 @@ INVOICES_OUTPUT = [
         "digitable": "23792373044001219246064000852406100000000000000",
         "due_date": "16/09/2020",
         "closing_invoice_date": "01/09/2020",
-        "invoice_code": 57670687,
+        "invoice_code": "57670687",
         "pdf_url": "https://www.dmcardweb.com.br/siscred/Faturas/FaturaEmPDF.ashx?p"
                    "=MTQ7MTszNjQwNjU2OzU3NjcwNjg3OzgzMzIwO1M7MTM7TjswNS8wNC8yMDIxIDAwOjAwOjAw",
         "transactions": [
