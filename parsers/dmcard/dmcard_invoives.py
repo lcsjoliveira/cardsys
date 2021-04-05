@@ -8,60 +8,52 @@ MONTH = slice(5, 7)
 YEAR = slice(0, 4)
 
 
-class DMCardLegacyParser:
+class DMCardInvoicesParser:
 
     def invoices_parser(self, invoices: List[Dict]) -> List[Dict]:
-        LOGGER.debug('Getting invoices legacy parser')
-        return [self.invoice_parser(invoice) for invoice in invoices]
+        LOGGER.debug('Getting invoices parser')
+        return [self.invoice_parser(invoice) for invoice in invoices if invoice]
 
     def invoice_parser(self, invoice: dict) -> dict:
         return {
-            'total': float(invoice.get('TotalPagar')),
-            'paid': float(invoice.get('TotalJaPago')),
-            'minimum': float(invoice.get('MinimoPagar')),
-            'amount_due': float(invoice.get('TotalVencer')),
+            'total': float(invoice.get('totalPagar')),
+            'paid': float(invoice.get('totalJaPago')),
+            'minimum': float(invoice.get('minimoPagar')),
+            'amount_due': float(invoice.get('totalVencer')),
             'status': self.get_status(
-                status=invoice.get('Fechado'),
-                paid=float(invoice.get('TotalJaPago')),
-                minimum=float(invoice.get('MinimoPagar')),
-                due_date=self.format_date(invoice.get('Vencimento'))
+                status=invoice.get('fechado'),
+                paid=float(invoice.get('totalJaPago')),
+                minimum=float(invoice.get('minimoPagar')),
+                due_date=self.format_date(invoice.get('vencimento'))
             ),
-            'digitable': self.sanitize_digitable(digitable=invoice.get('LinhaDigitavel')),
-            'due_date': self.format_date(invoice.get('Vencimento')),
+            'digitable': self.sanitize_digitable(digitable=invoice.get('linhaDigitavel')),
+            'due_date': self.format_date(invoice.get('vencimento')),
             'closing_invoice_date': self.get_closing_invoice_date(
-                due_date=self.format_date(invoice.get('Vencimento')),
+                due_date=self.format_date(invoice.get('vencimento')),
                 days=15
             ),
-            'invoice_code': invoice.get('Cod_Fatura'),
-            'pdf_url': '',
-            'transactions': self.transactions_parser(transactions=invoice.get('MovimentosFatura'))
+            'invoice_code': invoice.get('cod_Fatura'),
+            'pdf_url': invoice.get('linkPagamento'),
+            'transactions': self.transactions_parser(transactions=invoice.get('lancamentos'))
         }
 
     def transactions_parser(self, transactions: List[Dict]) -> List[Dict]:
-        LOGGER.debug('Getting transactions legacy parser')
+        LOGGER.debug('Getting transactions parser')
         return [self.__transaction_parser(transaction) for transaction in transactions]
 
     def __transaction_parser(self, transaction: dict) -> dict:
         return {
-            'type': self.sign_to_type(sign=transaction.get('Sinal')),
-            'description': transaction.get('Lancamento'),
-            'value': float(transaction.get('Valor')),
-            'invoice_code': transaction.get('CodFatura'),
-            'date': self.format_date(date=transaction.get('Data'))
+            'type': transaction.get('tipoLancamento').lower(),
+            'description': transaction.get('descricao'),
+            'value': float(transaction.get('valor')),
+            'invoice_code': transaction.get('codigoFatura'),
+            'date': transaction.get('dataLancamento')
         }
 
     def format_date(self, date: str) -> Optional[str]:
         if not date:
             return
         return f'{date[DAY]}/{date[MONTH]}/{date[YEAR]}'
-
-    def sign_to_type(self, sign: str) -> str:
-        result = ''
-        if sign == '-':
-            result = 'd'
-        elif sign == '+':
-            result = 'c'
-        return result
 
     def sanitize_digitable(self, digitable):
         return ''.join(i for i in digitable if i.isdigit())
@@ -79,14 +71,6 @@ class DMCardLegacyParser:
         elif status == 'S' and paid < minimum:
             result = 'closed'
         return result
-
-    def data_pdf_link_parser(self, associated_code: str, invoice_code: int) -> dict:
-        return {
-            'codAssociado': associated_code,
-            'tipo': 1,
-            'CodOperadora': 14,
-            'CodFatura': invoice_code
-        }
 
     def get_closing_invoice_date(self, due_date: str, days: int) -> str:
         due_date = datetime.strptime(due_date, '%d/%m/%Y')
