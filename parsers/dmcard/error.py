@@ -9,7 +9,6 @@ from utils.system_messages import (
 )
 
 LOGGER = logging.getLogger("sLogger")
-DATE = slice(-10, None)
 
 
 class ErrorMessage:
