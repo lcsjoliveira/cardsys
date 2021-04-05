@@ -144,8 +144,8 @@ class DMCardConnection(Requests):
         try:
             LOGGER.debug('CVC card at DMCard')
             card_id_encoded = DMCardParser.encode_card_id(card_id)
-            response = self.post(url=f'{self.host}/associados/{tax_id}/cartoes/{card_id_encoded}/cvcdinamico')
-            if response.get('Valor'):
+            response = self.get(url=f'{self.host}/associados/{tax_id}/cartoes/{card_id_encoded}/cvcdinamico')
+            if response.get('CVC'):
                 LOGGER.debug('CVC card successfully')
                 return response
             LOGGER.error(f'Error at DMCard CVC: {response}')

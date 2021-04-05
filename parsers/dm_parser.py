@@ -7,11 +7,12 @@ class DMCardParser:
     @staticmethod
     def cvc_card(cvc_data: dict) -> dict:
         cvc = {
-            'cvc': cvc_data.get('Valor'),
-            'total_time': cvc_data.get('JanelaDeTempo'),
-            'time_left': cvc_data.get('TempoRestante')
+            'cvc': cvc_data.get('CVC'),
+            'total_time': cvc_data.get('TempoTotal'),
+            'time_left': cvc_data.get('TempoValidade')
 
         }
+
         return cvc
 
     def __invoice_expiration(self, invoice_expiration: dict) -> dict:
