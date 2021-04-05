@@ -1,11 +1,12 @@
 CVC_DMCARD = {
-    "JanelaDeTempo": 60,
-    "TempoRestante": 45,
-    "Valor": "658"
+    "TempoTotal": 60,
+    "TempoValidade": 45,
+    "CVC": "658",
+    "Erro": False
 }
 
 CVC_DMCARD_ERROR = {
-    "TempoRestante": 45,
+    "TempoValidade": 45,
     "Valor": ""
 }
 
