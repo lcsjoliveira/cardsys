@@ -150,7 +150,10 @@ INVOICES_RESPONSE = [
         "cod_Fatura": 57670687,
         "vencimento": "2020-09-16T00:00:00",
         "fechado": "S"
-    }
+    },
+    None,
+    None,
+    None
 ]
 
 INVOICES_OUTPUT = [

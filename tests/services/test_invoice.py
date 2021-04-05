@@ -26,7 +26,7 @@ class TestInvoiceLegacyService(unittest.TestCase):
             card_id='8036014:9984008',
             tax_id='86847816007'
         )
-        assert result[0] == INVOICES_OUTPUT[0]
+        assert result == INVOICES_OUTPUT
 
     def test_invoice_legacy_failure_request_error(self):
         self.mocker.patch.object(
