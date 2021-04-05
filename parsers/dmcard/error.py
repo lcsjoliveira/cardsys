@@ -48,11 +48,11 @@ class ErrorMessage:
         LOGGER.debug('Checking if is error because recent changes was made in card invoice expire')
         regex = re.compile(r'Seu vencimento já foi alterado recentemente. '
                            r'Você poderá alterar novamente a partir do dia (\d{2}/\d{2}/\d{4})')
-        value_matches = re.match(regex, message)
-        if value_matches:
+        value_match = re.match(regex, message)
+        if value_match:
             LOGGER.debug('Cannot change invoice expire date due to a recent change was made')
             data = {
-                'expiration_date': value_matches.group(1),
+                'expiration_date': value_match.group(1),
             }
             return CANNOT_CHANGE_CARD_INVOICE_EXPIRATION, data
 
