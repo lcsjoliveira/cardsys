@@ -141,7 +141,8 @@ INVOICES_RESPONSE = [
         ],
         "totalLancamentos": 7,
         "linhaDigitavel": "23792.37304 40012.192460 64000.852406 1 00000000000000",
-        "linkPagamento": "https://www.dmcardweb.com.br/siscred/Faturas/FaturaEmPDF.ashx?p=MTQ7MTszNjQwNjU2OzU3NjcwNjg3OzgzMzIwO1M7MTM7TjswNS8wNC8yMDIxIDAwOjAwOjAw",
+        "linkPagamento": "https://www.dmcardweb.com.br/siscred/Faturas/FaturaEmPDF.ashx?p"
+                         "=MTQ7MTszNjQwNjU2OzU3NjcwNjg3OzgzMzIwO1M7MTM7TjswNS8wNC8yMDIxIDAwOjAwOjAw",
         "totalJaPago": 82.55,
         "totalPagar": 82.55,
         "minimoPagar": 24.76,
