@@ -62,9 +62,10 @@ class DMCardConnection(Requests):
                 return response
             elif response.get('descricao'):
                 message = response.get('descricao')
-                messages = ErrorMessage().cannot_change_expire_invoice_due_recent_changes(message=message)
+                messages, data = ErrorMessage().cannot_change_expire_invoice_due_recent_changes(message=message)
                 raise RecentlyChangedDueDate(
-                    messages=messages
+                    messages=messages,
+                    data=data
                 )
 
         except RecentlyChangedDueDate as error:

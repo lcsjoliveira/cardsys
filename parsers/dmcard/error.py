@@ -45,16 +45,16 @@ class ErrorMessage:
 
         return None, None
 
-    def cannot_change_expire_invoice_due_recent_changes(self, message: str) -> dict:
+    def cannot_change_expire_invoice_due_recent_changes(self, message: str) -> (dict, dict):
         LOGGER.debug('Checking if is error because recent changes was made in card invoice expire')
-        regex = re.compile(
-            r'Seu vencimento já foi alterado recentemente. Você poderá alterar novamente a partir do dia'
-        )
-        if re.match(regex, message):
+        regex = re.compile(r'Seu vencimento já foi alterado recentemente. '
+                           r'Você poderá alterar novamente a partir do dia (\d{2}/\d{2}/\d{4})')
+        value_matches = re.match(regex, message)
+        if value_matches:
             LOGGER.debug('Cannot change invoice expire date due to a recent change was made')
-            return {
-                'code': CANNOT_CHANGE_CARD_INVOICE_EXPIRATION.get('code'),
-                'message': f'{CANNOT_CHANGE_CARD_INVOICE_EXPIRATION.get("message")} {message[DATE]}'
+            data = {
+                'expiration_date': value_matches.group(1),
             }
+            return CANNOT_CHANGE_CARD_INVOICE_EXPIRATION, data
 
-        return CANNOT_CHANGE_CARD_INVOICE_EXPIRATION
+        return None, None

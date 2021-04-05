@@ -3,6 +3,8 @@ from datetime import datetime
 
 import pytest
 from parsers.dm_parser import DMCardParser
+from parsers.dmcard.error import ErrorMessage
+from utils.system_messages import CANNOT_CHANGE_CARD_INVOICE_EXPIRATION
 
 
 class DMCardParserTest(unittest.TestCase):
@@ -53,3 +55,12 @@ class DMCardParserTest(unittest.TestCase):
             check_time=datetime.strptime(datetime_str, '%d/%m/%Y %H:%M:%S').time()
         )
         assert result is True
+
+    def test_cannot_change_expire_invoice_due_recent_changes(self):
+        message = 'Seu vencimento já foi alterado recentemente. ' \
+                  'Você poderá alterar novamente a partir do dia 25/09/2021'
+        messages, data = ErrorMessage().cannot_change_expire_invoice_due_recent_changes(
+            message=message
+        )
+        assert messages == CANNOT_CHANGE_CARD_INVOICE_EXPIRATION
+        assert data == {'expiration_date': '25/09/2021'}
