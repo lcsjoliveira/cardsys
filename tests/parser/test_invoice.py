@@ -3,7 +3,7 @@ from datetime import datetime, timedelta
 
 import pytest
 
-from parsers.dmcard.dmcard_invoives import DMCardInvoicesParser
+from parsers.dmcard.dmcard_invoices import DMCardInvoicesParser
 from tests.fixtures.invoice_fixture import TRANSACTIONS_INPUT, TRANSACTIONS_OUTPUT
 
 
