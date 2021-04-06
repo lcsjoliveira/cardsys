@@ -3,6 +3,10 @@ import unittest
 import pytest
 
 from parsers.dmcard.dmcard_contact import DMCardContactParser
+from tests.fixtures.card_contact_fixture import (
+    DMCARD_ASSOCIATED_RESPONSE,
+    DMCARD_ASSOCIATED_RESPONSE_PARSED
+)
 
 
 class DMCardContactParserTest(unittest.TestCase):
@@ -27,3 +31,9 @@ class DMCardContactParserTest(unittest.TestCase):
         )
         assert masked_email == 'and**************@gm***.com'
         assert len(masked_email) == len(email)
+
+    def test_card_contact(self):
+        result = DMCardContactParser().card_contact(
+            associated=DMCARD_ASSOCIATED_RESPONSE
+        )
+        assert result == DMCARD_ASSOCIATED_RESPONSE_PARSED

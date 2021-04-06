@@ -14,6 +14,7 @@ from exceptions.dmcard import RecentlyChangedDueDate
 from parsers.dmcard.dmcard import DMCardParser
 
 from services.cvc_card import CVCCardService
+from services.dmcard_contact import DMCardContactService
 from services.invoice_expiration_card import InvoiceExpirationService
 from services.invoice_legacy import InvoiceLegacyService
 from services.card_service import (
@@ -28,7 +29,8 @@ from utils.system_messages import (
     CARD_NOT_FOUND,
     CVC_CARD,
     SERVICE_UNAVAILABLE,
-    PASSWORD_CARD_UPDATED, CARD_CONTACT_NOT_FOUND
+    PASSWORD_CARD_UPDATED,
+    CARD_CONTACT_NOT_FOUND
 )
 
 LOGGER = logging.getLogger('sLogger')
@@ -322,9 +324,9 @@ class CardAction:
         try:
             LOGGER.debug(f'Retrieving contacts to account {account_data["account"]["id"]}')
             tax_id = account_data.get('account', {}).get('tax_id')
-            contact_interface = ContactService()
+            contact_interface = DMCardContactService()
 
-            contact = contact_interface.contact(
+            contact = contact_interface.get_card_contact(
                 tax_id=tax_id
             )
             return response_generator.generate(

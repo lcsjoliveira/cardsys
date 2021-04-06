@@ -25,4 +25,4 @@ PERIOD_NOT_ALLOWED = {
 INVALID_PASSWORD_TWO_ATTEMPTS = {'code': 'E128', 'message': 'Invalid password, two attempts left'}
 INVALID_PASSWORD_ONE_ATTEMPT = {'code': 'E129', 'message': 'Invalid password, one attempt left'}
 CARD_BLOCKED_TOO_MANY_ATTEMPTS = {'code': 'E215', 'message': 'Card blocked due to too many invalid access attempts'}
-CARD_CONTACT_NOT_FOUND = {'code': 'EXXX', 'message': 'Card contact data not found'}  # TODO CODE
+CARD_CONTACT_NOT_FOUND = {'code': 'E245', 'message': 'Card contact data not found'}
