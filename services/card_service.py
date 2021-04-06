@@ -5,8 +5,8 @@ from datetime import time, datetime, timedelta
 import settings
 from connections.dmcard import DMCardConnection
 from exceptions.dmcard import RetrieveCardFailedException, InvalidCardNumberException, ChangePeriodNotAllowed
-from parser.card import CardParser
-from parser.dmcard.dmcard import DMCardParser
+from parsers.card import CardParser
+from parsers.dmcard.dmcard import DMCardParser
 from settings import LOGGER
 
 FORBIDDEN_PERIOD_START_TIME = time(0)
@@ -90,15 +90,17 @@ class CardService:
             tax_id=tax_id
         )
 
-    def update_card_invoice_expiration_date(self, card_id: str, expiration_day: str) -> dict:
+    def update_card_invoice_expiration_date(self, card_id: str, expiration_day: str, tax_id: str) -> dict:
         if self.is_not_allowed_time_to_update_card_invoice_expiration():
             LOGGER.debug('Not allowed time to update card invoice expiration')
             raise ChangePeriodNotAllowed()
         dmcard_connection = DMCardConnection(settings.DM_CARD_API_URL)
-        response = dmcard_connection.update_card_invoice_expiration_date(card_id, expiration_day)
-        return {
-            "invoice_expiration": response.get('DiaVencimento')
-        }
+        response = dmcard_connection.update_card_invoice_expiration_date(
+            card_id=card_id,
+            expiration_day=expiration_day,
+            tax_id=tax_id
+        )
+        return DMCardParser.update_card_invoice_expiration_date_parser(response=response)
 
     @staticmethod
     def is_not_allowed_time_to_update_card_invoice_expiration():

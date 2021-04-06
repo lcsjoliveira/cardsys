@@ -1,5 +1,5 @@
 import logging
-from typing import List
+from typing import List, Dict
 
 from utilslib.connections.base_request import Requests
 from utilslib.exceptions.server import (
@@ -7,7 +7,9 @@ from utilslib.exceptions.server import (
     ServerException
 )
 
-from parser.dmcard.dmcard import DMCardParser
+from parsers.dmcard.dmcard import DMCardParser
+from exceptions.dmcard import RecentlyChangedDueDate
+from parsers.dmcard.error import ErrorMessage
 
 LOGGER = logging.getLogger('sLogger')
 
@@ -44,20 +46,31 @@ class DMCardConnection(Requests):
             LOGGER.critical("Unkown error getting card list")
             raise ServerException from error
 
-    def update_card_invoice_expiration_date(self, card_id: str, expiration_day: str) -> dict:
+    def update_card_invoice_expiration_date(self, card_id: str, expiration_day: str, tax_id: str) -> dict:
         try:
             LOGGER.debug('Change invoice expire on DMCard')
 
-            account_id = card_id.split(':')[0]
-            url = f'{self.host}/cartoes/{account_id}/vencimentos'
-            data = {
-                "DiaVencimento": int(expiration_day)
-            }
+            card_id_encoded = DMCardParser.encode_card_id(card_id)
+            url = f'{self.host}/associados/{tax_id}/cartoes/{card_id_encoded}/vencimento'
+            data = str(expiration_day)
 
-            return self.put(
+            response = self.put(
                 url=url,
-                json=data
+                data=data
             )
+            if isinstance(response, dict) and not response.get('descricao'):
+                return response
+            elif response.get('descricao'):
+                message = response.get('descricao')
+                messages, data = ErrorMessage().cannot_change_expire_invoice_due_recent_changes(message=message)
+                raise RecentlyChangedDueDate(
+                    messages=messages,
+                    data=data
+                )
+
+        except RecentlyChangedDueDate as error:
+            LOGGER.debug("Error because recent changes was made in card invoice expire")
+            raise error
 
         except RequestError as error:
             LOGGER.debug(f"Request Error, status_code: {error.code}, body: {error.body}")
@@ -123,7 +136,7 @@ class DMCardConnection(Requests):
             LOGGER.critical("Unkown error on DMCard unblock card endpoint")
             raise ServerException from error
 
-    def get_cvc(self, card_id: str) -> dict:
+    def get_cvc(self, card_id: str, tax_id: str) -> dict:
         """
         Exceptions:
             - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
@@ -132,8 +145,8 @@ class DMCardConnection(Requests):
         try:
             LOGGER.debug('CVC card at DMCard')
             card_id_encoded = DMCardParser.encode_card_id(card_id)
-            response = self.post(url=f'{self.host}/cartoes/{card_id_encoded}/DCVCs')
-            if response.get('Valor'):
+            response = self.get(url=f'{self.host}/associados/{tax_id}/cartoes/{card_id_encoded}/cvcdinamico')
+            if response.get('CVC'):
                 LOGGER.debug('CVC card successfully')
                 return response
             LOGGER.error(f'Error at DMCard CVC: {response}')
@@ -150,7 +163,7 @@ class DMCardConnection(Requests):
             LOGGER.critical("Unkown error on DMCard cvc card endpoint")
             raise ServerException from error
 
-    def get_invoice_expirations(self, invoice_id: str) -> List[dict]:
+    def get_invoice_expirations(self, card_id: str, tax_id: str) -> List[dict]:
         """
         Exceptions:
             - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
@@ -158,7 +171,8 @@ class DMCardConnection(Requests):
         """
         try:
             LOGGER.debug('Invoice expiration day at DMCard')
-            response = self.get(url=f'{self.host}/cartoes/{invoice_id}/vencimentos')
+            card_id_encoded = DMCardParser.encode_card_id(card_id)
+            response = self.get(url=f'{self.host}/associados/{tax_id}/cartoes/{card_id_encoded}/vencimento')
             LOGGER.debug('Invoice expiration day successfully')
             return response
 
@@ -183,7 +197,8 @@ class DMCardConnection(Requests):
             LOGGER.debug('Updating card password')
             self.put(
                 url=f'{self.host}/associados/{tax_id}/cartoes/{card_id}/senha',
-                data=payload
+                json=payload,
+                format_response=False
             )
 
             return True
@@ -219,3 +234,33 @@ class DMCardConnection(Requests):
 
         except Exception as error:
             LOGGER.critical("Unkown error getting card transactions")
+            raise ServerException from error
+
+    def get_invoices(self, card_id: str, tax_id: str) -> List[Dict]:
+        """
+        Exceptions:
+            - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
+            - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
+        """
+        try:
+            LOGGER.debug('Invoices at DMCard Api proxy')
+            card_id_encoded = DMCardParser.encode_card_id(card_id)
+            response = self.get(
+                url=f'{self.host}/associados/{tax_id}/cartoes/{card_id_encoded}/ultimasfaturas',
+            )
+            if response[0].get('vencimento') or response[0].get('lancamentos'):
+                LOGGER.debug('Invoices at DMCard Api proxy successfully')
+                return response
+            LOGGER.error('Unexpected response from DMCard Api proxy invoices')
+            raise RequestError(code=200, body=response)
+
+        except RequestError as error:
+            raise error
+
+        except ServerException as error:
+            LOGGER.debug("DMCard Api proxy invoices endpoint is off")
+            raise error
+
+        except Exception as error:
+            LOGGER.critical("Unkown error on DMCard Api proxy invoices endpoint")
+            raise ServerException from error
