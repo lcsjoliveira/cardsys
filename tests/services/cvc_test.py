@@ -18,7 +18,7 @@ class TestCVCCardService(unittest.TestCase):
     def test_cvc_successfully(self):
         self.mocker.patch.object(
             Requests,
-            'post',
+            'get',
             return_value=CVC_DMCARD
         )
         result = CVCCardService.cvc_card(card_id='1290543:4533548', tax_id='00000000191')
@@ -27,7 +27,7 @@ class TestCVCCardService(unittest.TestCase):
     def test_cvc_failure_request_error(self):
         self.mocker.patch.object(
             Requests,
-            'post',
+            'get',
             side_effect=RequestError(
                 code='404',
                 body=''
@@ -39,7 +39,7 @@ class TestCVCCardService(unittest.TestCase):
     def test_cvc_failure_data_error(self):
         self.mocker.patch.object(
             Requests,
-            'post',
+            'get',
             return_value=CVC_DMCARD_ERROR
         )
         with self.assertRaises(RequestError):

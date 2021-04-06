@@ -254,6 +254,7 @@ class CardAction:
         except RecentlyChangedDueDate as exception:
             LOGGER.debug('Recently changed due date')
             return response_generator.generate(
+                data=exception.data,
                 message=[exception.messages],
                 status_code=422,
                 token=account_data.get('token')
