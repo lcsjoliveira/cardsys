@@ -1144,31 +1144,6 @@
             "type": "string",
             "required": true,
             "description": "Card ID"
-          },
-          {
-            "in": "body",
-            "name": "body",
-            "required": true,
-            "schema": {
-              "properties": {
-                "new_password": {
-                  "example": "325445",
-                  "type": "string"
-                },
-                "current_password": {
-                  "example": "576212",
-                  "type": "string"
-                },
-                "card_end": {
-                  "example": "1234",
-                  "type": "string"
-                }
-              },
-              "required": [
-                "invoice_expiration"
-              ],
-              "type": "object"
-            }
           }
         ],
         "responses": {
@@ -1193,8 +1168,8 @@
                   },
                   "example": [
                     {
-                      "code": "I029",
-                      "message": "Password updated successfully"
+                      "code": "E077",
+                      "message": "Not possible retrieve customer's cards"
                     }
                   ],
                   "type": "array"
@@ -1463,15 +1438,6 @@
             "description": "card invoice closing",
             "type": "number",
             "example": 10
-          },
-          "invoice_expiration_editing": {
-            "description": "invoice expiration editing",
-            "type": "object",
-            "example": {
-              "editable_now": false,
-              "start_time": "06:00",
-              "end_time": "00:00"
-            }
           }
         }
       }
@@ -1541,6 +1507,11 @@
           },
           "expiration_date": {
             "description": "expiration date",
+            "type": "string",
+            "example": "17/03"
+          },
+          "invoice_expiration_date": {
+            "description": "invoice expiration date",
             "type": "string",
             "example": "17/03"
           }
