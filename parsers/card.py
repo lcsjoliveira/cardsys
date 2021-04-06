@@ -1,0 +1,132 @@
+import logging
+from datetime import datetime, timedelta
+from dateutil.relativedelta import relativedelta
+
+from exceptions.card import InvalidCardStatusException
+
+TEMPORARY_BLOCK = "temporary_block"
+INACTIVE = "inactive"
+BLOCKED = "blocked"
+ACTIVE = "active"
+LEGAL_CARD_STATUS = 'legal'
+AUDITION_CARD_STATUS = 'audit'
+
+JUDICIAL_CLIENT_STATUS = 'J'
+BLOCKED_CLIENT_STATUS = 'Q'
+AUDITION_CLIENT_STATUS = 'U'
+
+LOGGER = logging.getLogger('sLogger')
+
+
+class CardParser:
+
+    def cards_list(self, card_list: list) -> list:
+        cards_parsed = []
+
+        for card in card_list:
+            try:
+                card_parsed = self.__card_from_dmcard_to_response(card)
+                cards_parsed.append(card_parsed)
+            except InvalidCardStatusException:
+                LOGGER.debug("Card discarded")
+
+        return cards_parsed
+
+    def change_password_card(self, payload: dict) -> dict:
+        return {
+            'newPassword': payload.get('new_password'),
+            'password': payload.get('current_password'),
+            'cardEnd': payload.get('card_end')
+        }
+
+    def __card_from_dmcard_to_response(self, card: dict) -> dict:
+        """
+        Raises:
+            InvalidCardStatusException - raise if status is not valid
+        """
+        status = self.__get_status(card)
+
+        return {
+            "id": card.get("id"),
+            "card": card.get("card"),
+            "created_at": card.get("created_at"),
+            "better_shop_day": card.get("better_shop_day"),
+            "total_limit": card.get("total_limit"),
+            "used_limit": card.get("used_limit"),
+            "company_id": card.get("company_id"),
+            "company_name": card.get("company_name"),
+            "status": status,
+            "card_type": card.get("card_type"),
+            "provisional_card_link": card.get("provisional_card_link"),
+            "is_provisional": card.get("is_provisional"),
+            "is_expired": self.__is_expired(
+                expiration_date=card.get("expiration_date"),
+                provisional=card.get("is_provisional")
+            ),
+            "closing_invoice_date": self.get_date(
+                better_shop_day=card.get("better_shop_day"),
+                days=-1,
+                today=datetime.now().date()
+            ),
+            "expiration_date": self.get_date(
+                better_shop_day=card.get("better_shop_day"),
+                days=14,
+                today=datetime.now().date()
+            )
+        }
+
+    @staticmethod
+    def __get_status(card: dict) -> str:
+        """
+        Raises:
+            InvalidCardStatusException - raise if status is not valid
+        """
+        client_status = card["client_status"]
+        client_status_reason = card["client_status_reason"]
+        status = card["status"]
+
+        parsed_status = None
+
+        if client_status == JUDICIAL_CLIENT_STATUS:
+            LOGGER.info('Client with judicial restriction')
+            parsed_status = LEGAL_CARD_STATUS
+
+        elif client_status == AUDITION_CLIENT_STATUS:
+            LOGGER.info('Client with audition restriction')
+            parsed_status = AUDITION_CARD_STATUS
+
+        elif client_status == BLOCKED_CLIENT_STATUS:
+            LOGGER.info('Client blocked')
+            if client_status_reason in [100, 102]:
+                LOGGER.debug('Temporary block')
+                parsed_status = TEMPORARY_BLOCK
+            elif client_status_reason == 103:
+                LOGGER.debug('Inactive block')
+                parsed_status = INACTIVE
+            else:
+                LOGGER.debug('Blocked with no reason handle')
+                parsed_status = BLOCKED
+
+        else:
+            if status == "B":
+                parsed_status = BLOCKED
+            elif status == "L":
+                parsed_status = ACTIVE
+
+        if not parsed_status:
+            raise InvalidCardStatusException
+
+        return parsed_status
+
+    def __is_expired(self, expiration_date: str, provisional: bool) -> bool:
+        if not provisional:
+            return False
+        expiration_date = datetime.strptime(expiration_date, '%d%m%y')
+        return expiration_date.date() < datetime.now().date()
+
+    def get_date(self, better_shop_day: int, days: int, today) -> str:
+        better_shop_day_datetime = today.replace(day=better_shop_day)
+        date = better_shop_day_datetime + timedelta(days=days)
+        if date < today:
+            date = date + relativedelta(months=+1)
+        return date.strftime('%d/%m')

@@ -1,12 +1,23 @@
 import unittest
 
 import pytest
+from utilslib.exceptions.server import (
+    RequestError
+)
 
-from services.api.card_service import CardService, RetrieveCardFailedException, InvalidCardNumberException
+from exceptions.dmcard import RecentlyChangedDueDate
+from tests.fixtures.card_service_fixture import CARD_LIST
+from connections.dmcard import DMCardConnection
+from utilslib.connections.base_request import Requests
+from services.card_service import (
+    CardService,
+    RetrieveCardFailedException,
+    InvalidCardNumberException
+)
 from tests.fixtures import card_service_fixture
 
 
-class CardServiceTest(unittest.TestCase):
+class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
     mocker = None
 
     @pytest.fixture(autouse=True)
@@ -18,8 +29,9 @@ class CardServiceTest(unittest.TestCase):
         """
         Test list of card transactions
         """
-        card_list_mock = self.mocker.patch(
-            'utilslib.base_request.External.complexity_general_request',
+        card_list_mock = self.mocker.patch.object(
+            Requests,
+            'get',
             return_value=card_service_fixture.mock_card_invoice_http_call()
         )
 
@@ -79,10 +91,12 @@ class CardServiceTest(unittest.TestCase):
         """
         Test list of cards
         """
-        card_mock = self.mocker.patch(
-            'utilslib.base_request.External.complexity_general_request',
-            return_value=card_service_fixture.mock_card_response()
+        card_mock = self.mocker.patch.object(
+            DMCardConnection,
+            'get',
+            return_value=CARD_LIST
         )
+
         tax_id = "42623529515"
         card_interface = CardService()
 
@@ -94,7 +108,7 @@ class CardServiceTest(unittest.TestCase):
         assert customer_cards[0]["used_limit"] == 27.89, "get customer cards isn't working properly"
         assert customer_cards[0]["company_id"] == 24, "get customer cards isn't working properly"
         assert customer_cards[0]["company_name"] == "FARMACONDE", "get customer cards isn't working properly"
-        assert customer_cards[0]["status"] == "B", "get customer cards isn't working properly"
+        assert customer_cards[0]["status"] == "temporary_block", "get customer cards isn't working properly"
 
         assert customer_cards[1]["card"] == "6048 **** **** 3800", "get customer cards isn't working properly"
         assert customer_cards[1]["better_shop_day"] == 14, "get customer cards isn't working properly"
@@ -102,7 +116,7 @@ class CardServiceTest(unittest.TestCase):
         assert customer_cards[1]["used_limit"] == 27.89, "get customer cards isn't working properly"
         assert customer_cards[1]["company_id"] == 24, "get customer cards isn't working properly"
         assert customer_cards[1]["company_name"] == "FARMACONDE", "get customer cards isn't working properly"
-        assert customer_cards[1]["status"] == "L", "get customer cards isn't working properly"
+        assert customer_cards[1]["status"] == "temporary_block", "get customer cards isn't working properly"
         card_mock.assert_called()
 
     def test_none_tax_id_should_raise_was_not_possible_retrieve_cards(self):
@@ -124,3 +138,91 @@ class CardServiceTest(unittest.TestCase):
 
         with self.assertRaises(RetrieveCardFailedException):
             card_interface.get_customer_cards_by_tax_id(tax_id)
+
+    def test_change_card_password_return_true(self):
+        self.mocker.patch.object(DMCardConnection, 'put', return_value=None)
+        tax_id = "00000000191"
+        card_id = "any"
+        payload = {
+            "current_password": "576212",
+            "new_password": "325445",
+            "card_end": "1234"
+        }
+
+        password_updated = CardService().update_card_password(
+            payload=payload,
+            card_id=card_id,
+            tax_id=tax_id
+        )
+
+        assert password_updated
+
+    def test_should_raise_cannot_change_card_expire_invoice(self):
+        card_mock = self.mocker.patch.object(
+            Requests,
+            'put',
+            return_value={
+                'descricao': 'Seu vencimento já foi alterado recentemente. Você poderá alterar novamente a partir do '
+                             'dia 25/09/2021',
+                'diaVencimento': 0,
+                'melhorDiaCompra': 0
+            }
+
+        )
+
+        card_id = '4286275:6519123'
+        tax_id = '64085946030'
+        card_interface = CardService()
+
+        with self.assertRaises(RecentlyChangedDueDate):
+            card_interface.update_card_invoice_expiration_date(
+                card_id=card_id,
+                expiration_day='11',
+                tax_id=tax_id
+            )
+        card_mock.assert_called()
+
+    def test_should_raise_request_error_cannot_change_card_expire_invoice(self):
+        card_mock = self.mocker.patch.object(
+            Requests,
+            'put',
+            side_effect=RequestError(
+                code='400',
+                body=''
+            )
+        )
+
+        card_id = '4286275:6519123'
+        tax_id = '64085946030'
+        card_interface = CardService()
+
+        with self.assertRaises(RequestError):
+            card_interface.update_card_invoice_expiration_date(
+                card_id=card_id,
+                expiration_day='11',
+                tax_id=tax_id
+            )
+        card_mock.assert_called()
+
+    def test_should_change_card_expire_invoice(self):
+        card_mock = self.mocker.patch.object(
+            Requests,
+            'put',
+            return_value={
+                'descricao': '',
+                'diaVencimento': 15,
+                'melhorDiaCompra': 28
+            }
+        )
+
+        card_id = '4286275:6519123'
+        tax_id = '64085946030'
+        card_interface = CardService()
+
+        expire_invoice_new_date = card_interface.update_card_invoice_expiration_date(
+            card_id=card_id,
+            expiration_day='15',
+            tax_id=tax_id
+        )
+        assert expire_invoice_new_date['invoice_expiration'] == 15
+        card_mock.assert_called()

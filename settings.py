@@ -16,13 +16,19 @@ SERVICE_HOST = os.environ.get('SERVICE_HOST', default='0.0.0.0')
 AWS_SSM_URL = os.environ.get('AWS_SSM_URL', default=None)
 
 # Dynamic vars
+AUTH_URL = None
+DM_CARD_API_URL = None
+DM_CARD_LEGACY_API_URL = None
+JWE_SECRET_KEY = None
+LAMBDA_ARN = None
+
 VARIABLES_NAME = [
     f'{VAR_PATH}/AUTH_URL',
     f'{VAR_PATH}/DM_CARD_API_URL',
+    f'{VAR_PATH}/DM_CARD_LEGACY_API_URL',
     f'{VAR_PATH}/JWE_SECRET_KEY',
     f'{VAR_PATH}/LAMBDA_ARN'
 ]
-DM_CARD_API_URL = None
 
 
 def init():
@@ -56,9 +62,11 @@ def load_from_dot_env_file():
     config = Config('.env')
     global AUTH_URL
     global DM_CARD_API_URL
+    global DM_CARD_LEGACY_API_URL
     global JWE_SECRET_KEY
     AUTH_URL = config('AUTH_URL', default='http://127.0.0.1:8000/auth/v1/auth_token')
     DM_CARD_API_URL = config('DM_CARD_API_URL', default='http://mock:9007')
+    DM_CARD_LEGACY_API_URL = config('DM_CARD_LEGACY_API_URL', default='http://mock:9007')
     JWE_SECRET_KEY = config('JWE_SECRET_KEY', default='jwe-key')
 
 
@@ -69,10 +77,12 @@ def load_from_ssm():
     LOGGER.info('Loading environment variables from SSM')
     global AUTH_URL
     global DM_CARD_API_URL
+    global DM_CARD_LEGACY_API_URL
     global JWE_SECRET_KEY
     global LAMBDA_ARN
     AUTH_URL = None
     DM_CARD_API_URL = None
+    DM_CARD_LEGACY_API_URL = None
     JWE_SECRET_KEY = None
     LAMBDA_ARN = None
 
