@@ -4,7 +4,7 @@ from datetime import datetime, timedelta
 import pytest
 
 from parsers.dmcard.dmcard_invoices import DMCardInvoicesParser
-from tests.fixtures.invoice_fixture import TRANSACTIONS_INPUT, TRANSACTIONS_OUTPUT
+from tests.fixtures.invoice_fixture import DMCARD_TRANSACTIONS, DMCARD_TRANSACTIONS_PARSED
 
 
 class DMCardLegacyParserTest(unittest.TestCase):
@@ -16,10 +16,10 @@ class DMCardLegacyParserTest(unittest.TestCase):
 
     def test_transactions_parser(self):
         transactions = DMCardInvoicesParser().transactions_parser(
-            transactions=TRANSACTIONS_INPUT
+            transactions=DMCARD_TRANSACTIONS
         )
 
-        assert transactions == TRANSACTIONS_OUTPUT
+        assert transactions == DMCARD_TRANSACTIONS_PARSED
 
     def test_sanitize_digitable(self):
         digitable = DMCardInvoicesParser().sanitize_digitable(

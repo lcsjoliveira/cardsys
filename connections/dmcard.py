@@ -242,16 +242,15 @@ class DMCardConnection(Requests):
             - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
         """
         try:
-            LOGGER.debug(f'Invoices at DMCard Api proxy')
+            LOGGER.debug('Invoices at DMCard Api proxy')
             card_id_encoded = DMCardParser.encode_card_id(card_id)
             response = self.get(
                 url=f'{self.host}/associados/{tax_id}/cartoes/{card_id_encoded}/ultimasfaturas',
-
             )
             if response[0].get('vencimento') or response[0].get('lancamentos'):
                 LOGGER.debug('Invoices at DMCard Api proxy successfully')
                 return response
-            LOGGER.error(f'Error at DMCard Api proxy invoices: {response}')
+            LOGGER.error('Unexpected response from DMCard Api proxy invoices')
             raise RequestError(code=200, body=response)
 
         except RequestError as error:

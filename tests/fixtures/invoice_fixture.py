@@ -1,4 +1,4 @@
-TRANSACTIONS_INPUT = [
+DMCARD_TRANSACTIONS = [
     {
         "dataLancamento": "16/09/2020",
         "descricao": "FATURA ANTERIOR",
@@ -41,7 +41,7 @@ TRANSACTIONS_INPUT = [
     }
 ]
 
-TRANSACTIONS_OUTPUT = [
+DMCARD_TRANSACTIONS_PARSED = [
     {
         "type": "d",
         "description": "FATURA ANTERIOR",
@@ -79,7 +79,7 @@ TRANSACTIONS_OUTPUT = [
     }
 ]
 
-INVOICES_RESPONSE = [
+DMCARD_INVOICES_RESPONSE = [
     {
         "lancamentos": [
             {
@@ -157,7 +157,7 @@ INVOICES_RESPONSE = [
     None
 ]
 
-INVOICES_OUTPUT = [
+DMCARD_INVOICES_RESPONSE_PARSED = [
     {
         "total": 82.55,
         "paid": 82.55,

@@ -3,7 +3,7 @@ import unittest
 
 from services.invoices import InvoicesService
 
-from tests.fixtures.invoice_fixture import INVOICES_RESPONSE, INVOICES_OUTPUT
+from tests.fixtures.invoice_fixture import DMCARD_INVOICES_RESPONSE, DMCARD_INVOICES_RESPONSE_PARSED
 from utilslib.connections.base_request import Requests
 from utilslib.exceptions.server import RequestError
 
@@ -20,13 +20,13 @@ class TestInvoiceLegacyService(unittest.TestCase):
         self.mocker.patch.object(
             Requests,
             'get',
-            return_value=INVOICES_RESPONSE
+            return_value=DMCARD_INVOICES_RESPONSE
         )
         result = InvoicesService().get_invoices(
             card_id='8036014:9984008',
             tax_id='86847816007'
         )
-        assert result == INVOICES_OUTPUT
+        assert result == DMCARD_INVOICES_RESPONSE_PARSED
 
     def test_invoice_legacy_failure_request_error(self):
         self.mocker.patch.object(
