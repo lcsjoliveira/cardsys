@@ -28,7 +28,7 @@ from utils.system_messages import (
     CARD_NOT_FOUND,
     CVC_CARD,
     SERVICE_UNAVAILABLE,
-    PASSWORD_CARD_UPDATED
+    PASSWORD_CARD_UPDATED, CARD_CONTACT_NOT_FOUND
 )
 
 LOGGER = logging.getLogger('sLogger')
@@ -310,6 +310,48 @@ class CardAction:
         except Exception:
             LOGGER.debug(traceback.format_exc())
             LOGGER.critical('Unknow error on update card password')
+
+            return response_generator.generate(
+                message=[CRITICAL_ERROR],
+                status_code=500,
+                token=account_data.get('token')
+            )
+
+    @require_authentication
+    async def get_card_contact(self, _, account_data):
+        try:
+            LOGGER.debug(f'Retrieving contacts to account {account_data["account"]["id"]}')
+            tax_id = account_data.get('account', {}).get('tax_id')
+            contact_interface = ContactService()
+
+            contact = contact_interface.contact(
+                tax_id=tax_id
+            )
+            return response_generator.generate(
+                data=contact,
+                status_code=200,
+                token=account_data.get('token')
+            )
+
+        except RequestError:
+            LOGGER.debug('Invalid or non-existent card contact')
+            return response_generator.generate(
+                message=[CARD_CONTACT_NOT_FOUND],
+                status_code=404,
+                token=account_data.get('token')
+            )
+
+        except ServerException:
+            LOGGER.critical('The server to get card contact is currently unavailable')
+            return response_generator.generate(
+                message=[SERVICE_UNAVAILABLE],
+                status_code=503,
+                token=account_data.get('token')
+            )
+
+        except Exception:
+            LOGGER.debug(traceback.format_exc())
+            LOGGER.critical('Unknow error on generate card contact')
 
             return response_generator.generate(
                 message=[CRITICAL_ERROR],
