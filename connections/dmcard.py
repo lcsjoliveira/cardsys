@@ -50,8 +50,7 @@ class DMCardConnection(Requests):
         try:
             LOGGER.debug('Change invoice expire on DMCard')
 
-            card_id_encoded = DMCardParser.encode_card_id(card_id)
-            url = f'{self.host}/associados/{tax_id}/cartoes/{card_id_encoded}/vencimento'
+            url = f'{self.host}/associados/{tax_id}/cartoes/{card_id}/vencimento'
             data = str(expiration_day)
 
             response = self.put(
