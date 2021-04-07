@@ -50,7 +50,7 @@ class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
         assert customer_cards[0]["value"] == 179.8, "get customer cards isn't working properly"
         assert customer_cards[0]["type"] == "d", "get customer cards isn't working properly"
         assert customer_cards[0][
-                   "description"] == "COMPRA NO PARCELADO (4/6)", "get customer cards isn't working properly"
+            "description"] == "COMPRA NO PARCELADO (4/6)", "get customer cards isn't working properly"
         assert customer_cards[0]["invoice_code"] == "NULL", "get customer cards isn't working properly"
         assert customer_cards[0]["date"] == "22/10/2019", "get customer cards isn't working properly"
         card_list_mock.assert_called()

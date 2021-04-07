@@ -123,4 +123,3 @@ class CardParserTest(unittest.TestCase):
             payload=payload
         )
         assert result == {'cardEnd': '6520', 'tipo': 'E'}
-
