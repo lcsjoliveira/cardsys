@@ -3,6 +3,10 @@ from datetime import datetime, timedelta
 from dateutil.relativedelta import relativedelta
 
 from exceptions.card import InvalidCardStatusException
+from utils.system_messages import (
+    TEMPORARY_PASSWORD_ALREADY_SENT,
+    TEMPORARY_PASSWORD_SUCCESSFULLY_SENT
+)
 
 TEMPORARY_BLOCK = "temporary_block"
 INACTIVE = "inactive"
@@ -130,3 +134,14 @@ class CardParser:
         if date < today:
             date = date + relativedelta(months=+1)
         return date.strftime('%d/%m')
+
+    def card_temporary_password(self, payload: dict) -> dict:
+        return {
+            'cardEnd': payload.get('card_end'),
+            'tipo': payload.get('type').upper()[0]
+        }
+
+    def message_card_temporary_password(self, response: bool) -> dict:
+        if not response:
+            return TEMPORARY_PASSWORD_ALREADY_SENT
+        return TEMPORARY_PASSWORD_SUCCESSFULLY_SENT

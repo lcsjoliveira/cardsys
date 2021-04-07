@@ -110,3 +110,20 @@ class CardService:
         if not FORBIDDEN_PERIOD_START_TIME <= now.time() <= FORBIDDEN_PERIOD_END_TIME:
             is_not_allowed = False
         return is_not_allowed
+
+    def temporary_password(self, payload: dict, card_id: str, tax_id: str) -> dict:
+        """
+            Exceptions:
+                - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
+                - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
+        """
+        parsed_payload = CardParser().card_temporary_password(
+            payload=payload,
+        )
+        dmcard_connection = DMCardConnection(settings.DM_CARD_API_URL)
+        response = dmcard_connection.temporary_password(
+            payload=parsed_payload,
+            card_id=card_id,
+            tax_id=tax_id
+        )
+        return CardParser().message_card_temporary_password(response=response)

@@ -109,3 +109,18 @@ class CardParserTest(unittest.TestCase):
             today=datetime.strptime('29/03/2021', '%d/%m/%Y')
         )
         assert result == '18/04'
+
+    def test_temporary_password_sms(self):
+        payload = {'card_end': '6520', 'type': 'sms'}
+        result = CardParser().card_temporary_password(
+            payload=payload
+        )
+        assert result == {'cardEnd': '6520', 'tipo': 'S'}
+
+    def test_temporary_password_email(self):
+        payload = {'card_end': '6520', 'type': 'email'}
+        result = CardParser().card_temporary_password(
+            payload=payload
+        )
+        assert result == {'cardEnd': '6520', 'tipo': 'E'}
+

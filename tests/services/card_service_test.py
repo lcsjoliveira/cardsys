@@ -15,6 +15,10 @@ from services.card_service import (
     InvalidCardNumberException
 )
 from tests.fixtures import card_service_fixture
+from utils.system_messages import (
+    TEMPORARY_PASSWORD_ALREADY_SENT,
+    TEMPORARY_PASSWORD_SUCCESSFULLY_SENT
+)
 
 
 class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
@@ -46,7 +50,7 @@ class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
         assert customer_cards[0]["value"] == 179.8, "get customer cards isn't working properly"
         assert customer_cards[0]["type"] == "d", "get customer cards isn't working properly"
         assert customer_cards[0][
-            "description"] == "COMPRA NO PARCELADO (4/6)", "get customer cards isn't working properly"
+                   "description"] == "COMPRA NO PARCELADO (4/6)", "get customer cards isn't working properly"
         assert customer_cards[0]["invoice_code"] == "NULL", "get customer cards isn't working properly"
         assert customer_cards[0]["date"] == "22/10/2019", "get customer cards isn't working properly"
         card_list_mock.assert_called()
@@ -225,4 +229,75 @@ class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
             tax_id=tax_id
         )
         assert expire_invoice_new_date['invoice_expiration'] == 15
+        card_mock.assert_called()
+
+    def test_temporary_password_already_sent(self):
+        card_mock = self.mocker.patch.object(
+            Requests,
+            'get',
+            return_value={
+                'status': False,
+                'mensagem': 'A contra-senha já foi enviada. \n'
+                            'Caso não tenha recebido, entre em contato com o 0800 702 5004'
+            }
+        )
+
+        card_id = '4286275:6519123'
+        tax_id = '64085946030'
+        payload = {'card_end': '6520', 'type': 'sms'}
+        card_interface = CardService()
+
+        message = card_interface.temporary_password(
+            payload=payload,
+            card_id=card_id,
+            tax_id=tax_id
+        )
+        assert message == TEMPORARY_PASSWORD_ALREADY_SENT
+        card_mock.assert_called()
+
+    def test_temporary_password_successfully_sent(self):
+        card_mock = self.mocker.patch.object(
+            Requests,
+            'get',
+            return_value={
+                'status': True,
+                'mensagem': 'Caso não receba a contra-senha em até 10 minutos, '
+                            'entre em contato com o nosso SAC pelo chat.'
+            }
+        )
+
+        card_id = '4286275:6519123'
+        tax_id = '64085946030'
+        payload = {'card_end': '4149', 'type': 'email'}
+        card_interface = CardService()
+
+        message = card_interface.temporary_password(
+            payload=payload,
+            card_id=card_id,
+            tax_id=tax_id
+        )
+        assert message == TEMPORARY_PASSWORD_SUCCESSFULLY_SENT
+        card_mock.assert_called()
+
+    def test_should_raise_request_error_temporary_password(self):
+        card_mock = self.mocker.patch.object(
+            Requests,
+            'get',
+            side_effect=RequestError(
+                code='400',
+                body=''
+            )
+        )
+
+        card_id = '4286275:6519123'
+        tax_id = '64085946030'
+        payload = {'card_end': '4149', 'type': 'email'}
+        card_interface = CardService()
+
+        with self.assertRaises(RequestError):
+            card_interface.temporary_password(
+                payload=payload,
+                card_id=card_id,
+                tax_id=tax_id
+            )
         card_mock.assert_called()

@@ -264,3 +264,30 @@ class DMCardConnection(Requests):
         except Exception as error:
             LOGGER.critical("Unkown error on DMCard Api proxy invoices endpoint")
             raise ServerException from error
+
+    def temporary_password(self, payload: dict, card_id: str, tax_id: str) -> bool:
+        """
+        Exceptions:
+            - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
+            - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
+        """
+        try:
+            LOGGER.debug('Card temporary password')
+            card_id_encoded = DMCardParser.encode_card_id(card_id)
+            response = self.get(
+                url=f'{self.host}/associados/{tax_id}/cartoes/{card_id_encoded}/contrasenha',
+                json=payload
+            )
+
+            return response.get('status')
+
+        except RequestError as error:
+            raise error
+
+        except ServerException as error:
+            LOGGER.debug("DMCard temporary password endpoint is off")
+            raise error
+
+        except Exception as error:
+            LOGGER.critical("Unkown error on DMCard temporary password endpoint")
+            raise ServerException from error
