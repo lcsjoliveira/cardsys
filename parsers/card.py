@@ -39,7 +39,6 @@ class CardParser:
             'cardEnd': payload.get('card_end')
         }
 
-
     def card_id_to_response(self, card_id: str) -> str:
         return card_id.replace(':', '_')
 
