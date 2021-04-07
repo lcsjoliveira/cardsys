@@ -143,8 +143,7 @@ class DMCardConnection(Requests):
         """
         try:
             LOGGER.debug('CVC card at DMCard')
-            card_id_encoded = DMCardParser.encode_card_id(card_id)
-            response = self.get(url=f'{self.host}/associados/{tax_id}/cartoes/{card_id_encoded}/cvcdinamico')
+            response = self.get(url=f'{self.host}/associados/{tax_id}/cartoes/{card_id}/cvcdinamico')
             if response.get('CVC'):
                 LOGGER.debug('CVC card successfully')
                 return response
@@ -170,8 +169,7 @@ class DMCardConnection(Requests):
         """
         try:
             LOGGER.debug('Invoice expiration day at DMCard')
-            card_id_encoded = DMCardParser.encode_card_id(card_id)
-            response = self.get(url=f'{self.host}/associados/{tax_id}/cartoes/{card_id_encoded}/vencimento')
+            response = self.get(url=f'{self.host}/associados/{tax_id}/cartoes/{card_id}/vencimento')
             LOGGER.debug('Invoice expiration day successfully')
             return response
 
