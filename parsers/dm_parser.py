@@ -1,4 +1,5 @@
 from datetime import time, datetime
+from urllib.parse import quote
 from typing import List
 
 
@@ -14,6 +15,10 @@ class DMCardParser:
         }
 
         return cvc
+
+    def card_id_to_dmcard(self, card_id: str) -> str:
+        card_id_parsed = card_id.replace('_', ':')
+        return quote(card_id_parsed.encode('utf-8'))
 
     def __invoice_expiration(self, invoice_expiration: dict) -> dict:
         invoice_expiration = {

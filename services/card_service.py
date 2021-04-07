@@ -7,6 +7,7 @@ from connections.dmcard import DMCardConnection
 from exceptions.dmcard import RetrieveCardFailedException, InvalidCardNumberException, ChangePeriodNotAllowed
 from parsers.card import CardParser
 from parsers.dmcard.dmcard import DMCardParser
+from parsers.dm_parser import DMCardParser as DMCardIdParser
 from settings import LOGGER
 
 FORBIDDEN_PERIOD_START_TIME = time(0)
@@ -120,6 +121,7 @@ class CardService:
         parsed_payload = CardParser().card_temporary_password(
             payload=payload,
         )
+        card_id = DMCardIdParser().card_id_to_dmcard(card_id=card_id)
         dmcard_connection = DMCardConnection(settings.DM_CARD_API_URL)
         response = dmcard_connection.temporary_password(
             payload=parsed_payload,

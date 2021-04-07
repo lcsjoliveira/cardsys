@@ -273,9 +273,8 @@ class DMCardConnection(Requests):
         """
         try:
             LOGGER.debug('Card temporary password')
-            card_id_encoded = DMCardParser.encode_card_id(card_id)
             response = self.get(
-                url=f'{self.host}/associados/{tax_id}/cartoes/{card_id_encoded}/contrasenha',
+                url=f'{self.host}/associados/{tax_id}/cartoes/{card_id}/contrasenha',
                 json=payload
             )
 
