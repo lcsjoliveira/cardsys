@@ -71,12 +71,21 @@ class CardParser:
                 days=-1,
                 today=datetime.now().date()
             ),
-            "expiration_date": self.get_date(
+            "invoice_expiration_date": self.get_date(
                 better_shop_day=card.get("better_shop_day"),
                 days=14,
                 today=datetime.now().date()
-            )
+            ),
+            "expiration_date": self.__get_expiration_date(card.get("expiration_date"))
         }
+
+    def __get_expiration_date(self, expiration_date: str) -> str:
+        if len(expiration_date) == 4:
+            formated_date = datetime.strptime(expiration_date, '%m%y')
+            return formated_date.strftime('%m/%y')
+        elif len(expiration_date) == 6:
+            formated_date = datetime.strptime(expiration_date, '%d%m%y')
+            return formated_date.strftime('%d/%m/%y')
 
     @staticmethod
     def __get_status(card: dict) -> str:
