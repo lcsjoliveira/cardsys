@@ -27,6 +27,7 @@ def mock_card_response():
 
 CARD_LIST = [
     {
+        "id": "1439542:2101826",
         "card": "6048 **** **** 5777",
         "better_shop_day": 14,
         "total_limit": 550.00,
@@ -38,6 +39,7 @@ CARD_LIST = [
         "client_status_reason": 100
     },
     {
+        "id": "1439542:2101829",
         "card": "6048 **** **** 3800",
         "better_shop_day": 14,
         "total_limit": 550.00,
