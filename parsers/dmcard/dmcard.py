@@ -39,10 +39,6 @@ class DMCardParser:
         }
 
     @staticmethod
-    def encode_card_id(card_id: str) -> str:
-        return quote(card_id.encode('utf-8'))
-
-    @staticmethod
     def cvc_card(cvc_data: dict) -> dict:
         cvc = {
             'cvc': cvc_data.get('Valor'),
