@@ -3,6 +3,7 @@ import logging
 import traceback
 
 from authlib.authlib import require_authentication
+from services.dmcard_contact import DMCardContactService
 from utilslib import response_generator
 from utilslib.exceptions.server import (
     RequestError,
@@ -391,6 +392,7 @@ class CardAction:
                 token=account_data.get('token')
             )
 
+    @require_authentication
     async def get_card_contact(self, _, account_data):
         try:
             LOGGER.debug(f'Retrieving contacts to account {account_data["account"]["id"]}')
