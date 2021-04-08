@@ -3,6 +3,8 @@ from typing import List, Dict
 
 import settings
 from connections.dmcard import DMCardConnection
+from exceptions.invoice import CardDoesNotBelongToClient
+from parsers.dm_parser import DMCardParser
 from parsers.dmcard.dmcard_invoices import DMCardInvoicesParser
 
 LOGGER = logging.getLogger('sLogger')
@@ -30,7 +32,7 @@ class InvoicesService:
     def is_tax_id_owner_of_card_invoice(cards: list, card_id: str) -> bool:
         LOGGER.debug('Checking if card belongs to client')
         for card in cards:
-            if card.get('id') == card_id:
+            if DMCardParser().card_id_to_dmcard(card_id=card.get('id')) == card_id:
                 LOGGER.debug('Card belongs to client')
                 return True
         LOGGER.debug('Card does not belong to client')
