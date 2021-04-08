@@ -57,5 +57,10 @@ class Router:
                 f'{BASE_PATH}/card/' + '{card_id}' + '/invoice_expiration',
                 CardAction().change_card_invoice_expire_day,
                 methods=['PATCH']
+            ),
+            Route(
+                f'{BASE_PATH}/card_contact',
+                CardAction().get_card_contact,
+                methods=['GET']
             )
         ]

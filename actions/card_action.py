@@ -1,6 +1,7 @@
 """Module to handler requests to card actions"""
 import logging
 import traceback
+
 from authlib.authlib import require_authentication
 from utilslib import response_generator
 from utilslib.exceptions.server import (
@@ -9,9 +10,14 @@ from utilslib.exceptions.server import (
 )
 
 from exceptions.card import RetrieveCardFailedException
+
 from exceptions.dmcard import RecentlyChangedDueDate
 from exceptions.invoice import CardDoesNotBelongToClient
 from parsers.dmcard.dmcard import DMCardParser
+
+from services.cvc_card import CVCCardService
+from services.invoice_expiration_card import InvoiceExpirationService
+from services.invoices import InvoicesService
 from services.card_service import (
     CardService,
     RetrieveCardFailedException,
@@ -26,7 +32,8 @@ from utils.system_messages import (
     CARD_NOT_FOUND,
     CVC_CARD,
     SERVICE_UNAVAILABLE,
-    PASSWORD_CARD_UPDATED
+    PASSWORD_CARD_UPDATED,
+    CARD_CONTACT_NOT_FOUND
 )
 
 LOGGER = logging.getLogger('sLogger')

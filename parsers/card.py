@@ -39,6 +39,9 @@ class CardParser:
             'cardEnd': payload.get('card_end')
         }
 
+    def card_id_to_response(self, card_id: str) -> str:
+        return card_id.replace(':', '_')
+
     def __card_from_dmcard_to_response(self, card: dict) -> dict:
         """
         Raises:
@@ -47,7 +50,7 @@ class CardParser:
         status = self.__get_status(card)
 
         return {
-            "id": card.get("id"),
+            "id": self.card_id_to_response(card.get("id")),
             "card": card.get("card"),
             "created_at": card.get("created_at"),
             "better_shop_day": card.get("better_shop_day"),

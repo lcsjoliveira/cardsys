@@ -1,6 +1,5 @@
 import logging
 from typing import List
-from urllib.parse import quote
 
 from parsers.dmcard.error import ErrorMessage
 from utils.system_messages import COMUNICATION_ERROR
@@ -37,10 +36,6 @@ class DMCardParser:
             "invoice_code": transaction.get("codigoFatura"),
             "date": transaction.get("dataLancamento")
         }
-
-    @staticmethod
-    def encode_card_id(card_id: str) -> str:
-        return quote(card_id.encode('utf-8'))
 
     @staticmethod
     def cvc_card(cvc_data: dict) -> dict:

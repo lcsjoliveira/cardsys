@@ -4,7 +4,6 @@ from typing import List, Dict
 import settings
 from connections.dmcard import DMCardConnection
 from parsers.dmcard.dmcard_invoices import DMCardInvoicesParser
-from exceptions.invoice import CardDoesNotBelongToClient
 
 LOGGER = logging.getLogger('sLogger')
 
@@ -18,6 +17,7 @@ class InvoicesService:
                 - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
         """
         LOGGER.debug('Getting invoices service')
+        card_id = DMCardParser().card_id_to_dmcard(card_id=card_id)
         dm_card_connection = DMCardConnection(host=settings.DM_CARD_API_URL)
         cards = dm_card_connection.get_cards(tax_id=tax_id)
         if not self.is_tax_id_owner_of_card_invoice(cards=cards, card_id=card_id):
