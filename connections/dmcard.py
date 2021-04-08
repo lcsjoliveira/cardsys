@@ -14,7 +14,7 @@ SUCCESSFULLY = 'Caso não receba a contra-senha em até 10 minutos, entre em con
 ALREADY = 'A contra-senha já foi enviada. \nCaso não tenha recebido, entre em contato com o 0800 702 5004'
 
 
-class DMCardConnection(Requests):
+class DMCardConnection(Requests):  # pylint: disable=R0904
     host = None
 
     def __init__(self, host: str) -> None:
