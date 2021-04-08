@@ -56,7 +56,10 @@ class DMCardInvoicesParser:
         return f'{date[DAY]}/{date[MONTH]}/{date[YEAR]}'
 
     def sanitize_digitable(self, digitable):
-        return ''.join(i for i in digitable if i.isdigit())
+        try:
+            return ''.join(i for i in digitable if i.isdigit())
+        except TypeError:
+            return None
 
     def get_status(self, status: str, paid: float, minimum: float, due_date: str) -> str:
         result = ''

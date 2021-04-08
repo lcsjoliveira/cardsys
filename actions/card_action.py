@@ -1,27 +1,25 @@
 """Module to handler requests to card actions"""
 import logging
 import traceback
-
 from authlib.authlib import require_authentication
 from utilslib import response_generator
 from utilslib.exceptions.server import (
     RequestError,
     ServerException
 )
+
 from exceptions.card import RetrieveCardFailedException
-
 from exceptions.dmcard import RecentlyChangedDueDate
+from exceptions.invoice import CardDoesNotBelongToClient
 from parsers.dmcard.dmcard import DMCardParser
-
-from services.cvc_card import CVCCardService
-from services.invoice_expiration_card import InvoiceExpirationService
-from services.invoices import InvoicesService
 from services.card_service import (
     CardService,
     RetrieveCardFailedException,
     ChangePeriodNotAllowed
 )
-
+from services.cvc_card import CVCCardService
+from services.invoice_expiration_card import InvoiceExpirationService
+from services.invoices import InvoicesService
 from utils.system_messages import (
     CRITICAL_ERROR,
     PROBLEM_RETRIEVING_CARDS,
@@ -96,7 +94,7 @@ class CardAction:
                 token=account_data.get('token')
             )
 
-        except RequestError:
+        except (RequestError, CardDoesNotBelongToClient):
             LOGGER.debug('Invalid or non-existent card id')
             return response_generator.generate(
                 message=[CARD_NOT_FOUND],

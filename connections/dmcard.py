@@ -1,14 +1,13 @@
 import logging
 from typing import List, Dict
-
 from utilslib.connections.base_request import Requests
 from utilslib.exceptions.server import (
     RequestError,
     ServerException
 )
 
-from parsers.dmcard.dmcard import DMCardParser
 from exceptions.dmcard import RecentlyChangedDueDate
+from parsers.dmcard.dmcard import DMCardParser
 from parsers.dmcard.error import ErrorMessage
 
 LOGGER = logging.getLogger('sLogger')
