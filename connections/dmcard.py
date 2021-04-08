@@ -241,9 +241,8 @@ class DMCardConnection(Requests):
         """
         try:
             LOGGER.debug('Invoices at DMCard Api proxy')
-            card_id_encoded = DMCardParser.encode_card_id(card_id)
             response = self.get(
-                url=f'{self.host}/associados/{tax_id}/cartoes/{card_id_encoded}/ultimasfaturas',
+                url=f'{self.host}/associados/{tax_id}/cartoes/{card_id}/ultimasfaturas',
             )
             if response[0].get('vencimento') or response[0].get('lancamentos'):
                 LOGGER.debug('Invoices at DMCard Api proxy successfully')
