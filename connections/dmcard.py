@@ -236,6 +236,32 @@ class DMCardConnection(Requests):
             LOGGER.critical("Unkown error getting card transactions")
             raise ServerException from error
 
+    def get_card_contact(self, tax_id: str) -> dict:
+        """
+        Exceptions:
+            - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
+            - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
+        """
+        try:
+            LOGGER.debug('Card contact at DMCard Api proxy')
+            response = self.get(url=f'{self.host}/associados/{tax_id}')
+            if response.get('contact'):
+                LOGGER.debug('Card contact successfully')
+                return response
+            LOGGER.error(f'Error at DMCard Api proxy card contact: {response}')
+            raise RequestError(code=200, body=response)
+
+        except RequestError as error:
+            raise error
+
+        except ServerException as error:
+            LOGGER.debug("DMCard Api proxy card contact endpoint is off")
+            raise error
+
+        except Exception as error:
+            LOGGER.critical("Unkown error on DMCard Api proxy card contact endpoint")
+            raise ServerException from error
+
     def get_invoices(self, card_id: str, tax_id: str) -> List[Dict]:
         """
         Exceptions:
