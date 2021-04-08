@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ## Release [0.10.4] - 2021-04-06
 ### Changed
 - Adjust the list of cards to show the expiration date of the card and invoice [Lucas Oliveira](https://github.com/lcsjoliveira)
+
+ ## Release [0.10.3] - 2021-04-06
 ### Changed
 - Refactor get invoices endpoint [Ramiro Alvaro](https://github.com/ramiroalvaro)
 
