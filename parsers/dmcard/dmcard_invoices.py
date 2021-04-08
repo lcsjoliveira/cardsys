@@ -59,7 +59,7 @@ class DMCardInvoicesParser:
         try:
             return ''.join(i for i in digitable if i.isdigit())
         except TypeError:
-            return None
+            return ""
 
     def get_status(self, status: str, paid: float, minimum: float, due_date: str) -> str:
         result = ''

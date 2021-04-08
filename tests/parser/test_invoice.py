@@ -29,7 +29,7 @@ class DMCardLegacyParserTest(unittest.TestCase):
 
     def test_sanitize_digitable_failure_return_none(self):
         digitable = DMCardInvoicesParser().sanitize_digitable(digitable=None)
-        self.assertIsNone(digitable)
+        self.assertEqual(digitable, '')
 
     def test_format_date(self):
         date = DMCardInvoicesParser().format_date(
