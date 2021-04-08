@@ -250,18 +250,18 @@ class DMCardConnection(Requests):
                 return response
             LOGGER.error(f'Error at DMCard Api proxy card contact: {response}')
             raise RequestError(code=200, body=response)
-            
+
         except RequestError as error:
             raise error
-            
+
         except ServerException as error:
             LOGGER.debug("DMCard Api proxy card contact endpoint is off")
             raise error
-            
+
         except Exception as error:
             LOGGER.critical("Unkown error on DMCard Api proxy card contact endpoint")
             raise ServerException from error
-        
+
     def get_invoices(self, card_id: str, tax_id: str) -> List[Dict]:
         """
         Exceptions:
@@ -282,7 +282,7 @@ class DMCardConnection(Requests):
 
         except RequestError as error:
             raise error
-            
+
         except ServerException as error:
             LOGGER.debug("DMCard Api proxy invoices endpoint is off")
             raise error
