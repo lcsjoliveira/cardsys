@@ -1,6 +1,5 @@
 import logging
 from typing import List, Dict
-
 from utilslib.connections.base_request import Requests
 from utilslib.exceptions.server import (
     RequestError,

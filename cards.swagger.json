@@ -1557,7 +1557,7 @@
           },
           "invoice_code": {
             "description": "code invoice",
-            "type": "number",
+            "type": "string",
             "example": 61955557
           },
           "pdf_url": {
@@ -1574,7 +1574,7 @@
                 "type": "c",
                 "description": "FATURA ANTERIOR",
                 "value": 134.89,
-                "invoice_code": 61955557,
+                "invoice_code": "61955557",
                 "date": "28/12/2020"
               }
             }
