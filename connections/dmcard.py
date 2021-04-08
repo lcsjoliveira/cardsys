@@ -7,7 +7,6 @@ from utilslib.exceptions.server import (
     ServerException
 )
 
-from parsers.dmcard.dmcard import DMCardParser
 from exceptions.dmcard import RecentlyChangedDueDate
 from parsers.dmcard.error import ErrorMessage
 

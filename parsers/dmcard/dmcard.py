@@ -1,6 +1,5 @@
 import logging
 from typing import List
-from urllib.parse import quote
 
 from parsers.dmcard.error import ErrorMessage
 from utils.system_messages import COMUNICATION_ERROR
