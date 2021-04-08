@@ -16,7 +16,7 @@ from parsers.dmcard.dmcard import DMCardParser
 from services.cvc_card import CVCCardService
 from services.dmcard_contact import DMCardContactService
 from services.invoice_expiration_card import InvoiceExpirationService
-from services.invoice_legacy import InvoiceLegacyService
+from services.invoices import InvoicesService
 from services.card_service import (
     CardService,
     RetrieveCardFailedException,
@@ -85,10 +85,12 @@ class CardAction:
     async def get_card_invoices(self, request, account_data):
         try:
             LOGGER.debug(f'Retrieving invoices to account {account_data["account"]["id"]}')
-            invoices_interface = InvoiceLegacyService()
+            invoices_interface = InvoicesService()
+            tax_id = account_data.get('account').get('tax_id')
             card_id = request.path_params.get('card_id')
-            invoices = invoices_interface.get_invoices_legacy(
-                card_id=card_id
+            invoices = invoices_interface.get_invoices(
+                card_id=card_id,
+                tax_id=tax_id
             )
             return response_generator.generate(
                 data=invoices,
@@ -254,6 +256,7 @@ class CardAction:
         except RecentlyChangedDueDate as exception:
             LOGGER.debug('Recently changed due date')
             return response_generator.generate(
+                data=exception.data,
                 message=[exception.messages],
                 status_code=422,
                 token=account_data.get('token')

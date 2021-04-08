@@ -23,5 +23,6 @@ class ChangePeriodNotAllowed(Exception):
 class RecentlyChangedDueDate(Exception):
     """ Raised when recently changed due date """
 
-    def __init__(self, messages):
+    def __init__(self, messages, data):
         self.messages = messages
+        self.data = data

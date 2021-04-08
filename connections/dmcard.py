@@ -1,5 +1,5 @@
 import logging
-from typing import List
+from typing import List, Dict
 
 from utilslib.connections.base_request import Requests
 from utilslib.exceptions.server import (
@@ -62,9 +62,10 @@ class DMCardConnection(Requests):
                 return response
             elif response.get('descricao'):
                 message = response.get('descricao')
-                messages = ErrorMessage().cannot_change_expire_invoice_due_recent_changes(message=message)
+                messages, data = ErrorMessage().cannot_change_expire_invoice_due_recent_changes(message=message)
                 raise RecentlyChangedDueDate(
-                    messages=messages
+                    messages=messages,
+                    data=data
                 )
 
         except RecentlyChangedDueDate as error:
@@ -233,6 +234,7 @@ class DMCardConnection(Requests):
 
         except Exception as error:
             LOGGER.critical("Unkown error getting card transactions")
+            raise ServerException from error
 
     def get_card_contact(self, tax_id: str) -> dict:
         """
@@ -248,14 +250,43 @@ class DMCardConnection(Requests):
                 return response
             LOGGER.error(f'Error at DMCard Api proxy card contact: {response}')
             raise RequestError(code=200, body=response)
-
+            
         except RequestError as error:
             raise error
-
+            
         except ServerException as error:
             LOGGER.debug("DMCard Api proxy card contact endpoint is off")
             raise error
-
+            
         except Exception as error:
             LOGGER.critical("Unkown error on DMCard Api proxy card contact endpoint")
+            raise ServerException from error
+        
+    def get_invoices(self, card_id: str, tax_id: str) -> List[Dict]:
+        """
+        Exceptions:
+            - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
+            - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
+        """
+        try:
+            LOGGER.debug('Invoices at DMCard Api proxy')
+            card_id_encoded = DMCardParser.encode_card_id(card_id)
+            response = self.get(
+                url=f'{self.host}/associados/{tax_id}/cartoes/{card_id_encoded}/ultimasfaturas',
+            )
+            if response[0].get('vencimento') or response[0].get('lancamentos'):
+                LOGGER.debug('Invoices at DMCard Api proxy successfully')
+                return response
+            LOGGER.error('Unexpected response from DMCard Api proxy invoices')
+            raise RequestError(code=200, body=response)
+
+        except RequestError as error:
+            raise error
+            
+        except ServerException as error:
+            LOGGER.debug("DMCard Api proxy invoices endpoint is off")
+            raise error
+
+        except Exception as error:
+            LOGGER.critical("Unkown error on DMCard Api proxy invoices endpoint")
             raise ServerException from error
