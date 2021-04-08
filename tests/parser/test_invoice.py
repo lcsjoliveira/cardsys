@@ -1,7 +1,6 @@
+import pytest
 import unittest
 from datetime import datetime, timedelta
-
-import pytest
 
 from parsers.dmcard.dmcard_invoices import DMCardInvoicesParser
 from tests.fixtures.invoice_fixture import DMCARD_TRANSACTIONS, DMCARD_TRANSACTIONS_PARSED
@@ -27,6 +26,10 @@ class DMCardLegacyParserTest(unittest.TestCase):
         )
 
         assert digitable == '23793373029001268164019000106500800000000000000'
+
+    def test_sanitize_digitable_failure_return_none(self):
+        digitable = DMCardInvoicesParser().sanitize_digitable(digitable=None)
+        self.assertEqual(digitable, '')
 
     def test_format_date(self):
         date = DMCardInvoicesParser().format_date(

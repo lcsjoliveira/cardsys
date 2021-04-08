@@ -243,6 +243,166 @@
         "x-throttling-tier": "Unlimited"
       }
     },
+    "/card_contact": {
+      "get": {
+        "security": [
+          {
+            "Bearer": []
+          }
+        ],
+        "tags": [
+          "search customer cards"
+        ],
+        "parameters": [
+          {
+            "name": "X-Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "properties": {
+                "data": {
+                  "type": "object",
+                  "example": [
+                    {
+                      "phone": "2799*****97",
+                      "email": "and************@gm***.com"
+                    }
+                  ]
+                },
+                "message": {
+                  "example": []
+                },
+                "notice": {
+                  "example": []
+                },
+                "token": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Card contact data not found",
+            "schema": {
+              "properties": {
+                "data": {
+                  "type": "object"
+                },
+                "message": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "example": [
+                    {
+                      "code": "E245",
+                      "message": "Card contact data not found"
+                    }
+                  ]
+                },
+                "notice": {
+                  "example": []
+                },
+                "token": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error on processing request",
+            "schema": {
+              "properties": {
+                "data": {
+                  "type": "object"
+                },
+                "message": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "example": [
+                    {
+                      "code": "C000",
+                      "message": "Unknown error"
+                    }
+                  ]
+                },
+                "notice": {
+                  "example": []
+                },
+                "token": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
+            "schema": {
+              "properties": {
+                "data": {
+                  "type": "object"
+                },
+                "message": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "example": [
+                    {
+                      "code": "C002",
+                      "message": "Service unavailable"
+                    }
+                  ]
+                },
+                "notice": {
+                  "example": []
+                },
+                "token": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "x-auth-type": "Application & Application User",
+        "x-throttling-tier": "Unlimited"
+      }
+    },
     "/card/{card_id}/block": {
       "post": {
         "security": [
@@ -1556,7 +1716,7 @@
           },
           "invoice_code": {
             "description": "code invoice",
-            "type": "number",
+            "type": "string",
             "example": 61955557
           },
           "pdf_url": {
@@ -1573,7 +1733,7 @@
                 "type": "c",
                 "description": "FATURA ANTERIOR",
                 "value": 134.89,
-                "invoice_code": 61955557,
+                "invoice_code": "61955557",
                 "date": "28/12/2020"
               }
             }
@@ -1700,6 +1860,11 @@
           },
           "expiration_date": {
             "description": "expiration date",
+            "type": "string",
+            "example": "17/03"
+          },
+          "invoice_expiration_date": {
+            "description": "invoice expiration date",
             "type": "string",
             "example": "17/03"
           }

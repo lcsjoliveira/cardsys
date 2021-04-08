@@ -86,6 +86,8 @@ class CardService:
             payload=payload,
         )
 
+        card_id = DMParser().card_id_to_dmcard(card_id=card_id)
+
         return DMCardConnection(settings.DM_CARD_API_URL).update_card_password(
             payload=parsed_payload,
             card_id=card_id,
@@ -96,6 +98,9 @@ class CardService:
         if self.is_not_allowed_time_to_update_card_invoice_expiration():
             LOGGER.debug('Not allowed time to update card invoice expiration')
             raise ChangePeriodNotAllowed()
+
+        card_id = DMParser().card_id_to_dmcard(card_id=card_id)
+
         dmcard_connection = DMCardConnection(settings.DM_CARD_API_URL)
         response = dmcard_connection.update_card_invoice_expiration_date(
             card_id=card_id,

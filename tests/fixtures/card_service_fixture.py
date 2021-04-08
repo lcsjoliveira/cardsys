@@ -27,6 +27,7 @@ def mock_card_response():
 
 CARD_LIST = [
     {
+        "id": "1439542:2101826",
         "card": "6048 **** **** 5777",
         "better_shop_day": 14,
         "total_limit": 550.00,
@@ -35,9 +36,12 @@ CARD_LIST = [
         "company_name": "FARMACONDE",
         "status": "B",
         "client_status": "Q",
-        "client_status_reason": 100
+        "client_status_reason": 100,
+        "is_provisional": False,
+        "expiration_date": "1250"
     },
     {
+        "id": "1439542:2101829",
         "card": "6048 **** **** 3800",
         "better_shop_day": 14,
         "total_limit": 550.00,
@@ -46,7 +50,9 @@ CARD_LIST = [
         "company_name": "FARMACONDE",
         "status": "L",
         "client_status": "Q",
-        "client_status_reason": 100
+        "client_status_reason": 100,
+        "is_provisional": False,
+        "expiration_date": "1250"
     }
 ]
 
@@ -62,7 +68,9 @@ CARD_LIST_CLIENT_Q_100 = [
         "company_name": "DISCO SUPERMERCADOS",
         "status": "L",
         "client_status": "Q",
-        "client_status_reason": 100
+        "client_status_reason": 100,
+        "is_provisional": False,
+        "expiration_date": "1250"
     }
 ]
 
@@ -78,7 +86,9 @@ CARD_LIST_CLIENT_Q_102 = [
         "company_name": "DISCO SUPERMERCADOS",
         "status": "L",
         "client_status": "Q",
-        "client_status_reason": 102
+        "client_status_reason": 102,
+        "is_provisional": False,
+        "expiration_date": "1250"
     }
 ]
 
@@ -94,7 +104,9 @@ CARD_LIST_CLIENT_Q_103 = [
         "company_name": "DISCO SUPERMERCADOS",
         "status": "L",
         "client_status": "Q",
-        "client_status_reason": 103
+        "client_status_reason": 103,
+        "is_provisional": False,
+        "expiration_date": "1250"
     }
 ]
 
@@ -110,7 +122,9 @@ CARD_LIST_CLIENT_B = [
         "company_name": "DISCO SUPERMERCADOS",
         "status": "B",
         "client_status": "Q",
-        "client_status_reason": 9
+        "client_status_reason": 9,
+        "is_provisional": False,
+        "expiration_date": "1250"
     }
 ]
 
@@ -126,7 +140,9 @@ CARD_LIST_CLIENT_J = [
         "company_name": "DISCO SUPERMERCADOS",
         "status": "L",
         "client_status": "J",
-        "client_status_reason": 9
+        "client_status_reason": 9,
+        "is_provisional": False,
+        "expiration_date": "1250"
     }
 ]
 
@@ -142,7 +158,9 @@ CARD_LIST_CLIENT_U = [
         "company_name": "DISCO SUPERMERCADOS",
         "status": "B",
         "client_status": "U",
-        "client_status_reason": 9
+        "client_status_reason": 9,
+        "is_provisional": False,
+        "expiration_date": "1250"
     }
 ]
 
@@ -157,8 +175,10 @@ CARD_LIST_CLIENT_L = [
         "company_id": 525,
         "company_name": "DISCO SUPERMERCADOS",
         "status": "L",
-        "client_status": "A",
-        "client_status_reason": 9
+        "client_status_reason": 9,
+        "is_provisional": False,
+        "expiration_date": "1250",
+        "client_status": "A"
     }
 ]
 
@@ -173,6 +193,8 @@ CARD_LIST_OTHER_CLIENTS = [
         "company_id": 525,
         "company_name": "DISCO SUPERMERCADOS",
         "status": "Y",
+        "is_provisional": False,
+        "expiration_date": "1250",
         "client_status": "A",
         "client_status_reason": 9
     }
@@ -224,3 +246,24 @@ def mock_card_list_http_call():
             "status": "L"
         }
     ]
+
+
+INVOICE_CARDS = [
+    {
+        "id": "8036014:9984008",
+        "card": "2228 **** **** 0000",
+        "created_at": "2020-08-19T14:44:28.027",
+        "better_shop_day": 28,
+        "total_limit": 800.00,
+        "used_limit": 477.20,
+        "company_id": 310,
+        "company_name": "COLABORADORES DMCARD MASTERCARD",
+        "status": "L",
+        "expiration_date": "0823",
+        "card_type": "MC",
+        "is_provisional": False,
+        "provisional_card_link": "https://www.dmcardweb.com.br/siscred/webassociadosconfirmacoes/cartaoProvisorio.aspx",
+        "client_status": "L",
+        "client_status_reason": 1
+    }
+]
