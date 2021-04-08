@@ -9,6 +9,7 @@ from parsers.card import CardParser
 from parsers.dmcard.dmcard import DMCardParser
 from parsers.dm_parser import DMCardParser as DMParser
 from settings import LOGGER
+from validations.payload import PayloadValidation
 
 FORBIDDEN_PERIOD_START_TIME = time(0)
 FORBIDDEN_PERIOD_END_TIME = time(6)
@@ -118,6 +119,7 @@ class CardService:
                 - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
                 - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
         """
+        PayloadValidation().payload_temporary_password(data=payload)
         parsed_payload = CardParser().card_temporary_password(
             payload=payload,
         )

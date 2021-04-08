@@ -8,6 +8,10 @@ from utilslib.exceptions.server import (
     RequestError,
     ServerException
 )
+from utilslib.exceptions.validations import (
+    InvalidFieldValueError,
+    RequiredFieldsError
+)
 from exceptions.card import RetrieveCardFailedException
 
 from exceptions.dmcard import RecentlyChangedDueDate
@@ -28,7 +32,9 @@ from utils.system_messages import (
     CARD_NOT_FOUND,
     CVC_CARD,
     SERVICE_UNAVAILABLE,
-    PASSWORD_CARD_UPDATED
+    PASSWORD_CARD_UPDATED,
+    INVALID_VALUE,
+    MISSING_REQUIRED_FIELDS
 )
 
 LOGGER = logging.getLogger('sLogger')
@@ -344,6 +350,34 @@ class CardAction:
             return response_generator.generate(
                 message=[SERVICE_UNAVAILABLE],
                 status_code=503,
+                token=account_data.get('token')
+            )
+
+        except RequiredFieldsError as error:
+            LOGGER.info("missing required field")
+            messages = []
+            for field in error.missing_fields:
+                message = MISSING_REQUIRED_FIELDS
+                message["field"] = field
+                messages.append(message)
+
+            return response_generator.generate(
+                message=messages,
+                status_code=422,
+                token=account_data.get('token')
+            )
+
+        except InvalidFieldValueError as error:
+            LOGGER.info(f"Invalid value to fields {error.invalid_fields}")
+            messages = []
+            for field in error.invalid_fields:
+                message = INVALID_VALUE
+                message["field"] = field
+                messages.append({**message})
+
+            return response_generator.generate(
+                message=messages,
+                status_code=422,
                 token=account_data.get('token')
             )
 

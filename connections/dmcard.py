@@ -12,6 +12,8 @@ from exceptions.dmcard import RecentlyChangedDueDate
 from parsers.dmcard.error import ErrorMessage
 
 LOGGER = logging.getLogger('sLogger')
+SUCCESSFULLY = 'Caso não receba a contra-senha em até 10 minutos, entre em contato com o nosso SAC pelo chat.'
+ALREADY = 'A contra-senha já foi enviada. \nCaso não tenha recebido, entre em contato com o 0800 702 5004'
 
 
 class DMCardConnection(Requests):
@@ -277,8 +279,11 @@ class DMCardConnection(Requests):
                 url=f'{self.host}/associados/{tax_id}/cartoes/{card_id}/contrasenha',
                 json=payload
             )
-
-            return response.get('status')
+            if response.get('mensagem') == SUCCESSFULLY or response.get('mensagem') == ALREADY:
+                LOGGER.debug('Temporary password at DMCard Api proxy successfully')
+                return response.get('status')
+            LOGGER.error('Unexpected response from DMCard Api proxy temporary password')
+            raise RequestError(code=200, body=response)
 
         except RequestError as error:
             raise error

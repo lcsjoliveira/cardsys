@@ -28,3 +28,5 @@ INVALID_PASSWORD_ONE_ATTEMPT = {'code': 'E129', 'message': 'Invalid password, on
 CARD_BLOCKED_TOO_MANY_ATTEMPTS = {'code': 'E215', 'message': 'Card blocked due to too many invalid access attempts'}
 TEMPORARY_PASSWORD_SUCCESSFULLY_SENT = {'code': 'I030', 'message': 'Temporary password successfully sent'}
 TEMPORARY_PASSWORD_ALREADY_SENT = {'code': 'I031', 'message': 'Temporary password already sent'}
+INVALID_VALUE = {'code': 'E153', 'message': 'Invalid value to key'}
+MISSING_REQUIRED_FIELDS = {'code': 'E019', 'message': 'Missing required field'}
