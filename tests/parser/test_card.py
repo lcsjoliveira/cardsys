@@ -18,7 +18,7 @@ from tests.fixtures.card_service_fixture import (
 )
 
 
-class CardParserTest(unittest.TestCase):
+class CardParserTest(unittest.TestCase):  # pylint: disable=R0904
 
     def test_dmcard_parser_client_q_100_has_status_temporary_block(self):
         card_parser = CardParser()
