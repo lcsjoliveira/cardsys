@@ -7,7 +7,6 @@ from utilslib.exceptions.server import (
     ServerException
 )
 
-from parsers.dmcard.dmcard import DMCardParser
 from exceptions.dmcard import RecentlyChangedDueDate
 from parsers.dmcard.error import ErrorMessage
 
@@ -50,8 +49,7 @@ class DMCardConnection(Requests):
         try:
             LOGGER.debug('Change invoice expire on DMCard')
 
-            card_id_encoded = DMCardParser.encode_card_id(card_id)
-            url = f'{self.host}/associados/{tax_id}/cartoes/{card_id_encoded}/vencimento'
+            url = f'{self.host}/associados/{tax_id}/cartoes/{card_id}/vencimento'
             data = str(expiration_day)
 
             response = self.put(
@@ -144,8 +142,7 @@ class DMCardConnection(Requests):
         """
         try:
             LOGGER.debug('CVC card at DMCard')
-            card_id_encoded = DMCardParser.encode_card_id(card_id)
-            response = self.get(url=f'{self.host}/associados/{tax_id}/cartoes/{card_id_encoded}/cvcdinamico')
+            response = self.get(url=f'{self.host}/associados/{tax_id}/cartoes/{card_id}/cvcdinamico')
             if response.get('CVC'):
                 LOGGER.debug('CVC card successfully')
                 return response
@@ -171,8 +168,7 @@ class DMCardConnection(Requests):
         """
         try:
             LOGGER.debug('Invoice expiration day at DMCard')
-            card_id_encoded = DMCardParser.encode_card_id(card_id)
-            response = self.get(url=f'{self.host}/associados/{tax_id}/cartoes/{card_id_encoded}/vencimento')
+            response = self.get(url=f'{self.host}/associados/{tax_id}/cartoes/{card_id}/vencimento')
             LOGGER.debug('Invoice expiration day successfully')
             return response
 
@@ -270,9 +266,8 @@ class DMCardConnection(Requests):
         """
         try:
             LOGGER.debug('Invoices at DMCard Api proxy')
-            card_id_encoded = DMCardParser.encode_card_id(card_id)
             response = self.get(
-                url=f'{self.host}/associados/{tax_id}/cartoes/{card_id_encoded}/ultimasfaturas',
+                url=f'{self.host}/associados/{tax_id}/cartoes/{card_id}/ultimasfaturas',
             )
             if response[0].get('vencimento') or response[0].get('lancamentos'):
                 LOGGER.debug('Invoices at DMCard Api proxy successfully')
