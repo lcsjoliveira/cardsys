@@ -123,7 +123,7 @@ class CardParserTest(unittest.TestCase):  # pylint: disable=R0904
             payload=payload
         )
         assert result == {'cardEnd': '6520', 'tipo': 'E'}
-    
+
     def test_card_id_to_response(self):
         card_id = "3700551:6806574"
 

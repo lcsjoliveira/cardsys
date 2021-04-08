@@ -1,18 +1,17 @@
 """Module to handler requests to card actions"""
 import logging
 import traceback
+
 from authlib.authlib import require_authentication
 from utilslib import response_generator
 from utilslib.exceptions.server import (
     RequestError,
     ServerException
 )
-
 from utilslib.exceptions.validations import (
     InvalidFieldValueError,
     RequiredFieldsError
 )
-from exceptions.card import RetrieveCardFailedException
 
 from exceptions.card import RetrieveCardFailedException
 from exceptions.dmcard import RecentlyChangedDueDate
@@ -24,10 +23,7 @@ from services.card_service import (
     ChangePeriodNotAllowed
 )
 from services.cvc_card import CVCCardService
-from services.cvc_card import CVCCardService
 from services.invoice_expiration_card import InvoiceExpirationService
-from services.invoice_expiration_card import InvoiceExpirationService
-from services.invoices import InvoicesService
 from services.invoices import InvoicesService
 from utils.system_messages import (
     CRITICAL_ERROR,
@@ -37,7 +33,7 @@ from utils.system_messages import (
     SERVICE_UNAVAILABLE,
     PASSWORD_CARD_UPDATED,
     INVALID_VALUE,
-    MISSING_REQUIRED_FIELDS
+    MISSING_REQUIRED_FIELDS,
     CARD_CONTACT_NOT_FOUND
 )
 
@@ -378,13 +374,13 @@ class CardAction:
                 message = INVALID_VALUE
                 message["field"] = field
                 messages.append({**message})
-       
+
             return response_generator.generate(
                 message=messages,
                 status_code=422,
                 token=account_data.get('token')
             )
-        
+
         except Exception:
             LOGGER.debug(traceback.format_exc())
             LOGGER.critical('Unknow error on card temporary password')
