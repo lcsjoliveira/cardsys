@@ -3,13 +3,18 @@ All notable changes to CardSys project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Release [0.10.6] - 2021-04-08
+
+## Release [0.12.0] - 2021-04-08
+### Added
+- Added temporary password endpoint [Ramiro Alvaro](https://github.com/ramiroalvaro)
+
+## Release [0.11.2] - 2021-04-08
 ### Changed
 - Parsers of invoice to invoice line [Allan Santos](https://github.com/allsou)
 ### Added
 - Card validation by tax_id [Allan Santos](https://github.com/allsou)
 
-## Release [0.10.5] - 2021-04-07
+## Release [0.11.1] - 2021-04-07
 ### Changed
 - Card id parsed on cardsys [Mateus Souza](https://github.com/mateusmsouza)
 

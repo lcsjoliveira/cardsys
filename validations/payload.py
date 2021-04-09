@@ -1,0 +1,30 @@
+from utilslib.exceptions.validations import InvalidFieldValueError
+from utilslib.validations.base_validations import BaseValidations
+
+
+class PayloadValidation:
+
+    def __init__(self):
+        self.base_validator = BaseValidations()
+
+    def payload_temporary_password(self, data: dict) -> bool:
+        """
+            Exceptions:
+                - utilslib.exceptions.validations.RequiredFieldsError: Raises when some field is missing
+                - utilslib.exceptions.validations.InvalidFieldValueError: Raises when some field value is invalid
+        """
+        invalid_fields = []
+        self.base_validator.required_fields(['card_end', 'type'], data)
+        card_end = data.get('card_end')
+        type_ = data.get('type')
+
+        if not isinstance(card_end, str) or not card_end.isdigit() or len(card_end) != 4:
+            invalid_fields.append('card_end')
+
+        if not isinstance(type_, str) or type_ not in {'sms', 'email'}:
+            invalid_fields.append('type')
+
+        if invalid_fields:
+            raise InvalidFieldValueError(invalid_fields)
+
+        return True

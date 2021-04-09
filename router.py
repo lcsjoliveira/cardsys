@@ -59,6 +59,11 @@ class Router:
                 methods=['PATCH']
             ),
             Route(
+                f'{BASE_PATH}/card/{{card_id}}/temporary_password',
+                CardAction().temporary_password,
+                methods=['POST']
+            ),
+            Route(
                 f'{BASE_PATH}/card_contact',
                 CardAction().get_card_contact,
                 methods=['GET']

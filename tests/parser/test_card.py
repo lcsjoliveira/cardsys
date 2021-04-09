@@ -110,6 +110,20 @@ class CardParserTest(unittest.TestCase):  # pylint: disable=R0904
         )
         assert result == '18/04'
 
+    def test_temporary_password_sms(self):
+        payload = {'card_end': '6520', 'type': 'sms'}
+        result = CardParser().card_temporary_password(
+            payload=payload
+        )
+        assert result == {'cardEnd': '6520', 'tipo': 'S'}
+
+    def test_temporary_password_email(self):
+        payload = {'card_end': '6520', 'type': 'email'}
+        result = CardParser().card_temporary_password(
+            payload=payload
+        )
+        assert result == {'cardEnd': '6520', 'tipo': 'E'}
+
     def test_card_id_to_response(self):
         card_id = "3700551:6806574"
 

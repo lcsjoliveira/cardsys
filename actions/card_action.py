@@ -1,11 +1,17 @@
 """Module to handler requests to card actions"""
 import logging
 import traceback
+
 from authlib.authlib import require_authentication
+from services.dmcard_contact import DMCardContactService
 from utilslib import response_generator
 from utilslib.exceptions.server import (
     RequestError,
     ServerException
+)
+from utilslib.exceptions.validations import (
+    InvalidFieldValueError,
+    RequiredFieldsError
 )
 
 from exceptions.card import RetrieveCardFailedException
@@ -18,10 +24,7 @@ from services.card_service import (
     ChangePeriodNotAllowed
 )
 from services.cvc_card import CVCCardService
-from services.cvc_card import CVCCardService
 from services.invoice_expiration_card import InvoiceExpirationService
-from services.invoice_expiration_card import InvoiceExpirationService
-from services.invoices import InvoicesService
 from services.invoices import InvoicesService
 from utils.system_messages import (
     CRITICAL_ERROR,
@@ -30,6 +33,8 @@ from utils.system_messages import (
     CVC_CARD,
     SERVICE_UNAVAILABLE,
     PASSWORD_CARD_UPDATED,
+    INVALID_VALUE,
+    MISSING_REQUIRED_FIELDS,
     CARD_CONTACT_NOT_FOUND
 )
 
@@ -323,6 +328,71 @@ class CardAction:
             )
 
     @require_authentication
+    async def temporary_password(self, request, account_data):
+        try:
+            LOGGER.debug('Card temporary password')
+            body = await request.json()
+            tax_id = account_data.get('account', {}).get('tax_id')
+            card_id = request.path_params.get('card_id')
+
+            message = CardService().temporary_password(
+                payload=body,
+                card_id=card_id,
+                tax_id=tax_id
+            )
+
+            return response_generator.generate(
+                message=message,
+                token=account_data.get('token')
+            )
+
+        except (RequestError, ServerException):
+            LOGGER.critical('The server card temporary password is currently unavailable')
+            return response_generator.generate(
+                message=[SERVICE_UNAVAILABLE],
+                status_code=503,
+                token=account_data.get('token')
+            )
+
+        except RequiredFieldsError as error:
+            LOGGER.info("missing required field")
+            messages = []
+            for field in error.missing_fields:
+                message = MISSING_REQUIRED_FIELDS
+                message["field"] = field
+                messages.append(message)
+
+            return response_generator.generate(
+                message=messages,
+                status_code=422,
+                token=account_data.get('token')
+            )
+
+        except InvalidFieldValueError as error:
+            LOGGER.info(f"Invalid value to fields {error.invalid_fields}")
+            messages = []
+            for field in error.invalid_fields:
+                message = INVALID_VALUE
+                message["field"] = field
+                messages.append({**message})
+
+            return response_generator.generate(
+                message=messages,
+                status_code=422,
+                token=account_data.get('token')
+            )
+
+        except Exception:
+            LOGGER.debug(traceback.format_exc())
+            LOGGER.critical('Unknow error on card temporary password')
+
+            return response_generator.generate(
+                message=[CRITICAL_ERROR],
+                status_code=500,
+                token=account_data.get('token')
+            )
+
+    @require_authentication
     async def get_card_contact(self, _, account_data):
         try:
             LOGGER.debug(f'Retrieving contacts to account {account_data["account"]["id"]}')
@@ -357,7 +427,6 @@ class CardAction:
         except Exception:
             LOGGER.debug(traceback.format_exc())
             LOGGER.critical('Unknow error on generate card contact')
-
             return response_generator.generate(
                 message=[CRITICAL_ERROR],
                 status_code=500,
