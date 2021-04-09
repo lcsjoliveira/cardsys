@@ -19,7 +19,7 @@ from tests.fixtures.card_service_fixture import (
 )
 
 
-class CardParserTest(unittest.TestCase):
+class CardParserTest(unittest.TestCase):  # pylint: disable=R0904
 
     def test_dmcard_parser_client_q_100_has_status_temporary_block(self):
         card_parser = CardParser()
@@ -120,3 +120,10 @@ class CardParserTest(unittest.TestCase):
         )
 
         assert cards[0]["status"] == 'blocked_client'
+
+    def test_card_id_to_response(self):
+        card_id = "3700551:6806574"
+
+        card_parser = CardParser()
+        card_id_parsed = card_parser.card_id_to_response(card_id=card_id)
+        assert card_id_parsed == "3700551_6806574"

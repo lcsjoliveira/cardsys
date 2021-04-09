@@ -27,6 +27,7 @@ def mock_card_response():
 
 CARD_LIST = [
     {
+        "id": "1439542:2101826",
         "card": "6048 **** **** 5777",
         "better_shop_day": 14,
         "total_limit": 550.00,
@@ -40,6 +41,7 @@ CARD_LIST = [
         "expiration_date": "1250"
     },
     {
+        "id": "1439542:2101829",
         "card": "6048 **** **** 3800",
         "better_shop_day": 14,
         "total_limit": 550.00,
@@ -244,3 +246,24 @@ def mock_card_list_http_call():
             "status": "L"
         }
     ]
+
+
+INVOICE_CARDS = [
+    {
+        "id": "8036014:9984008",
+        "card": "2228 **** **** 0000",
+        "created_at": "2020-08-19T14:44:28.027",
+        "better_shop_day": 28,
+        "total_limit": 800.00,
+        "used_limit": 477.20,
+        "company_id": 310,
+        "company_name": "COLABORADORES DMCARD MASTERCARD",
+        "status": "L",
+        "expiration_date": "0823",
+        "card_type": "MC",
+        "is_provisional": False,
+        "provisional_card_link": "https://www.dmcardweb.com.br/siscred/webassociadosconfirmacoes/cartaoProvisorio.aspx",
+        "client_status": "L",
+        "client_status_reason": 1
+    }
+]

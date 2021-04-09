@@ -1,8 +1,9 @@
 """ Logging configuration, to store all steps in software. """
 import logging
-from logging.config import fileConfig
 import uvicorn
+from logging.config import fileConfig
 from starlette.applications import Starlette
+
 import settings
 from router import Router
 
