@@ -10,9 +10,11 @@ from exceptions.dmcard import RecentlyChangedDueDate
 from parsers.dmcard.error import ErrorMessage
 
 LOGGER = logging.getLogger('sLogger')
+SUCCESSFULLY = 'Caso não receba a contra-senha em até 10 minutos, entre em contato com o nosso SAC pelo chat.'
+ALREADY = 'A contra-senha já foi enviada. \nCaso não tenha recebido, entre em contato com o 0800 702 5004'
 
 
-class DMCardConnection(Requests):
+class DMCardConnection(Requests):  # pylint: disable=R0904
     host = None
 
     def __init__(self, host: str) -> None:
@@ -283,4 +285,33 @@ class DMCardConnection(Requests):
 
         except Exception as error:
             LOGGER.critical("Unkown error on DMCard Api proxy invoices endpoint")
+            raise ServerException from error
+
+    def temporary_password(self, payload: dict, card_id: str, tax_id: str) -> bool:
+        """
+        Exceptions:
+            - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
+            - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
+        """
+        try:
+            LOGGER.debug('Card temporary password')
+            response = self.get(
+                url=f'{self.host}/associados/{tax_id}/cartoes/{card_id}/contrasenha',
+                json=payload
+            )
+            if response.get('mensagem') == SUCCESSFULLY or response.get('mensagem') == ALREADY:
+                LOGGER.debug('Temporary password at DMCard Api proxy successfully')
+                return response.get('status')
+            LOGGER.error('Unexpected response from DMCard Api proxy temporary password')
+            raise RequestError(code=200, body=response)
+
+        except RequestError as error:
+            raise error
+
+        except ServerException as error:
+            LOGGER.debug("DMCard temporary password endpoint is off")
+            raise error
+
+        except Exception as error:
+            LOGGER.critical("Unkown error on DMCard temporary password endpoint")
             raise ServerException from error
