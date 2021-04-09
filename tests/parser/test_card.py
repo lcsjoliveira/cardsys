@@ -4,8 +4,7 @@ from datetime import datetime
 from parsers.card import (
     CardParser,
     LEGAL_CARD_STATUS,
-    AUDITION_CARD_STATUS,
-    BLOCKED_CLIENT
+    AUDITION_CARD_STATUS
 )
 from tests.fixtures.card_service_fixture import (
     CARD_LIST_CLIENT_Q_100,
@@ -15,7 +14,8 @@ from tests.fixtures.card_service_fixture import (
     CARD_LIST_CLIENT_L,
     CARD_LIST_CLIENT_U,
     CARD_LIST_CLIENT_J,
-    CARD_LIST_OTHER_CLIENTS
+    CARD_LIST_OTHER_CLIENTS,
+    CARD_LIST_CLIENT_Q
 )
 
 
@@ -73,7 +73,7 @@ class CardParserTest(unittest.TestCase):  # pylint: disable=R0904
             card_list=CARD_LIST_CLIENT_B
         )
 
-        assert cards[0]["status"] == 'blocked_client'
+        assert cards[0]["status"] == "blocked"
 
     def test_dmcard_parser_client_l_has_status_active(self):
         card_parser = CardParser()
@@ -115,7 +115,7 @@ class CardParserTest(unittest.TestCase):  # pylint: disable=R0904
         card_parser = CardParser()
 
         cards = card_parser.cards_list(
-            card_list=CARD_LIST_CLIENT_B
+            card_list=CARD_LIST_CLIENT_Q
 
         )
 
