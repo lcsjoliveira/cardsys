@@ -14,7 +14,8 @@ from tests.fixtures.card_service_fixture import (
     CARD_LIST_CLIENT_L,
     CARD_LIST_CLIENT_U,
     CARD_LIST_CLIENT_J,
-    CARD_LIST_OTHER_CLIENTS
+    CARD_LIST_OTHER_CLIENTS,
+    CARD_LIST_CLIENT_Q
 )
 
 
@@ -109,6 +110,16 @@ class CardParserTest(unittest.TestCase):  # pylint: disable=R0904
             today=datetime.strptime('29/03/2021', '%d/%m/%Y')
         )
         assert result == '18/04'
+
+    def test_card_blocked_without_identifying_the_reason(self):
+        card_parser = CardParser()
+
+        cards = card_parser.cards_list(
+            card_list=CARD_LIST_CLIENT_Q
+
+        )
+
+        assert cards[0]["status"] == 'blocked_client'
 
     def test_temporary_password_sms(self):
         payload = {'card_end': '6520', 'type': 'sms'}

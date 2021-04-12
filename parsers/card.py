@@ -14,6 +14,7 @@ BLOCKED = "blocked"
 ACTIVE = "active"
 LEGAL_CARD_STATUS = 'legal'
 AUDITION_CARD_STATUS = 'audit'
+BLOCKED_CLIENT = 'blocked_client'
 
 JUDICIAL_CLIENT_STATUS = 'J'
 BLOCKED_CLIENT_STATUS = 'Q'
@@ -121,7 +122,7 @@ class CardParser:
                 parsed_status = INACTIVE
             else:
                 LOGGER.debug('Blocked with no reason handle')
-                parsed_status = BLOCKED
+                parsed_status = BLOCKED_CLIENT
 
         else:
             if status == "B":
