@@ -31,3 +31,4 @@ TEMPORARY_PASSWORD_ALREADY_SENT = {'code': 'I031', 'message': 'Temporary passwor
 INVALID_VALUE = {'code': 'E153', 'message': 'Invalid value to key'}
 MISSING_REQUIRED_FIELDS = {'code': 'E019', 'message': 'Missing required field'}
 CARD_CONTACT_NOT_FOUND = {'code': 'E245', 'message': 'Card contact data not found'}
+UNABLE_TO_CHANGE_PASSWORD = {'code': 'E246', 'message': 'Unable to change password'}

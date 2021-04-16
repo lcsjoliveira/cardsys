@@ -61,7 +61,9 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
                 return response
             elif response.get('descricao'):
                 message = response.get('descricao')
-                messages, data = ErrorMessage().cannot_change_expire_invoice_due_recent_changes(message=message)
+                messages, data = ErrorMessage().cannot_change_expire_invoice_due_recent_changes(
+                    message={"Message": message}
+                )
                 raise RecentlyChangedDueDate(
                     messages=messages,
                     data=data

@@ -272,7 +272,7 @@ class CardAction:
             LOGGER.critical(f'Unknown exception when trying to change expire invoice: {ex}')
 
             return response_generator.generate(
-                data=[],
+                data={},
                 message=[CRITICAL_ERROR],
                 status_code=500,
                 token=account_data.get('token')
