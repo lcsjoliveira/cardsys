@@ -26,7 +26,7 @@ class CardService:
         if not isinstance(tax_id, str) or not str.isdigit(tax_id):
             raise RetrieveCardFailedException
 
-        dmcard_connection = DMCardConnection(settings.DM_CARD_API_URL)
+        dmcard_connection = DMCardConnection(settings.DM_CARD_PROXY_API_URL)
         response = dmcard_connection.get_cards(tax_id=tax_id)
 
         return CardParser().cards_list(
@@ -52,7 +52,7 @@ class CardService:
             if (not card_id.isdigit()) or (len(card_id) != 4):
                 raise InvalidCardNumberException()
 
-            dmcard_connection = DMCardConnection(settings.DM_CARD_API_URL)
+            dmcard_connection = DMCardConnection(settings.DM_CARD_PROXY_API_URL)
             response = dmcard_connection.get_card_transactions(
                 tax_id=tax_id,
                 card_id=card_id,
@@ -88,7 +88,7 @@ class CardService:
 
         card_id = DMParser().card_id_to_dmcard(card_id=card_id)
 
-        return DMCardConnection(settings.DM_CARD_API_URL).update_card_password(
+        return DMCardConnection(settings.DM_CARD_PROXY_API_URL).update_card_password(
             payload=parsed_payload,
             card_id=card_id,
             tax_id=tax_id
@@ -101,7 +101,7 @@ class CardService:
 
         card_id = DMParser().card_id_to_dmcard(card_id=card_id)
 
-        dmcard_connection = DMCardConnection(settings.DM_CARD_API_URL)
+        dmcard_connection = DMCardConnection(settings.DM_CARD_PROXY_API_URL)
         response = dmcard_connection.update_card_invoice_expiration_date(
             card_id=card_id,
             expiration_day=expiration_day,
@@ -129,7 +129,7 @@ class CardService:
             payload=payload,
         )
         card_id = DMParser().card_id_to_dmcard(card_id=card_id)
-        dmcard_connection = DMCardConnection(settings.DM_CARD_API_URL)
+        dmcard_connection = DMCardConnection(settings.DM_CARD_PROXY_API_URL)
         response = dmcard_connection.temporary_password(
             payload=parsed_payload,
             card_id=card_id,

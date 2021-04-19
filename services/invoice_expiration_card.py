@@ -21,6 +21,6 @@ class InvoiceExpirationService:
         dm_card_parser = DMCardParser()
         card_id = dm_card_parser.card_id_to_dmcard(card_id)
 
-        dm_card_connection = DMCardConnection(host=settings.DM_CARD_API_URL)
+        dm_card_connection = DMCardConnection(host=settings.DM_CARD_PROXY_API_URL)
         invoice_expirations = dm_card_connection.get_invoice_expirations(card_id=card_id, tax_id=tax_id)
         return DMCardParser().invoice_expiration_day(invoice_expirations=invoice_expirations)

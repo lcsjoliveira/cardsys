@@ -13,7 +13,7 @@ class DmCardConnectionTest(unittest.TestCase):
     mocker = None
 
     def setUp(self):
-        self.mocker.patch.object(settings, "DM_CARD_API_URL", 'https://anyserver.com')
+        self.mocker.patch.object(settings, "DM_CARD_PROXY_API_URL", 'https://anyserver.com')
 
     @pytest.fixture(autouse=True)
     def __inject_fixture(self, mocker):
@@ -22,7 +22,7 @@ class DmCardConnectionTest(unittest.TestCase):
     def test_dmcard_connection_success_return_card_list(self):
         self.mocker.patch.object(DMCardConnection, 'get', return_value=CARD_LIST)
         tax_id = '00000000191'
-        dmcard_connection = DMCardConnection(host=settings.DM_CARD_API_URL)
+        dmcard_connection = DMCardConnection(host=settings.DM_CARD_PROXY_API_URL)
 
         cards = dmcard_connection.get_cards(
             tax_id=tax_id
@@ -36,7 +36,7 @@ class DmCardConnectionTest(unittest.TestCase):
     def test_dmcard_connection_fail_raise_exception(self):
         self.mocker.patch.object(DMCardConnection, 'get', side_effect=Exception)
         tax_id = '00000000191'
-        dmcard_connection = DMCardConnection(host=settings.DM_CARD_API_URL)
+        dmcard_connection = DMCardConnection(host=settings.DM_CARD_PROXY_API_URL)
 
         with pytest.raises(ServerException):
             dmcard_connection.get_cards(
@@ -53,7 +53,7 @@ class DmCardConnectionTest(unittest.TestCase):
         card_id = "compre OIBR3 e PETR4 apenas"
         tax_id = "00000000191"
 
-        dmcard_connection = DMCardConnection(host=settings.DM_CARD_API_URL)
+        dmcard_connection = DMCardConnection(host=settings.DM_CARD_PROXY_API_URL)
 
         updated = dmcard_connection.update_card_password(
             payload=fake_data,
@@ -73,7 +73,7 @@ class DmCardConnectionTest(unittest.TestCase):
         card_id = "compre na alta e venda na baixa"
         tax_id = "00000000191"
 
-        dmcard_connection = DMCardConnection(host=settings.DM_CARD_API_URL)
+        dmcard_connection = DMCardConnection(host=settings.DM_CARD_PROXY_API_URL)
 
         with pytest.raises(ServerException):
             dmcard_connection.update_card_password(

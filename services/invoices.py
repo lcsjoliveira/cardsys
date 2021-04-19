@@ -20,7 +20,7 @@ class InvoicesService:
         """
         LOGGER.debug('Getting invoices service')
         card_id = DMCardParser().card_id_to_dmcard(card_id=card_id)
-        dm_card_connection = DMCardConnection(host=settings.DM_CARD_API_URL)
+        dm_card_connection = DMCardConnection(host=settings.DM_CARD_PROXY_API_URL)
         cards = dm_card_connection.get_cards(tax_id=tax_id)
         if not self.is_tax_id_owner_of_card_invoice(cards=cards, card_id=card_id):
             LOGGER.debug(f'Card id {card_id} does not belong to {tax_id}')

@@ -17,6 +17,6 @@ class DMCardContactService:
                 - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
         """
         LOGGER.debug('Getting card contact service')
-        dm_card_connection = DMCardConnection(host=settings.DM_CARD_API_URL)
+        dm_card_connection = DMCardConnection(host=settings.DM_CARD_PROXY_API_URL)
         associated = dm_card_connection.get_card_contact(tax_id=tax_id)
         return DMCardContactParser().card_contact(associated=associated)
