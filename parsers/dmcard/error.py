@@ -1,0 +1,74 @@
+import logging
+import re
+
+from utils.system_messages import (
+    INVALID_PASSWORD_ONE_ATTEMPT,
+    INVALID_PASSWORD_TWO_ATTEMPTS,
+    CARD_BLOCKED_TOO_MANY_ATTEMPTS,
+    CANNOT_CHANGE_CARD_INVOICE_EXPIRATION,
+    UNABLE_TO_CHANGE_PASSWORD
+)
+
+LOGGER = logging.getLogger("sLogger")
+
+
+class ErrorMessage:
+
+    def change_password_invalid_password_two_attempts_left(self, message: dict) -> (dict, dict):
+        LOGGER.debug("Checking if the error is invalid password with two attempts left")
+        if message.get("Message"):
+            regex_1 = re.compile(r"Contra-senha inválida!<br/>2 tentativas restantes.")
+            regex_2 = re.compile(r"Senha atual inválida! 2 tentativas restantes.")
+            if re.match(regex_1, message.get("Message")) or re.match(regex_2, message.get("Message")):
+                LOGGER.debug("Invalid password, two attempts left")
+                return INVALID_PASSWORD_TWO_ATTEMPTS, {}
+
+        return None, None
+
+    def change_password_invalid_password_one_attempt_left(self, message: dict) -> (dict, dict):
+        LOGGER.debug("Checking if the error is invalid password with one attempt left")
+        if message.get("Message"):
+            regex_1 = re.compile(r"Contra-senha inválida!<br/>1 tentativa restante, a senha será bloqueada caso falhe!")
+            regex_2 = re.compile(r"Senha inválida! 1 tentativa restante, a senha será bloqueada caso falhe!")
+            if re.match(regex_1, message.get("Message")) or re.match(regex_2, message.get("Message")):
+                LOGGER.debug("Invalid password, one attempt left")
+                return INVALID_PASSWORD_ONE_ATTEMPT, {}
+
+        return None, None
+
+    def change_password_invalid_password_too_many_attempts(self, message: dict) -> (dict, dict):
+        LOGGER.debug("Checking if the error is invalid password with too many attempts")
+        if message.get("Message"):
+            regex = re.compile(
+                r"Senha bloqueada por excesso de tentativas de acesso erradas! Entre em contato com o SAC.")
+            if re.match(regex, message.get("Message")):
+                LOGGER.debug("Card blocked due to too many attempts")
+                return CARD_BLOCKED_TOO_MANY_ATTEMPTS, {}
+
+        return None, None
+
+    def unable_to_change_password(self, message: dict) -> (dict, dict):
+        LOGGER.debug("Checking if the error is unable to change password")
+        if message.get("Message"):
+            regex_1 = re.compile(r"Ação não permitida. Por favor entre em contato com o SAC.")
+            regex_2 = re.compile(r"Não permitido a alteração de Senha para conta bloqueada!")
+            if re.match(regex_1, message.get("Message")) or re.match(regex_2, message.get("Message")):
+                LOGGER.debug("Unable to change password")
+                return UNABLE_TO_CHANGE_PASSWORD, {}
+
+        return None, None
+
+    def cannot_change_expire_invoice_due_recent_changes(self, message: dict) -> (dict, dict):
+        LOGGER.debug('Checking if is error because recent changes was made in card invoice expire')
+        if message.get("Message"):
+            regex = re.compile(r'Seu vencimento já foi alterado recentemente. '
+                               r'Você poderá alterar novamente a partir do dia (\d{2}/\d{2}/\d{4})')
+            value_match = re.match(regex, message.get("Message"))
+            if value_match:
+                LOGGER.debug('Cannot change invoice expire date due to a recent change was made')
+                data = {
+                    'expiration_date': value_match.group(1),
+                }
+                return CANNOT_CHANGE_CARD_INVOICE_EXPIRATION, data
+
+            return None, None

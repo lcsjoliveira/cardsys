@@ -1,0 +1,225 @@
+DMCARD_TRANSACTIONS = [
+    {
+        "dataLancamento": "16/09/2020",
+        "descricao": "FATURA ANTERIOR",
+        "valor": 82.55,
+        "cartao": "",
+        "tipoLancamento": "D",
+        "codigoFatura": "58469061"
+    },
+    {
+        "dataLancamento": "20/08/2020",
+        "descricao": "COMPRA NO PARCELADO (2/2)",
+        "valor": 70.48,
+        "cartao": "7382",
+        "tipoLancamento": "D",
+        "codigoFatura": "58469061"
+    },
+    {
+        "dataLancamento": "02/09/2020",
+        "descricao": "PAGAMENTOS EFETUADOS",
+        "valor": 82.55,
+        "cartao": "7382",
+        "tipoLancamento": "C",
+        "codigoFatura": "58469061"
+    },
+    {
+        "dataLancamento": "02/09/2020",
+        "descricao": "COMPRA",
+        "valor": 44.01,
+        "cartao": "7382",
+        "tipoLancamento": "D",
+        "codigoFatura": "58469061"
+    },
+    {
+        "dataLancamento": "09/09/2020",
+        "descricao": "COMPRA",
+        "valor": 18.33,
+        "cartao": "7382",
+        "tipoLancamento": "D",
+        "codigoFatura": "58469061"
+    }
+]
+
+DMCARD_TRANSACTIONS_PARSED = [
+    {
+        "type": "d",
+        "description": "FATURA ANTERIOR",
+        "value": 82.55,
+        "invoice_code": "58469061",
+        "date": "16/09/2020",
+    },
+    {
+        "type": "d",
+        "description": "COMPRA NO PARCELADO (2/2)",
+        "value": 70.48,
+        "invoice_code": "58469061",
+        "date": "20/08/2020"
+    },
+    {
+        "type": "c",
+        "description": "PAGAMENTOS EFETUADOS",
+        "value": 82.55,
+        "invoice_code": "58469061",
+        "date": "02/09/2020"
+    },
+    {
+        "type": "d",
+        "description": "COMPRA",
+        "value": 44.01,
+        "invoice_code": "58469061",
+        "date": "02/09/2020"
+    },
+    {
+        "type": "d",
+        "description": "COMPRA",
+        "value": 18.33,
+        "invoice_code": "58469061",
+        "date": "09/09/2020"
+    }
+]
+
+DMCARD_INVOICES_RESPONSE = [
+    {
+        "lancamentos": [
+            {
+                "dataLancamento": "16/08/2020",
+                "descricao": "FATURA ANTERIOR",
+                "valor": 71.11,
+                "cartao": "",
+                "tipoLancamento": "D",
+                "codigoFatura": "57670687"
+            },
+            {
+                "dataLancamento": "20/08/2020",
+                "descricao": "COMPRA NO PARCELADO (1/2)",
+                "valor": 70.48,
+                "cartao": "7382",
+                "tipoLancamento": "D",
+                "codigoFatura": "57670687"
+            },
+            {
+                "dataLancamento": "20/08/2020",
+                "descricao": "PAGAMENTOS EFETUADOS",
+                "valor": 71.11,
+                "cartao": "7382",
+                "tipoLancamento": "C",
+                "codigoFatura": "57670687"
+            },
+            {
+                "dataLancamento": "01/09/2020",
+                "descricao": "ANUIDADE REDUZIDA (ECOFATURA)",
+                "valor": 8.90,
+                "cartao": "0000",
+                "tipoLancamento": "D",
+                "codigoFatura": "57670687"
+            },
+            {
+                "dataLancamento": "01/09/2020",
+                "descricao": "ENCARGOS DE ROTATIVO",
+                "valor": 1.66,
+                "cartao": "0000",
+                "tipoLancamento": "D",
+                "codigoFatura": "57670687"
+            },
+            {
+                "dataLancamento": "01/09/2020",
+                "descricao": "JUROS DE MORA",
+                "valor": 0.09,
+                "cartao": "0000",
+                "tipoLancamento": "D",
+                "codigoFatura": "57670687"
+            },
+            {
+                "dataLancamento": "01/09/2020",
+                "descricao": "MULTA DE MORA",
+                "valor": 1.42,
+                "cartao": "0000",
+                "tipoLancamento": "D",
+                "codigoFatura": "57670687"
+            }
+        ],
+        "totalLancamentos": 7,
+        "linhaDigitavel": "23792.37304 40012.192460 64000.852406 1 00000000000000",
+        "linkPagamento": "https://www.dmcardweb.com.br/siscred/Faturas/FaturaEmPDF.ashx?p"
+                         "=MTQ7MTszNjQwNjU2OzU3NjcwNjg3OzgzMzIwO1M7MTM7TjswNS8wNC8yMDIxIDAwOjAwOjAw",
+        "totalJaPago": 82.55,
+        "totalPagar": 82.55,
+        "minimoPagar": 24.76,
+        "totalVencer": 70.48,
+        "layoutTipo": 1,
+        "cod_Fatura": 57670687,
+        "vencimento": "2020-09-16T00:00:00",
+        "fechado": "S"
+    },
+    None,
+    None,
+    None
+]
+
+DMCARD_INVOICES_RESPONSE_PARSED = [
+    {
+        "total": 82.55,
+        "paid": 82.55,
+        "minimum": 24.76,
+        "amount_due": 70.48,
+        "status": "paid",
+        "digitable": "23792373044001219246064000852406100000000000000",
+        "due_date": "16/09/2020",
+        "closing_invoice_date": "01/09/2020",
+        "invoice_code": "57670687",
+        "pdf_url": "https://www.dmcardweb.com.br/siscred/Faturas/FaturaEmPDF.ashx?p"
+                   "=MTQ7MTszNjQwNjU2OzU3NjcwNjg3OzgzMzIwO1M7MTM7TjswNS8wNC8yMDIxIDAwOjAwOjAw",
+        "transactions": [
+            {
+                "type": "d",
+                "description": "FATURA ANTERIOR",
+                "value": 71.11,
+                "invoice_code": "57670687",
+                "date": "16/08/2020"
+            },
+            {
+                "type": "d",
+                "description": "COMPRA NO PARCELADO (1/2)",
+                "value": 70.48,
+                "invoice_code": "57670687",
+                "date": "20/08/2020"
+            },
+            {
+                "type": "c",
+                "description": "PAGAMENTOS EFETUADOS",
+                "value": 71.11,
+                "invoice_code": "57670687",
+                "date": "20/08/2020"
+            },
+            {
+                "type": "d",
+                "description": "ANUIDADE REDUZIDA (ECOFATURA)",
+                "value": 8.90,
+                "invoice_code": "57670687",
+                "date": "01/09/2020"
+            },
+            {
+                "type": "d",
+                "description": "ENCARGOS DE ROTATIVO",
+                "value": 1.66,
+                "invoice_code": "57670687",
+                "date": "01/09/2020"
+            },
+            {
+                "type": "d",
+                "description": "JUROS DE MORA",
+                "value": 0.09,
+                "invoice_code": "57670687",
+                "date": "01/09/2020"
+            },
+            {
+                "type": "d",
+                "description": "MULTA DE MORA",
+                "value": 1.42,
+                "invoice_code": "57670687",
+                "date": "01/09/2020"
+            }
+        ]
+    }
+]

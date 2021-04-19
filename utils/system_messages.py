@@ -1,6 +1,34 @@
 CRITICAL_ERROR = {"code": "C000", "message": "Unknown error"}
+SERVICE_UNAVAILABLE = {"code": "C002", "message": "Service unavailable"}
 PROBLEM_RETRIEVING_CARDS = {"code": "E077", "message": "Not possible retrieve customer's cards"}
 PROBLEM_RETRIEVING_CARD_TRANSACTIONS = {"code": "E115",
                                         "message": "Não foi possivel obter a fatura, tente novamente mais tarde"}
 INVALID_DATE_FORMAT = {'code': 'E031', 'message': "Invalid date format"}
 INVALID_CARD_NUMBER = {'code': 'E149', 'message': "Card must be a 4 digit number"}
+BLOCK_CARD = {'code': 'I026', 'message': 'Card successfully blocked'}
+UNBLOCK_CARD = {'code': 'I027', 'message': 'Card successfully unblocked'}
+CARD_NOT_FOUND = {'code': 'E235', 'message': 'Card not found'}
+CVC_CARD = {'code': 'I028', 'message': 'CVC successfully obtained'}
+PASSWORD_CARD_UPDATED = {'code': 'I029', 'message': 'Password updated successfully'}
+CANNOT_CHANGE_CARD_INVOICE_EXPIRATION = {
+    'code': 'E238',
+    'message': "Error on update invoice expiration: a recent change was made. "
+               "You will be able to change again from {expiration_date}"
+}
+COMUNICATION_ERROR = {
+    "code": "E066",
+    "message": "Error communicating to our server"
+}
+PERIOD_NOT_ALLOWED = {
+    "code": "E242",
+    "message": "Do not allow changing the expiration date between 00:00 and 06:00 due to the cutting process"
+}
+INVALID_PASSWORD_TWO_ATTEMPTS = {'code': 'E128', 'message': 'Invalid password, two attempts left'}
+INVALID_PASSWORD_ONE_ATTEMPT = {'code': 'E129', 'message': 'Invalid password, one attempt left'}
+CARD_BLOCKED_TOO_MANY_ATTEMPTS = {'code': 'E215', 'message': 'Card blocked due to too many invalid access attempts'}
+TEMPORARY_PASSWORD_SUCCESSFULLY_SENT = {'code': 'I030', 'message': 'Temporary password successfully sent'}
+TEMPORARY_PASSWORD_ALREADY_SENT = {'code': 'I031', 'message': 'Temporary password already sent'}
+INVALID_VALUE = {'code': 'E153', 'message': 'Invalid value to key'}
+MISSING_REQUIRED_FIELDS = {'code': 'E019', 'message': 'Missing required field'}
+CARD_CONTACT_NOT_FOUND = {'code': 'E245', 'message': 'Card contact data not found'}
+UNABLE_TO_CHANGE_PASSWORD = {'code': 'E246', 'message': 'Unable to change password'}

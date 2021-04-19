@@ -4,3 +4,7 @@ class RetrieveCardFailedException(Exception):
 
 class InvalidCardNumberException(Exception):
     """Raised when payload has a invalid card number"""
+
+
+class InvalidCardStatusException(Exception):
+    """Raised when parse card failed"""

@@ -1,6 +1,7 @@
 """Module to keep server routes"""
 from starlette.routing import Route
 
+from actions.block_unblock_card_action import BlockUnblockCardAction
 from actions.card_action import CardAction
 
 BASE_PATH = '/cards/v1'
@@ -23,13 +24,48 @@ class Router:
                 methods=['GET']
             ),
             Route(
-                f'{BASE_PATH}/card/' + '{card_id}' + '/transactions',
-                CardAction().get_card_transactions,
+                f'{BASE_PATH}/card/' + '{card_id}' + '/invoices',
+                CardAction().get_card_invoices,
                 methods=['GET']
             ),
             Route(
-                f'{BASE_PATH}/card_invoice_month_year',
-                CardAction().month_year_to_card_invoice,
+                f'{BASE_PATH}/card/' + '{card_id}' + '/block',
+                BlockUnblockCardAction().block_card,
+                methods=['POST']
+            ),
+            Route(
+                f'{BASE_PATH}/card/' + '{card_id}' + '/unblock',
+                BlockUnblockCardAction().unblock_card,
+                methods=['POST']
+            ),
+            Route(
+                f'{BASE_PATH}/card/' + '{card_id}' + '/cvc',
+                CardAction().get_cvc,
+                methods=['GET']
+            ),
+            Route(
+                f'{BASE_PATH}/card/' + '{card_id}' + '/invoice_expiration',
+                CardAction().get_invoice_expirations,
+                methods=['GET']
+            ),
+            Route(
+                f"{BASE_PATH}/cards/{{card_id}}/change_password",
+                CardAction().change_card_password,
+                methods=['POST']
+            ),
+            Route(
+                f'{BASE_PATH}/card/' + '{card_id}' + '/invoice_expiration',
+                CardAction().change_card_invoice_expire_day,
+                methods=['PATCH']
+            ),
+            Route(
+                f'{BASE_PATH}/card/{{card_id}}/temporary_password',
+                CardAction().temporary_password,
+                methods=['POST']
+            ),
+            Route(
+                f'{BASE_PATH}/card_contact',
+                CardAction().get_card_contact,
                 methods=['GET']
             )
         ]
