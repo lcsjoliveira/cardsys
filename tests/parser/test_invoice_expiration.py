@@ -57,8 +57,10 @@ class DMCardParserTest(unittest.TestCase):
         assert result is True
 
     def test_cannot_change_expire_invoice_due_recent_changes(self):
-        message = 'Seu vencimento já foi alterado recentemente. ' \
-                  'Você poderá alterar novamente a partir do dia 25/09/2021'
+        message = {
+            "Message": 'Seu vencimento já foi alterado recentemente. Você poderá alterar novamente a partir do dia '
+                       '25/09/2021 '
+        }
         messages, data = ErrorMessage().cannot_change_expire_invoice_due_recent_changes(
             message=message
         )
