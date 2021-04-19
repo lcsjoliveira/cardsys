@@ -55,7 +55,7 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
 
             response = self.put(
                 url=url,
-                data=data
+                json=data
             )
             if isinstance(response, dict) and not response.get('descricao'):
                 return response
