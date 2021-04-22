@@ -136,3 +136,17 @@ class CardService:
             tax_id=tax_id
         )
         return CardParser().message_card_temporary_password(response=response)
+
+    def increase_limit(self, card_id: str, tax_id: str) -> dict:
+        """
+            Exceptions:
+                - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
+                - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
+        """
+        card_id = DMParser().card_id_to_dmcard(card_id=card_id)
+        dmcard_connection = DMCardConnection(settings.DM_CARD_PROXY_API_URL)
+        response = dmcard_connection.increase_limit(
+            card_id=card_id,
+            tax_id=tax_id
+        )
+        return CardParser().increase_limit(response=response)

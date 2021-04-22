@@ -67,5 +67,10 @@ class Router:
                 f'{BASE_PATH}/card_contact',
                 CardAction().get_card_contact,
                 methods=['GET']
+            ),
+            Route(
+                f'{BASE_PATH}/card/{{card_id}}/increase_limit',
+                CardAction().increase_limit,
+                methods=['POST']
             )
         ]

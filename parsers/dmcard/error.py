@@ -1,12 +1,15 @@
 import logging
 import re
+from datetime import datetime
 
 from utils.system_messages import (
     INVALID_PASSWORD_ONE_ATTEMPT,
     INVALID_PASSWORD_TWO_ATTEMPTS,
     CARD_BLOCKED_TOO_MANY_ATTEMPTS,
     CANNOT_CHANGE_CARD_INVOICE_EXPIRATION,
-    UNABLE_TO_CHANGE_PASSWORD
+    UNABLE_TO_CHANGE_PASSWORD,
+    UNABLE_TO_INCREASE_LIMIT_RECENT_REQUEST,
+    UNABLE_TO_INCREASE_LIMIT_RECENT_CREATED_CARD
 )
 
 LOGGER = logging.getLogger("sLogger")
@@ -72,3 +75,43 @@ class ErrorMessage:
                 return CANNOT_CHANGE_CARD_INVOICE_EXPIRATION, data
 
             return None, None
+
+    def unable_to_increase_limit_recent_request(self, message: dict) -> (dict, dict):
+        LOGGER.debug('Checking if is error because increase limit now due to recent request')
+        if message.get("ResultDescription"):
+            regex = re.compile(r'Fizemos uma alteração no seu limite há pouco tempo. Pedimos que espere um pouco para '
+                               r'fazer uma nova solicitação. Você poderá solicitar novamente a partir do dia (\d{'
+                               r'2}/\d{2}/\d{4}). Dica: Pagar suas faturas sempre em dia melhora suas chances de '
+                               r'aumentar seu limite')
+            value_match = re.match(regex, message.get("ResultDescription"))
+            if value_match:
+                LOGGER.debug('Cannot increase limit now due to recent request')
+                today = datetime.now().date()
+                enable_day = datetime.strptime(value_match.group(1), '%d/%m/%Y').date()
+                days = (enable_day - today).days
+                data = {
+                    'days': days
+                }
+                return UNABLE_TO_INCREASE_LIMIT_RECENT_REQUEST, data
+
+            return None, None
+
+    def unable_to_increase_limit_recent_created_card(self, message: dict) -> (dict, dict):
+        LOGGER.debug('Checking if is error because increase limit now due to recently created card')
+        if message.get("ResultDescription"):
+            regex = re.compile(r'Você fez seu cartão recentemente. Pedimos para que espere um pouco para solicitar '
+                               r'um aumento de limite. Você poderá solicitar a partir do dia (\d{2}/\d{2}/\d{4}). '
+                               r'Dica: Pagar suas faturas sempre em dia melhora suas chances de aumentar seu limite')
+            value_match = re.match(regex, message.get("ResultDescription"))
+            if value_match:
+                LOGGER.debug('Cannot increase limit now due to recently created card')
+                today = datetime.now().date()
+                enable_day = datetime.strptime(value_match.group(1), '%d/%m/%Y').date()
+                days = (enable_day - today).days
+                data = {
+                    'days': days
+                }
+                return UNABLE_TO_INCREASE_LIMIT_RECENT_CREATED_CARD, data
+
+            return None, None
+

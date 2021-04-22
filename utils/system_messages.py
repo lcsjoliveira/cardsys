@@ -32,3 +32,12 @@ INVALID_VALUE = {'code': 'E153', 'message': 'Invalid value to key'}
 MISSING_REQUIRED_FIELDS = {'code': 'E019', 'message': 'Missing required field'}
 CARD_CONTACT_NOT_FOUND = {'code': 'E245', 'message': 'Card contact data not found'}
 UNABLE_TO_CHANGE_PASSWORD = {'code': 'E246', 'message': 'Unable to change password'}
+INCREASE_LIMIT = {'code': 'I???', 'message': 'Limit increased by {value}'}
+UNABLE_TO_INCREASE_LIMIT_RECENT_REQUEST = {
+    'code': 'E???',
+    'message': 'Unable to increase limit now due to recent request, wait {days} days before attempting again'
+}
+UNABLE_TO_INCREASE_LIMIT_RECENT_CREATED_CARD = {
+    'code': 'E???',
+    'message': 'Unable to increase limit now due to recently created card, wait {days} days before attempting again'
+}
