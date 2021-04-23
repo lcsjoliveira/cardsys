@@ -146,6 +146,24 @@ CARD_LIST_CLIENT_J = [
     }
 ]
 
+CARD_LIST_CLIENT_C = [
+    {
+        "id": "445324:4533765",
+        "card": "1233 **** **** 5566",
+        "created_at": "2021-02-10T15:01:25.939Z",
+        "better_shop_day": 25,
+        "total_limit": 8000,
+        "used_limit": 3003,
+        "company_id": 525,
+        "company_name": "DMCARD MASTERCARD",
+        "status": "L",
+        "client_status": "C",
+        "client_status_reason": 100,
+        "is_provisional": False,
+        "expiration_date": "1227"
+    }
+]
+
 CARD_LIST_CLIENT_U = [
     {
         "id": "2550567:4533765",
