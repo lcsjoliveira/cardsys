@@ -41,3 +41,20 @@ UNABLE_TO_INCREASE_LIMIT_RECENT_CREATED_CARD = {
     'code': 'E???',
     'message': 'Unable to increase limit now due to recently created card, wait {days} days before attempting again'
 }
+UNABLE_TO_INCREASE_LIMIT_USER_ONLY_PAID = {
+    'code': 'E???',
+    'message': 'Unable to increase limit now, user only paid {invoices_paid} of 4 invoices required to to increase '
+               'limit'
+}
+UNABLE_TO_INCREASE_LIMIT_NINETY_DAYS = {
+    'code': 'E???',
+    'message': 'Unable to increase limit now, wait {days} days before attempting again'
+}
+UNABLE_TO_INCREASE_LIMIT_PERIOD_NOT_ALLOWED = {
+    'code': 'E???',
+    'message': 'Period not allowed, must be between {start_time} and {end_time}'
+}
+UNABLE_TO_INCREASE_REACHED_MAXIMUM = {
+    'code': 'E???',
+    'message': 'Unable to increase limit now, reached the maximum available limit'
+}

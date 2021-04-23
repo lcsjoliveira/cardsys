@@ -149,6 +149,5 @@ class CardParserTest(unittest.TestCase):  # pylint: disable=R0904
             'ResultDescription': 'Parabéns! O aumento de limite do seu cartão foi aprovado e você recebeu um acréscimo'
                                  ' de R$200,00 para realizar suas compras. \nAproveite!'
         }
-        card_parser = CardParser()
-        result = card_parser.increase_limit(response=response)
+        result = CardParser().increase_limit(response=response)
         assert result == {'value': 200.0}
