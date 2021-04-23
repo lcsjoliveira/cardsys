@@ -1,4 +1,4 @@
-from utils.system_messages import PERIOD_NOT_ALLOWED
+from utils.system_messages import PERIOD_NOT_ALLOWED, UNABLE_TO_INCREASE_LIMIT_PERIOD_NOT_ALLOWED
 
 
 class RetrieveCardFailedException(Exception):
@@ -26,3 +26,14 @@ class RecentlyChangedDueDate(Exception):
     def __init__(self, messages, data):
         self.messages = messages
         self.data = data
+
+
+class IncreasePeriodNotAllowed(Exception):
+    """ Raised when time is not allowed to increase limit """
+
+    def __init__(self):
+        self.message = UNABLE_TO_INCREASE_LIMIT_PERIOD_NOT_ALLOWED
+        self.data = {
+            'start_time': '06:00',
+            'end_time': '23:00'
+        }

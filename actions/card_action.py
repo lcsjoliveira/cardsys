@@ -15,7 +15,7 @@ from utilslib.exceptions.validations import (
 )
 
 from exceptions.card import RetrieveCardFailedException
-from exceptions.dmcard import RecentlyChangedDueDate
+from exceptions.dmcard import RecentlyChangedDueDate, IncreasePeriodNotAllowed
 from exceptions.invoice import CardDoesNotBelongToClient
 from parsers.dmcard.dmcard import DMCardParser
 from services.card_service import (
@@ -460,6 +460,15 @@ class CardAction:
             return response_generator.generate(
                 data=data,
                 message=[message],
+                status_code=422,
+                token=account_data.get('token')
+            )
+
+        except IncreasePeriodNotAllowed as exception:
+            LOGGER.debug('Period not allowed, not increase limit')
+            return response_generator.generate(
+                data=exception.data,
+                message=[exception.message],
                 status_code=422,
                 token=account_data.get('token')
             )

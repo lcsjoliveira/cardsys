@@ -54,7 +54,7 @@ UNABLE_TO_INCREASE_LIMIT_PERIOD_NOT_ALLOWED = {
     'code': 'E???',
     'message': 'Period not allowed, must be between {start_time} and {end_time}'
 }
-UNABLE_TO_INCREASE_REACHED_MAXIMUM = {
+UNABLE_TO_INCREASE_LIMIT_REACHED_MAXIMUM = {
     'code': 'E???',
     'message': 'Unable to increase limit now, reached the maximum available limit'
 }

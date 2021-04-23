@@ -4,7 +4,12 @@ from datetime import time, datetime, timedelta
 
 import settings
 from connections.dmcard import DMCardConnection
-from exceptions.dmcard import RetrieveCardFailedException, InvalidCardNumberException, ChangePeriodNotAllowed
+from exceptions.dmcard import (
+    RetrieveCardFailedException,
+    InvalidCardNumberException,
+    ChangePeriodNotAllowed,
+    IncreasePeriodNotAllowed
+)
 from parsers.card import CardParser
 from parsers.dmcard.dmcard import DMCardParser
 from parsers.dm_parser import DMCardParser as DMParser
@@ -143,6 +148,9 @@ class CardService:
                 - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
                 - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
         """
+        if not self.is_enable_to_increase_limit(check_time=datetime.now().time()):
+            LOGGER.debug('Not allowed time to increase limit')
+            raise IncreasePeriodNotAllowed()
         card_id = DMParser().card_id_to_dmcard(card_id=card_id)
         dmcard_connection = DMCardConnection(settings.DM_CARD_PROXY_API_URL)
         response = dmcard_connection.increase_limit(
@@ -150,3 +158,6 @@ class CardService:
             tax_id=tax_id
         )
         return CardParser().increase_limit(response=response)
+
+    def is_enable_to_increase_limit(self, check_time, start_time=time(6, 0), end_time=time(23, 0)) -> bool:
+        return start_time <= check_time <= end_time

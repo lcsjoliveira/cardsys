@@ -12,7 +12,7 @@ from utils.system_messages import (
     UNABLE_TO_INCREASE_LIMIT_RECENT_CREATED_CARD,
     UNABLE_TO_INCREASE_LIMIT_USER_ONLY_PAID,
     UNABLE_TO_INCREASE_LIMIT_NINETY_DAYS,
-    UNABLE_TO_INCREASE_REACHED_MAXIMUM
+    UNABLE_TO_INCREASE_LIMIT_REACHED_MAXIMUM
 )
 
 LOGGER = logging.getLogger("sLogger")
@@ -176,6 +176,6 @@ class ErrorMessage:
             value_match = re.match(regex, message.get('ResultDescription'))
             if value_match:
                 LOGGER.debug('Cannot increase limit now, reached the maximum available limit')
-                return UNABLE_TO_INCREASE_REACHED_MAXIMUM, {}
+                return UNABLE_TO_INCREASE_LIMIT_REACHED_MAXIMUM, {}
 
         return None, None
