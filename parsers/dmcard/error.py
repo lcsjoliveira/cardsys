@@ -76,7 +76,7 @@ class ErrorMessage:
 
             return None, None
 
-    def unable_to_increase_limit_recent_request(self, message: dict) -> (dict, dict):
+    def unable_to_increase_limit_recent_request(self, message: dict, today=datetime.now().date()) -> (dict, dict):
         LOGGER.debug('Checking if is error because increase limit now due to recent request')
         if message.get("ResultDescription"):
             regex = re.compile(r'Fizemos uma alteração no seu limite há pouco tempo. Pedimos que espere um pouco para '
@@ -86,7 +86,6 @@ class ErrorMessage:
             value_match = re.match(regex, message.get("ResultDescription"))
             if value_match:
                 LOGGER.debug('Cannot increase limit now due to recent request')
-                today = datetime.now().date()
                 enable_day = datetime.strptime(value_match.group(1), '%d/%m/%Y').date()
                 days = (enable_day - today).days
                 data = {
@@ -96,7 +95,7 @@ class ErrorMessage:
 
             return None, None
 
-    def unable_to_increase_limit_recent_created_card(self, message: dict) -> (dict, dict):
+    def unable_to_increase_limit_recent_created_card(self, message: dict, today=datetime.now().date()) -> (dict, dict):
         LOGGER.debug('Checking if is error because increase limit now due to recently created card')
         if message.get("ResultDescription"):
             regex = re.compile(r'Você fez seu cartão recentemente. Pedimos para que espere um pouco para solicitar '
@@ -105,7 +104,6 @@ class ErrorMessage:
             value_match = re.match(regex, message.get("ResultDescription"))
             if value_match:
                 LOGGER.debug('Cannot increase limit now due to recently created card')
-                today = datetime.now().date()
                 enable_day = datetime.strptime(value_match.group(1), '%d/%m/%Y').date()
                 days = (enable_day - today).days
                 data = {
@@ -114,4 +112,3 @@ class ErrorMessage:
                 return UNABLE_TO_INCREASE_LIMIT_RECENT_CREATED_CARD, data
 
             return None, None
-
