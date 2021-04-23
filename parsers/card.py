@@ -15,10 +15,14 @@ ACTIVE = "active"
 LEGAL_CARD_STATUS = 'legal'
 AUDITION_CARD_STATUS = 'audit'
 BLOCKED_CLIENT = 'blocked_client'
+CANCELED_CARD_STATUS = 'canceled'
+
+CARD_STATUS_TO_HIDE = [CANCELED_CARD_STATUS]
 
 JUDICIAL_CLIENT_STATUS = 'J'
 BLOCKED_CLIENT_STATUS = 'Q'
 AUDITION_CLIENT_STATUS = 'U'
+CANCELED_CLIENT_STATUS = 'C'
 
 LOGGER = logging.getLogger('sLogger')
 
@@ -31,7 +35,10 @@ class CardParser:
         for card in card_list:
             try:
                 card_parsed = self.__card_from_dmcard_to_response(card)
-                cards_parsed.append(card_parsed)
+                if card_parsed.get('status') in CARD_STATUS_TO_HIDE:
+                    LOGGER.debug(f"Card status is {card_parsed.get('status')}, omitting it from list")
+                else:
+                    cards_parsed.append(card_parsed)
             except InvalidCardStatusException:
                 LOGGER.debug("Card discarded")
 
@@ -111,6 +118,10 @@ class CardParser:
         elif client_status == AUDITION_CLIENT_STATUS:
             LOGGER.info('Client with audition restriction')
             parsed_status = AUDITION_CARD_STATUS
+
+        elif client_status == CANCELED_CLIENT_STATUS:
+            LOGGER.info('Client is canceled')
+            parsed_status = CANCELED_CARD_STATUS
 
         elif client_status == BLOCKED_CLIENT_STATUS:
             LOGGER.info('Client blocked')
