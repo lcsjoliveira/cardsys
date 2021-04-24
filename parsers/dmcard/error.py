@@ -18,7 +18,7 @@ from utils.system_messages import (
 LOGGER = logging.getLogger("sLogger")
 
 
-class ErrorMessage:
+class ErrorMessage:  # pylint: disable=R0904
 
     def change_password_invalid_password_two_attempts_left(self, message: dict) -> (dict, dict):
         LOGGER.debug("Checking if the error is invalid password with two attempts left")
