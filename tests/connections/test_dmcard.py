@@ -1,15 +1,16 @@
-import unittest
-
 import pytest
-from utilslib.exceptions.server import ServerException
+import unittest
+from utilslib.exceptions.server import (
+    ServerException,
+    RequestError
+)
 
+import settings
 from connections.dmcard import DMCardConnection
 from tests.fixtures.card_service_fixture import CARD_LIST
-import settings
 
 
 class DmCardConnectionTest(unittest.TestCase):
-
     mocker = None
 
     def setUp(self):
@@ -78,6 +79,20 @@ class DmCardConnectionTest(unittest.TestCase):
         with pytest.raises(ServerException):
             dmcard_connection.update_card_password(
                 payload=fake_data,
+                card_id=card_id,
+                tax_id=tax_id
+            )
+
+    def test_get_invoices_failure_invoke_exception_to_empty_response(self):
+        self.mocker.patch.object(DMCardConnection, 'get', return_value=[])
+
+        card_id = "O Biden ta taxando renda variável bicho"
+        tax_id = "00000000191"
+
+        dmcard_connection = DMCardConnection(host=settings.DM_CARD_PROXY_API_URL)
+
+        with pytest.raises(RequestError):
+            dmcard_connection.get_invoices(
                 card_id=card_id,
                 tax_id=tax_id
             )
