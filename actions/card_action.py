@@ -1,9 +1,7 @@
 """Module to handler requests to card actions"""
 import logging
 import traceback
-
 from authlib.authlib import require_authentication
-from services.dmcard_contact import DMCardContactService
 from utilslib import response_generator
 from utilslib.exceptions.server import (
     RequestError,
@@ -24,6 +22,7 @@ from services.card_service import (
     ChangePeriodNotAllowed
 )
 from services.cvc_card import CVCCardService
+from services.dmcard_contact import DMCardContactService
 from services.invoice_expiration_card import InvoiceExpirationService
 from services.invoices import InvoicesService
 from utils.system_messages import (

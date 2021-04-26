@@ -272,7 +272,8 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
             response = self.get(
                 url=f'{self.host}/associados/{tax_id}/cartoes/{card_id}/ultimasfaturas',
             )
-            if response[0].get('vencimento') or response[0].get('lancamentos'):
+
+            if response and (response[0].get('vencimento') or response[0].get('lancamentos')):
                 LOGGER.debug('Invoices at DMCard Api proxy successfully')
                 return response
             LOGGER.error('Unexpected response from DMCard Api proxy invoices')
@@ -286,7 +287,7 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
             raise error
 
         except Exception as error:
-            LOGGER.critical("Unkown error on DMCard Api proxy invoices endpoint")
+            LOGGER.critical("Unknown error on DMCard Api proxy invoices endpoint")
             raise ServerException from error
 
     def temporary_password(self, payload: dict, card_id: str, tax_id: str) -> bool:
