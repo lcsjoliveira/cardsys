@@ -25,7 +25,7 @@ PERIOD_NOT_ALLOWED = {
 }
 INVALID_PASSWORD_TWO_ATTEMPTS = {'code': 'E128', 'message': 'Invalid password, two attempts left'}
 INVALID_PASSWORD_ONE_ATTEMPT = {'code': 'E129', 'message': 'Invalid password, one attempt left'}
-CARD_BLOCKED_TOO_MANY_ATTEMPTS = {'code': 'E215', 'message': 'Card blocked due to too many invalid access attempts'}
+CARD_BLOCKED_TOO_MANY_ATTEMPTS = {'code': 'E254', 'message': 'Card blocked due to too many invalid access attempts'}
 TEMPORARY_PASSWORD_SUCCESSFULLY_SENT = {'code': 'I030', 'message': 'Temporary password successfully sent'}
 TEMPORARY_PASSWORD_ALREADY_SENT = {'code': 'I031', 'message': 'Temporary password already sent'}
 INVALID_VALUE = {'code': 'E153', 'message': 'Invalid value to key'}
