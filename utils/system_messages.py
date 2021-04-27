@@ -32,3 +32,29 @@ INVALID_VALUE = {'code': 'E153', 'message': 'Invalid value to key'}
 MISSING_REQUIRED_FIELDS = {'code': 'E019', 'message': 'Missing required field'}
 CARD_CONTACT_NOT_FOUND = {'code': 'E245', 'message': 'Card contact data not found'}
 UNABLE_TO_CHANGE_PASSWORD = {'code': 'E246', 'message': 'Unable to change password'}
+INCREASE_LIMIT = {'code': 'I032', 'message': 'Limit increased by {value}'}
+UNABLE_TO_INCREASE_LIMIT_RECENT_REQUEST = {
+    'code': 'E248',
+    'message': 'Unable to increase limit now due to recent request, wait {days} days before attempting again'
+}
+UNABLE_TO_INCREASE_LIMIT_RECENT_CREATED_CARD = {
+    'code': 'E249',
+    'message': 'Unable to increase limit now due to recently created card, wait {days} days before attempting again'
+}
+UNABLE_TO_INCREASE_LIMIT_USER_ONLY_PAID = {
+    'code': 'E250',
+    'message': 'Unable to increase limit now, user only paid {invoices_paid} of 4 invoices required to to increase '
+               'limit'
+}
+UNABLE_TO_INCREASE_LIMIT_NINETY_DAYS = {
+    'code': 'E251',
+    'message': 'Unable to increase limit now, wait {days} days before attempting again'
+}
+UNABLE_TO_INCREASE_LIMIT_PERIOD_NOT_ALLOWED = {
+    'code': 'E252',
+    'message': 'Period not allowed, must be between {start_time} and {end_time}'
+}
+UNABLE_TO_INCREASE_LIMIT_REACHED_MAXIMUM = {
+    'code': 'E253',
+    'message': 'Unable to increase limit now, reached the maximum available limit'
+}

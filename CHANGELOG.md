@@ -15,6 +15,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Fixed
 - Fix Content-Type error [Ramiro Alvaro](https://github.com/ramiroalvaro)
 
+## Release [0.13.0] - 2021-04-26
+### Added
+- Added increase limit endpoint [Ramiro Alvaro](https://github.com/ramiroalvaro)
+
 ## Release [0.12.1] - 2021-04-16
 ### Fixed
 - Fix error messages [Ramiro Alvaro](https://github.com/ramiroalvaro)

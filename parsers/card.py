@@ -1,4 +1,5 @@
 import logging
+import re
 from datetime import datetime, timedelta
 from dateutil.relativedelta import relativedelta
 
@@ -169,3 +170,8 @@ class CardParser:
         if not response:
             return TEMPORARY_PASSWORD_ALREADY_SENT
         return TEMPORARY_PASSWORD_SUCCESSFULLY_SENT
+
+    def increase_limit(self, response: dict) -> dict:
+        message = response.get('ResultDescription')
+        value = re.findall(r'\d+', message)
+        return {'value': float('.'.join(value))}

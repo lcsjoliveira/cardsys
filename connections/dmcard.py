@@ -12,6 +12,7 @@ from parsers.dmcard.error import ErrorMessage
 LOGGER = logging.getLogger('sLogger')
 SUCCESSFULLY = 'Caso não receba a contra-senha em até 10 minutos, entre em contato com o nosso SAC pelo chat.'
 ALREADY = 'A contra-senha já foi enviada. \nCaso não tenha recebido, entre em contato com o 0800 702 5004'
+RESULT_DESCRIPTION_START = 'Parabéns! O aumento de limite do seu cartão foi aprovado e você recebeu um acréscimo de R$'
 
 
 class DMCardConnection(Requests):  # pylint: disable=R0904
@@ -317,4 +318,31 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
 
         except Exception as error:
             LOGGER.critical("Unkown error on DMCard temporary password endpoint")
+            raise ServerException from error
+
+    def increase_limit(self, card_id: str, tax_id: str) -> dict:
+        """
+        Exceptions:
+            - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
+            - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
+        """
+        try:
+            LOGGER.debug('Card increase limit')
+            response = self.put(
+                url=f'{self.host}/associados/{tax_id}/cartoes/{card_id}/aumentarlimite',
+            )
+            if response.get('ResultStatus') and response.get('ResultDescription').startswith(RESULT_DESCRIPTION_START):
+                return response
+            LOGGER.debug('Unexpected response from DMCard Api proxy increase limit')
+            raise RequestError(code=200, body=response)
+
+        except RequestError as error:
+            raise error
+
+        except ServerException as error:
+            LOGGER.debug("DMCard card increase limit endpoint is off")
+            raise error
+
+        except Exception as error:
+            LOGGER.critical("Unkown error on DMCard card increase limit endpoint")
             raise ServerException from error

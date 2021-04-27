@@ -1,18 +1,24 @@
 import logging
 import re
+from datetime import datetime
 
 from utils.system_messages import (
     INVALID_PASSWORD_ONE_ATTEMPT,
     INVALID_PASSWORD_TWO_ATTEMPTS,
     CARD_BLOCKED_TOO_MANY_ATTEMPTS,
     CANNOT_CHANGE_CARD_INVOICE_EXPIRATION,
-    UNABLE_TO_CHANGE_PASSWORD
+    UNABLE_TO_CHANGE_PASSWORD,
+    UNABLE_TO_INCREASE_LIMIT_RECENT_REQUEST,
+    UNABLE_TO_INCREASE_LIMIT_RECENT_CREATED_CARD,
+    UNABLE_TO_INCREASE_LIMIT_USER_ONLY_PAID,
+    UNABLE_TO_INCREASE_LIMIT_NINETY_DAYS,
+    UNABLE_TO_INCREASE_LIMIT_REACHED_MAXIMUM
 )
 
 LOGGER = logging.getLogger("sLogger")
 
 
-class ErrorMessage:
+class ErrorMessage:  # pylint: disable=R0904
 
     def change_password_invalid_password_two_attempts_left(self, message: dict) -> (dict, dict):
         LOGGER.debug("Checking if the error is invalid password with two attempts left")
@@ -71,4 +77,105 @@ class ErrorMessage:
                 }
                 return CANNOT_CHANGE_CARD_INVOICE_EXPIRATION, data
 
-            return None, None
+        return None, None
+
+    def unable_to_increase_limit_recent_request(self, message: dict) -> (dict, dict):
+        LOGGER.debug('Checking if is error because increase limit now due to recent request')
+        if message.get('ResultDescription'):
+            regex = re.compile(r'Fizemos uma alteração no seu limite há pouco tempo. Pedimos que espere um pouco para '
+                               r'fazer uma nova solicitação. Você poderá solicitar novamente a partir do dia (\d{'
+                               r'2}/\d{2}/\d{4}). Dica: Pagar suas faturas sempre em dia melhora suas chances de '
+                               r'aumentar seu limite')
+            value_match = re.match(regex, message.get('ResultDescription'))
+            if value_match:
+                LOGGER.debug('Cannot increase limit now due to recent request')
+                today = datetime.now().date()
+                enable_day = datetime.strptime(value_match.group(1), '%d/%m/%Y').date()
+                days = (enable_day - today).days
+                data = {
+                    'days': days
+                }
+                return UNABLE_TO_INCREASE_LIMIT_RECENT_REQUEST, data
+
+        return None, None
+
+    def unable_to_increase_limit_recent_created_card(self, message: dict) -> (dict, dict):
+        LOGGER.debug('Checking if is error because increase limit now due to recently created card')
+        if message.get('ResultDescription'):
+            regex = re.compile(r'Você fez seu cartão recentemente. Pedimos para que espere um pouco para solicitar '
+                               r'um aumento de limite. Você poderá solicitar a partir do dia (\d{2}/\d{2}/\d{4}). '
+                               r'Dica: Pagar suas faturas sempre em dia melhora suas chances de aumentar seu limite')
+            value_match = re.match(regex, message.get('ResultDescription'))
+            if value_match:
+                LOGGER.debug('Cannot increase limit now due to recently created card')
+                today = datetime.now().date()
+                enable_day = datetime.strptime(value_match.group(1), '%d/%m/%Y').date()
+                days = (enable_day - today).days
+                data = {
+                    'days': days
+                }
+                return UNABLE_TO_INCREASE_LIMIT_RECENT_CREATED_CARD, data
+
+        return None, None
+
+    def unable_to_increase_limit_user_only_paid(self, message: dict) -> (dict, dict):
+        LOGGER.debug('Checking if is error because increase limit now, user only paid')
+        if message.get('ResultDescription'):
+            regex = re.compile(r'Neste momento não conseguimos aumentar seu limite além do que já está disponível '
+                               r'hoje. Você poderá ter um aumento de limite caso pague 4 faturas seguidas em seu '
+                               r'valor integral \(sem atrasar, sem pagar o mínimo e etc\). Você já pagou (\d) das '
+                               r'4 faturas necessárias para seu aumento de limite!')
+            value_match = re.match(regex, message.get('ResultDescription'))
+            if value_match:
+                LOGGER.debug('Cannot increase limit now, user only paid')
+                data = {
+                    'invoices_paid': int(value_match.group(1))
+                }
+                return UNABLE_TO_INCREASE_LIMIT_USER_ONLY_PAID, data
+
+        return None, None
+
+    def unable_to_increase_limit_user_no_paid(self, message: dict) -> (dict, dict):
+        LOGGER.debug('Checking if is error because increase limit now, user no paid')
+        if message.get('ResultDescription'):
+            regex = re.compile(r'Neste momento não conseguimos aumentar seu limite além do que já está disponível '
+                               r'hoje. Você poderá ter um aumento de limite caso pague 4 faturas seguidas em seu '
+                               r'valor integral \(sem atrasar, sem pagar o mínimo e etc\). A próxima fatura a ser '
+                               r'paga será a primeira das 4 faturas necessárias para seu aumento de limite!')
+            value_match = re.match(regex, message.get('ResultDescription'))
+            if value_match:
+                LOGGER.debug('Cannot increase limit now, user no paid')
+                data = {
+                    'invoices_paid': 0
+                }
+                return UNABLE_TO_INCREASE_LIMIT_USER_ONLY_PAID, data
+
+        return None, None
+
+    def unable_to_increase_limit_ninety_days(self, message: dict) -> (dict, dict):
+        LOGGER.debug('Checking if is error because increase limit now, ninety days')
+        if message.get('ResultDescription'):
+            regex = re.compile(r'Neste momento não conseguimos aumentar seu '
+                               r'limite além do que já está disponível hoje.$')
+            value_match = re.match(regex, message.get('ResultDescription'))
+            if value_match:
+                LOGGER.debug('Cannot increase limit now, ninety days')
+                data = {
+                    'days': 90
+                }
+                return UNABLE_TO_INCREASE_LIMIT_NINETY_DAYS, data
+
+        return None, None
+
+    def unable_to_increase_limit_reached_maximum(self, message: dict) -> (dict, dict):
+        LOGGER.debug('Checking if is error because increase limit now, reached the maximum available limit')
+        if message.get('ResultDescription'):
+            regex = re.compile(r'Neste momento não conseguimos aumentar seu limite além do que já está disponível '
+                               r'hoje. Você já atingiu o limite máximo disponível para o cartão DMCARD MASTERCARD, '
+                               r'parabéns!')
+            value_match = re.match(regex, message.get('ResultDescription'))
+            if value_match:
+                LOGGER.debug('Cannot increase limit now, reached the maximum available limit')
+                return UNABLE_TO_INCREASE_LIMIT_REACHED_MAXIMUM, {}
+
+        return None, None

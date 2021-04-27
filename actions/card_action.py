@@ -13,7 +13,7 @@ from utilslib.exceptions.validations import (
 )
 
 from exceptions.card import RetrieveCardFailedException
-from exceptions.dmcard import RecentlyChangedDueDate
+from exceptions.dmcard import RecentlyChangedDueDate, IncreasePeriodNotAllowed
 from exceptions.invoice import CardDoesNotBelongToClient
 from parsers.dmcard.dmcard import DMCardParser
 from services.card_service import (
@@ -34,7 +34,8 @@ from utils.system_messages import (
     PASSWORD_CARD_UPDATED,
     INVALID_VALUE,
     MISSING_REQUIRED_FIELDS,
-    CARD_CONTACT_NOT_FOUND
+    CARD_CONTACT_NOT_FOUND,
+    INCREASE_LIMIT
 )
 
 LOGGER = logging.getLogger('sLogger')
@@ -426,6 +427,63 @@ class CardAction:
         except Exception:
             LOGGER.debug(traceback.format_exc())
             LOGGER.critical('Unknow error on generate card contact')
+            return response_generator.generate(
+                message=[CRITICAL_ERROR],
+                status_code=500,
+                token=account_data.get('token')
+            )
+
+    @require_authentication
+    async def increase_limit(self, request, account_data):
+        try:
+            LOGGER.debug('Card increase limit')
+            tax_id = account_data.get('account', {}).get('tax_id')
+            card_id = request.path_params.get('card_id')
+
+            data = CardService().increase_limit(
+                card_id=card_id,
+                tax_id=tax_id
+            )
+
+            LOGGER.debug('Card increase limit successfully')
+            return response_generator.generate(
+                data=data,
+                message=[INCREASE_LIMIT],
+                token=account_data.get('token')
+            )
+
+        except RequestError as error:
+            LOGGER.warning('DMCard server respond with a error')
+            message, data = DMCardParser.error_message(error.body)
+
+            return response_generator.generate(
+                data=data,
+                message=[message],
+                status_code=422,
+                token=account_data.get('token')
+            )
+
+        except IncreasePeriodNotAllowed as exception:
+            LOGGER.debug('Period not allowed, not increase limit')
+            return response_generator.generate(
+                data=exception.data,
+                message=[exception.message],
+                status_code=422,
+                token=account_data.get('token')
+            )
+
+        except ServerException:
+            LOGGER.critical('The server card increase limit is currently unavailable')
+            return response_generator.generate(
+                message=[SERVICE_UNAVAILABLE],
+                status_code=503,
+                token=account_data.get('token')
+            )
+
+        except Exception:
+            LOGGER.debug(traceback.format_exc())
+            LOGGER.critical('Unknow error on card increase limit')
+
             return response_generator.generate(
                 message=[CRITICAL_ERROR],
                 status_code=500,
