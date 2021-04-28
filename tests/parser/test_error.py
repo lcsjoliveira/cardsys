@@ -1,7 +1,9 @@
 import unittest
 from datetime import datetime, timedelta
 
+from parsers.dmcard.dmcard import DMCardParser
 from parsers.dmcard.error import ErrorMessage
+from tests.fixtures.errors_fixture import MESSAGES, ERRORS_RESULT
 from utils.system_messages import (
     UNABLE_TO_INCREASE_LIMIT_RECENT_REQUEST,
     UNABLE_TO_INCREASE_LIMIT_RECENT_CREATED_CARD,
@@ -164,3 +166,10 @@ class CardErrorMessageTest(unittest.TestCase):  # pylint: disable=R0904
         msg, data = ErrorMessage().change_password_new_password_is_invalid(message=message)
         assert msg == NEW_PASSWORD_IS_INVALID
         assert data == {}
+
+    def test_all_error_messages(self):
+        result = []
+        for message in MESSAGES:
+            message_response, data = DMCardParser.error_message(message=message)
+            result.append((message_response, data))
+        assert result == ERRORS_RESULT
