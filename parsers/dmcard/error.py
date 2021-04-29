@@ -17,7 +17,8 @@ from utils.system_messages import (
     INVALID_CURRENT_PASSWORD_ONE_ATTEMPT,
     PASSWORD_CANNOT_BE_BIRTH_DATE,
     PASSWORD_CANNOT_BE_THE_SAME,
-    NEW_PASSWORD_IS_INVALID
+    NEW_PASSWORD_IS_INVALID,
+    ESTABLISHMENT_DOES_NOT_ALLOW_LIMIT_INCREASE
 )
 
 LOGGER = logging.getLogger("sLogger")
@@ -234,5 +235,19 @@ class ErrorMessage:  # pylint: disable=R0904
             if value_match:
                 LOGGER.debug('Cannot increase limit now, reached the maximum available limit')
                 return UNABLE_TO_INCREASE_LIMIT_REACHED_MAXIMUM, {}
+
+        return None, None
+
+    def establishment_does_not_allow_limit_increase(self, message: dict) -> (dict, dict):
+        LOGGER.debug('Checking if is error because es tabilishment doest nos allow limit increase')
+        if message.get('ResultDescription'):
+            regex = re.compile(r'No momento o cartão ([\w ]+) não está avaliando pedidos de aumento de limite.')
+
+            value_match = re.match(regex, message.get('ResultDescription'))
+            if value_match:
+                LOGGER.debug('Cannot increase limit now, estabilishment doest nos allow limit increase')
+                return ESTABLISHMENT_DOES_NOT_ALLOW_LIMIT_INCREASE, {
+                    "name": value_match.group(1)
+                }
 
         return None, None
