@@ -17,7 +17,8 @@ from utils.system_messages import (
     INVALID_CURRENT_PASSWORD_ONE_ATTEMPT,
     PASSWORD_CANNOT_BE_BIRTH_DATE,
     PASSWORD_CANNOT_BE_THE_SAME,
-    NEW_PASSWORD_IS_INVALID
+    NEW_PASSWORD_IS_INVALID,
+    ESTABLISHMENT_DOES_NOT_ALLOW_LIMIT_INCREASE
 )
 
 
@@ -166,6 +167,19 @@ class CardErrorMessageTest(unittest.TestCase):  # pylint: disable=R0904
         msg, data = ErrorMessage().change_password_new_password_is_invalid(message=message)
         assert msg == NEW_PASSWORD_IS_INVALID
         assert data == {}
+
+    def test_establishment_does_not_allow_limit_increase(self):
+        message = {
+            "ResultCode": 50,
+            "ResultStatus": False,
+            "ResultDescription": "No momento o cartão MERCADINHO PIRATININGA não está avaliando pedidos de aumento de limite."
+        }
+
+        msg, data = ErrorMessage().establishment_does_not_allow_limit_increase(message=message)
+        assert msg == ESTABLISHMENT_DOES_NOT_ALLOW_LIMIT_INCREASE
+        assert data == {
+            "name": "MERCADINHO PIRATININGA"
+        }
 
     def test_all_error_messages(self):
         result = [DMCardParser.error_message(message=message) for message in MESSAGES]

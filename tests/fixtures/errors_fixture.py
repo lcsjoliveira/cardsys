@@ -16,6 +16,7 @@ from utils.system_messages import (
     UNABLE_TO_INCREASE_LIMIT_USER_ONLY_PAID,
     UNABLE_TO_INCREASE_LIMIT_NINETY_DAYS,
     UNABLE_TO_INCREASE_LIMIT_REACHED_MAXIMUM,
+    ESTABLISHMENT_DOES_NOT_ALLOW_LIMIT_INCREASE,
     COMUNICATION_ERROR
 )
 
@@ -38,6 +39,7 @@ ERRORS_RESULT = [
     (UNABLE_TO_INCREASE_LIMIT_USER_ONLY_PAID, {'invoices_paid': 0}),
     (UNABLE_TO_INCREASE_LIMIT_NINETY_DAYS, {'days': 90}),
     (UNABLE_TO_INCREASE_LIMIT_REACHED_MAXIMUM, {}),
+    (ESTABLISHMENT_DOES_NOT_ALLOW_LIMIT_INCREASE, {"name": "MERCADINHO PIRATININGA"}),
     (COMUNICATION_ERROR, {})
 ]
 
@@ -118,6 +120,11 @@ MESSAGES = [
         'ResultDescription': 'Neste momento não conseguimos aumentar seu limite além do que já está disponível '
                              'hoje. Você já atingiu o limite máximo disponível para o cartão DMCARD MASTERCARD, '
                              'parabéns! ;)'
+    },
+    {
+        "ResultCode": 50,
+        "ResultStatus": False,
+        "ResultDescription": "No momento o cartão MERCADINHO PIRATININGA não está avaliando pedidos de aumento de limite."
     },
     {
         'Not': 'mapping'
