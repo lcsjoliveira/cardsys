@@ -142,13 +142,13 @@ class CardService:
         )
         return CardParser().message_card_temporary_password(response=response)
 
-    def increase_limit(self, card_id: str, tax_id: str) -> dict:
+    def increase_limit(self, card_id: str, tax_id: str, check_time) -> dict:
         """
             Exceptions:
                 - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
                 - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
         """
-        if not self.is_enable_to_increase_limit(check_time=datetime.now().time()):
+        if not self.is_enable_to_increase_limit(check_time=check_time):
             LOGGER.debug('Not allowed time to increase limit')
             raise IncreasePeriodNotAllowed()
         card_id = DMParser().card_id_to_dmcard(card_id=card_id)

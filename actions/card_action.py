@@ -1,6 +1,8 @@
 """Module to handler requests to card actions"""
 import logging
 import traceback
+from datetime import datetime
+
 from authlib.authlib import require_authentication
 from utilslib import response_generator
 from utilslib.exceptions.server import (
@@ -442,7 +444,8 @@ class CardAction:
 
             data = CardService().increase_limit(
                 card_id=card_id,
-                tax_id=tax_id
+                tax_id=tax_id,
+                check_time=datetime.now().time()
             )
 
             LOGGER.debug('Card increase limit successfully')

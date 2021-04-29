@@ -168,8 +168,5 @@ class CardErrorMessageTest(unittest.TestCase):  # pylint: disable=R0904
         assert data == {}
 
     def test_all_error_messages(self):
-        result = []
-        for message in MESSAGES:
-            message_response, data = DMCardParser.error_message(message=message)
-            result.append((message_response, data))
+        result = [DMCardParser.error_message(message=message) for message in MESSAGES]
         assert result == ERRORS_RESULT

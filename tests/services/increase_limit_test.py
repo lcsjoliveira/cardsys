@@ -27,9 +27,11 @@ class TestIncreaseLimitService(unittest.TestCase):
                                      'acréscimo de R$200,00 para realizar suas compras. \nAproveite!'
             }
         )
+        datetime_str = '23/04/2021 15:00:00'
         result = CardService().increase_limit(
             card_id='8036014_9984008',
-            tax_id='86847816007'
+            tax_id='86847816007',
+            check_time=datetime.strptime(datetime_str, '%d/%m/%Y %H:%M:%S').time()
         )
         assert result == {'value': 200.0}
 
@@ -42,10 +44,12 @@ class TestIncreaseLimitService(unittest.TestCase):
                 body=''
             )
         )
+        datetime_str = '23/04/2021 15:00:00'
         with self.assertRaises(RequestError):
             CardService().increase_limit(
                 card_id='8036014_9984008',
-                tax_id='86847816007'
+                tax_id='86847816007',
+                check_time=datetime.strptime(datetime_str, '%d/%m/%Y %H:%M:%S').time()
             )
 
     def test_increase_limit_failure_data_error(self):
@@ -60,10 +64,12 @@ class TestIncreaseLimitService(unittest.TestCase):
                                      'DMCARD MASTERCARD, parabéns! ;)'
             }
         )
+        datetime_str = '23/04/2021 15:00:00'
         with self.assertRaises(RequestError):
             CardService().increase_limit(
                 card_id='8036014_9984008',
-                tax_id='86847816007'
+                tax_id='86847816007',
+                check_time=datetime.strptime(datetime_str, '%d/%m/%Y %H:%M:%S').time()
             )
 
     def test_is_enable_to_increase_limit_6_00(self):
