@@ -124,7 +124,8 @@ MESSAGES = [
     {
         "ResultCode": 50,
         "ResultStatus": False,
-        "ResultDescription": "No momento o cartão MERCADINHO PIRATININGA não está avaliando pedidos de aumento de limite."
+        "ResultDescription": "No momento o cartão MERCADINHO PIRATININGA"
+                             " não está avaliando pedidos de aumento de limite."
     },
     {
         'Not': 'mapping'
