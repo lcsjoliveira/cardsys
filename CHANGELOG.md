@@ -4,6 +4,14 @@ All notable changes to CardSys project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## Release [0.13.1] - 2021-04-29
+### Added
+- Error mapping [Ramiro Alvaro](https://github.com/ramiroalvaro)
+
+## Release [0.13.0] - 2021-04-26
+### Added
+- Added increase limit endpoint [Ramiro Alvaro](https://github.com/ramiroalvaro)
+
 ## Release [0.12.5] - 2021-04-26
 ### Fixed
 - Using a not duplicated error code for CARD_BLOCKED_TOO_MANY_ATTEMPTS message [Mateus Souza](https://github.com/mateusmsouza)
@@ -19,10 +27,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ## Release [0.12.2] - 2021-04-19
 ### Fixed
 - Fix Content-Type error [Ramiro Alvaro](https://github.com/ramiroalvaro)
-
-## Release [0.13.0] - 2021-04-26
-### Added
-- Added increase limit endpoint [Ramiro Alvaro](https://github.com/ramiroalvaro)
 
 ## Release [0.12.1] - 2021-04-16
 ### Fixed
