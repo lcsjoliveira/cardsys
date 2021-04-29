@@ -172,7 +172,8 @@ class CardErrorMessageTest(unittest.TestCase):  # pylint: disable=R0904
         message = {
             "ResultCode": 50,
             "ResultStatus": False,
-            "ResultDescription": "No momento o cartão MERCADINHO PIRATININGA não está avaliando pedidos de aumento de limite."
+            "ResultDescription": "No momento o cartão MERCADINHO PIRATININGA" /
+                                "não está avaliando pedidos de aumento de limite."
         }
 
         msg, data = ErrorMessage().establishment_does_not_allow_limit_increase(message=message)
