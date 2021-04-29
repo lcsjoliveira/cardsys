@@ -162,7 +162,7 @@ DMCARD_INVOICES_RESPONSE_PARSED = [
         "total": 82.55,
         "paid": 82.55,
         "minimum": 24.76,
-        "amount_due": 70.48,
+        "amount_due": 0.0,
         "status": "paid",
         "digitable": "23792373044001219246064000852406100000000000000",
         "due_date": "16/09/2020",

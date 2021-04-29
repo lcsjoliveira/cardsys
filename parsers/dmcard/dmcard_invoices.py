@@ -19,7 +19,7 @@ class DMCardInvoicesParser:
             'total': float(invoice.get('totalPagar')),
             'paid': float(invoice.get('totalJaPago')),
             'minimum': float(invoice.get('minimoPagar')),
-            'amount_due': float(invoice.get('totalVencer')),
+            'amount_due': float(invoice.get('totalPagar')) - float(invoice.get('totalJaPago')),
             'status': self.get_status(
                 status=invoice.get('fechado'),
                 paid=float(invoice.get('totalJaPago')),
