@@ -5,6 +5,7 @@ import pytest
 from utilslib.connections.base_request import Requests
 from utilslib.exceptions.server import RequestError
 
+from exceptions.dmcard import IncreasePeriodNotAllowed
 from services.card_service import CardService
 
 
@@ -27,7 +28,7 @@ class TestIncreaseLimitService(unittest.TestCase):
                                      'acréscimo de R$200,00 para realizar suas compras. \nAproveite!'
             }
         )
-        datetime_str = '23/04/2021 15:00:00'
+        datetime_str = '23/04/2021 22:31:00'
         result = CardService().increase_limit(
             card_id='8036014_9984008',
             tax_id='86847816007',
@@ -44,7 +45,7 @@ class TestIncreaseLimitService(unittest.TestCase):
                 body=''
             )
         )
-        datetime_str = '23/04/2021 15:00:00'
+        datetime_str = '23/04/2021 06:00:00'
         with self.assertRaises(RequestError):
             CardService().increase_limit(
                 card_id='8036014_9984008',
@@ -64,8 +65,27 @@ class TestIncreaseLimitService(unittest.TestCase):
                                      'DMCARD MASTERCARD, parabéns! ;)'
             }
         )
-        datetime_str = '23/04/2021 15:00:00'
+        datetime_str = '23/04/2021 23:00:00'
         with self.assertRaises(RequestError):
+            CardService().increase_limit(
+                card_id='8036014_9984008',
+                tax_id='86847816007',
+                check_time=datetime.strptime(datetime_str, '%d/%m/%Y %H:%M:%S').time()
+            )
+
+    def test_increase_limit_failure_period_not_allowed(self):
+        self.mocker.patch.object(
+            Requests,
+            'put',
+            return_value={
+                'ResultCode': 1,
+                'ResultStatus': True,
+                'ResultDescription': 'Parabéns! O aumento de limite do seu cartão foi aprovado e você recebeu um '
+                                     'acréscimo de R$200,00 para realizar suas compras. \nAproveite!'
+            }
+        )
+        datetime_str = '23/04/2021 23:00:01'
+        with self.assertRaises(IncreasePeriodNotAllowed):
             CardService().increase_limit(
                 card_id='8036014_9984008',
                 tax_id='86847816007',
