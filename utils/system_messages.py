@@ -64,3 +64,7 @@ UNABLE_TO_INCREASE_LIMIT_REACHED_MAXIMUM = {
     'code': 'E253',
     'message': 'Unable to increase limit now, reached the maximum available limit'
 }
+ESTABLISHMENT_DOES_NOT_ALLOW_LIMIT_INCREASE = {
+    'code': 'E260',
+    'message': 'Card {name} currently does not allow increase limit requests'
+}
