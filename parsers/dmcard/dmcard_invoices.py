@@ -12,7 +12,9 @@ class DMCardInvoicesParser:
 
     def invoices_parser(self, invoices: List[Dict]) -> List[Dict]:
         LOGGER.debug('Getting invoices parser')
-        return [self.invoice_parser(invoice) for invoice in invoices if invoice]
+        invoices = [self.invoice_parser(invoice) for invoice in invoices if invoice]
+        invoices.reverse()
+        return invoices
 
     def invoice_parser(self, invoice: dict) -> dict:
         return {
