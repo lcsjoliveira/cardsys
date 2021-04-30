@@ -342,7 +342,7 @@ class CardAction:
             )
 
             return response_generator.generate(
-                message=message,
+                message=[message],
                 token=account_data.get('token')
             )
 
