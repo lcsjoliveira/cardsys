@@ -5,14 +5,20 @@ from datetime import datetime
 from utils.system_messages import (
     INVALID_PASSWORD_ONE_ATTEMPT,
     INVALID_PASSWORD_TWO_ATTEMPTS,
-    CARD_BLOCKED_TOO_MANY_ATTEMPTS,
+    PASSWORD_BLOCKED_TOO_MANY_ATTEMPTS,
     CANNOT_CHANGE_CARD_INVOICE_EXPIRATION,
     UNABLE_TO_CHANGE_PASSWORD,
     UNABLE_TO_INCREASE_LIMIT_RECENT_REQUEST,
     UNABLE_TO_INCREASE_LIMIT_RECENT_CREATED_CARD,
     UNABLE_TO_INCREASE_LIMIT_USER_ONLY_PAID,
     UNABLE_TO_INCREASE_LIMIT_NINETY_DAYS,
-    UNABLE_TO_INCREASE_LIMIT_REACHED_MAXIMUM
+    UNABLE_TO_INCREASE_LIMIT_REACHED_MAXIMUM,
+    INVALID_CURRENT_PASSWORD_TWO_ATTEMPTS,
+    INVALID_CURRENT_PASSWORD_ONE_ATTEMPT,
+    PASSWORD_CANNOT_BE_BIRTH_DATE,
+    PASSWORD_CANNOT_BE_THE_SAME,
+    NEW_PASSWORD_IS_INVALID,
+    ESTABLISHMENT_DOES_NOT_ALLOW_LIMIT_INCREASE
 )
 
 LOGGER = logging.getLogger("sLogger")
@@ -23,9 +29,8 @@ class ErrorMessage:  # pylint: disable=R0904
     def change_password_invalid_password_two_attempts_left(self, message: dict) -> (dict, dict):
         LOGGER.debug("Checking if the error is invalid password with two attempts left")
         if message.get("Message"):
-            regex_1 = re.compile(r"Contra-senha inválida!<br/>2 tentativas restantes.")
-            regex_2 = re.compile(r"Senha atual inválida! 2 tentativas restantes.")
-            if re.match(regex_1, message.get("Message")) or re.match(regex_2, message.get("Message")):
+            regex = re.compile(r"Contra-senha inválida!([ <br/>]{1,5})2 tentativas restantes.")
+            if re.match(regex, message.get("Message")):
                 LOGGER.debug("Invalid password, two attempts left")
                 return INVALID_PASSWORD_TWO_ATTEMPTS, {}
 
@@ -34,11 +39,32 @@ class ErrorMessage:  # pylint: disable=R0904
     def change_password_invalid_password_one_attempt_left(self, message: dict) -> (dict, dict):
         LOGGER.debug("Checking if the error is invalid password with one attempt left")
         if message.get("Message"):
-            regex_1 = re.compile(r"Contra-senha inválida!<br/>1 tentativa restante, a senha será bloqueada caso falhe!")
-            regex_2 = re.compile(r"Senha inválida! 1 tentativa restante, a senha será bloqueada caso falhe!")
-            if re.match(regex_1, message.get("Message")) or re.match(regex_2, message.get("Message")):
+            regex = re.compile(r"Contra-senha inválida!([ <br/>]{1,5})1 tentativa restante, "
+                               r"a senha será bloqueada caso falhe!")
+            if re.match(regex, message.get("Message")):
                 LOGGER.debug("Invalid password, one attempt left")
                 return INVALID_PASSWORD_ONE_ATTEMPT, {}
+
+        return None, None
+
+    def change_password_invalid_current_password_two_attempts_left(self, message: dict) -> (dict, dict):
+        LOGGER.debug("Checking if the error is invalid current password with two attempts left")
+        if message.get("Message"):
+            regex = re.compile(r"Senha atual inválida!([ <br/>]{1,5})2 tentativas restantes.")
+            if re.match(regex, message.get("Message")):
+                LOGGER.debug("Invalid current password, two attempts left")
+                return INVALID_CURRENT_PASSWORD_TWO_ATTEMPTS, {}
+
+        return None, None
+
+    def change_password_invalid_current_password_one_attempt_left(self, message: dict) -> (dict, dict):
+        LOGGER.debug("Checking if the error is invalid current password with one attempt left")
+        if message.get("Message"):
+            regex = re.compile(r"Senha atual inválida!([ <br/>]{1,5})1 tentativa restante, "
+                               r"a senha será bloqueada caso falhe!")
+            if re.match(regex, message.get("Message")):
+                LOGGER.debug("Invalid current password, one attempt left")
+                return INVALID_CURRENT_PASSWORD_ONE_ATTEMPT, {}
 
         return None, None
 
@@ -48,8 +74,40 @@ class ErrorMessage:  # pylint: disable=R0904
             regex = re.compile(
                 r"Senha bloqueada por excesso de tentativas de acesso erradas! Entre em contato com o SAC.")
             if re.match(regex, message.get("Message")):
-                LOGGER.debug("Card blocked due to too many attempts")
-                return CARD_BLOCKED_TOO_MANY_ATTEMPTS, {}
+                LOGGER.debug("Password blocked due to too many attempts")
+                return PASSWORD_BLOCKED_TOO_MANY_ATTEMPTS, {}
+
+        return None, None
+
+    def change_password_new_password_cannot_be_birth_date(self, message: dict) -> (dict, dict):
+        LOGGER.debug("Checking if the error is new password cannot be birth date")
+        if message.get("Message"):
+            regex = re.compile(
+                r"Para a sua segurança, a senha não deve conter números repetidos em sequência, "
+                r"e não pode ser a sua data de nascimento. Tente novamente.")
+            if re.match(regex, message.get("Message")):
+                LOGGER.debug("New password cannot be birth date")
+                return PASSWORD_CANNOT_BE_BIRTH_DATE, {}
+
+        return None, None
+
+    def change_password_new_password_cannot_be_the_same_as_the_current(self, message: dict) -> (dict, dict):
+        LOGGER.debug("Checking if the error is new password cannot be the same as the current")
+        if message.get("Message"):
+            regex = re.compile(r"Nova senha deve ser diferente da atual!")
+            if re.match(regex, message.get("Message")):
+                LOGGER.debug("New password cannot be the same as the current")
+                return PASSWORD_CANNOT_BE_THE_SAME, {}
+
+        return None, None
+
+    def change_password_new_password_is_invalid(self, message: dict) -> (dict, dict):
+        LOGGER.debug("Checking if the error is new password is invalid")
+        if message.get("Message"):
+            regex = re.compile(r"Nova senha informada inválida!")
+            if re.match(regex, message.get("Message")):
+                LOGGER.debug("New password is invalid")
+                return NEW_PASSWORD_IS_INVALID, {}
 
         return None, None
 
@@ -177,5 +235,19 @@ class ErrorMessage:  # pylint: disable=R0904
             if value_match:
                 LOGGER.debug('Cannot increase limit now, reached the maximum available limit')
                 return UNABLE_TO_INCREASE_LIMIT_REACHED_MAXIMUM, {}
+
+        return None, None
+
+    def establishment_does_not_allow_limit_increase(self, message: dict) -> (dict, dict):
+        LOGGER.debug('Checking if is error because es tabilishment doest nos allow limit increase')
+        if message.get('ResultDescription'):
+            regex = re.compile(r'No momento o cartão ([\w ]+) não está avaliando pedidos de aumento de limite.')
+
+            value_match = re.match(regex, message.get('ResultDescription'))
+            if value_match:
+                LOGGER.debug('Cannot increase limit now, estabilishment doest nos allow limit increase')
+                return ESTABLISHMENT_DOES_NOT_ALLOW_LIMIT_INCREASE, {
+                    "name": value_match.group(1)
+                }
 
         return None, None
