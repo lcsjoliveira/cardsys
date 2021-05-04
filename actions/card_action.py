@@ -29,6 +29,7 @@ from services.invoice_expiration_card import InvoiceExpirationService
 from services.invoices import InvoicesService
 from utils.system_messages import (
     CRITICAL_ERROR,
+    VALIDATED_CARD_PASSWORD,
     PROBLEM_RETRIEVING_CARDS,
     CARD_NOT_FOUND,
     CVC_CARD,
@@ -507,7 +508,8 @@ class CardAction:
             )
 
             return response_generator.generate(
-                message=[message],
+                data={},
+                message=[VALIDATED_CARD_PASSWORD],
                 token=account_data.get('token')
             )
 
