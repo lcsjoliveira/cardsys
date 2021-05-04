@@ -492,3 +492,62 @@ class CardAction:
                 status_code=500,
                 token=account_data.get('token')
             )
+
+    @require_authentication
+    async def validate_password(self, request, account_data):
+        try:
+            LOGGER.debug('Card validate password')
+            tax_id = account_data.get('account', {}).get('tax_id')
+            card_id = request.path_params.get('card_id')
+
+            message = CardService().validate_password(
+                payload=payload,
+                card_id=card_id,
+                tax_id=tax_id
+            )
+
+            return response_generator.generate(
+                message=[message],
+                token=account_data.get('token')
+            )
+
+        except (RequestError, ServerException):
+            LOGGER.critical('The server card temporary password is currently unavailable')
+            return response_generator.generate(
+                message=[SERVICE_UNAVAILABLE],
+                status_code=503,
+                token=account_data.get('token')
+            )
+
+        except RequiredFieldsError as error:
+            LOGGER.info("missing required field")
+
+            return response_generator.generate(
+                message=messages,
+                status_code=422,
+                token=account_data.get('token')
+            )
+
+        except InvalidFieldValueError as error:
+            LOGGER.info(f"Invalid value to fields {error.invalid_fields}")
+            messages = []
+            for field in error.invalid_fields:
+                message = INVALID_VALUE
+                message["field"] = field
+                messages.append({**message})
+
+            return response_generator.generate(
+                message=messages,
+                status_code=422,
+                token=account_data.get('token')
+            )
+
+        except Exception:
+            LOGGER.debug(traceback.format_exc())
+            LOGGER.critical('Unknow error on card temporary password')
+
+            return response_generator.generate(
+                message=[CRITICAL_ERROR],
+                status_code=500,
+                token=account_data.get('token')
+            )

@@ -346,3 +346,32 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
         except Exception as error:
             LOGGER.critical("Unkown error on DMCard card increase limit endpoint")
             raise ServerException from error
+
+    def validate_password(self, payload: dict, card_id: str, tax_id: str) -> bool:
+        """
+        Exceptions:
+            - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
+            - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
+        """
+        try:
+            LOGGER.debug('Validate card password')
+            response = self.get(
+                url=f'{self.host}/card/{tax_id}/cartoes/{card_id}/validate_password',
+                json=payload
+            )
+            if response.get('mensagem') == SUCCESSFULLY or response.get('mensagem') == ALREADY:
+                LOGGER.debug('Validate password at DMCard Api proxy successfully')
+                return response.get('status')
+            LOGGER.error('Unexpected response from DMCard Api proxy validate password')
+            raise RequestError(code=200, body=response)
+
+        except RequestError as error:
+            raise error
+
+        except ServerException as error:
+            LOGGER.debug("DMCard validate password endpoint is off")
+            raise error
+
+        except Exception as error:
+            LOGGER.critical("Unkown error on DMCard validate password endpoint")
+            raise ServerException from error

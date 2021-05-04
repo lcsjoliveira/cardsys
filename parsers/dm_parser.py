@@ -38,3 +38,9 @@ class DMCardParser:
 
     def is_editable_now(self, check_time, start_time=time(6, 0), end_time=time(0, 0)) -> bool:
         return check_time > start_time or check_time < end_time
+
+    def service_validate_password(self, data: dict) -> bool:
+        password = data.get('password')
+        if len(password) != 4 or len(password) != 6:
+            return False
+        return True
