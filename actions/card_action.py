@@ -3,6 +3,7 @@ import logging
 import traceback
 from datetime import datetime
 
+from starlette.responses import JSONResponse
 from authlib.authlib import require_authentication
 from utilslib import response_generator
 from utilslib.exceptions.server import (
@@ -15,7 +16,11 @@ from utilslib.exceptions.validations import (
 )
 
 from exceptions.card import RetrieveCardFailedException
-from exceptions.dmcard import RecentlyChangedDueDate, IncreasePeriodNotAllowed
+from exceptions.dmcard import (
+    RecentlyChangedDueDate,
+    IncreasePeriodNotAllowed,
+    PasswordValidationIsRequired
+)
 from exceptions.invoice import CardDoesNotBelongToClient
 from parsers.dmcard.dmcard import DMCardParser
 from services.card_service import (
@@ -37,7 +42,9 @@ from utils.system_messages import (
     INVALID_VALUE,
     MISSING_REQUIRED_FIELDS,
     CARD_CONTACT_NOT_FOUND,
-    INCREASE_LIMIT
+    INCREASE_LIMIT,
+    ONLY_ADMIN_ALLOWED,
+    PASSWORD_VALIDATION_IS_REQUIRED
 )
 
 LOGGER = logging.getLogger('sLogger')
@@ -491,4 +498,41 @@ class CardAction:
                 message=[CRITICAL_ERROR],
                 status_code=500,
                 token=account_data.get('token')
+            )
+
+    @require_authentication
+    async def verify_password(self, request, admin_account_data):
+        try:
+            LOGGER.debug('Start verify password')
+            if not admin_account_data.get('account').get('is_admin'):
+                LOGGER.warning(f'Unauthorized for {admin_account_data}')
+                return response_generator.generate(
+                    message=[ONLY_ADMIN_ALLOWED],
+                    status_code=403
+                )
+            account_id = request.query_params.get('account_id')
+
+            CardService().verify_password(
+                account_id=account_id,
+            )
+
+            LOGGER.debug('Password has been validated')
+            return JSONResponse(status_code=200)
+
+        except PasswordValidationIsRequired:
+            LOGGER.debug('Password has not been validated')
+            return response_generator.generate(
+                message=[PASSWORD_VALIDATION_IS_REQUIRED],
+                status_code=422,
+                # token=admin_account_data.get('token') es necesario retornar el token aca ?
+            )
+
+        except Exception:
+            LOGGER.debug(traceback.format_exc())
+            LOGGER.critical('Unknow error on card verify password')
+
+            return response_generator.generate(
+                message=[CRITICAL_ERROR],
+                status_code=500,
+                # token=admin_account_data.get('token') es necesario retornar el token aca ?
             )

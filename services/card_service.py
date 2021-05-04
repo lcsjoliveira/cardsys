@@ -161,3 +161,6 @@ class CardService:
 
     def is_enable_to_increase_limit(self, check_time, start_time=time(6, 0), end_time=time(23, 0)) -> bool:
         return start_time <= check_time <= end_time
+
+    def verify_password(self, account_id):
+        pass
