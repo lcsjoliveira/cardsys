@@ -356,12 +356,12 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
         try:
             LOGGER.debug('Validate card password')
             response = self.get(
-                url=f'{self.host}/card/{tax_id}/cartoes/{card_id}/validate_password',
+                url=f'{self.host}/associados/{tax_id}/cartoes/{card_id}/validarsenha',
                 json=payload
             )
-            if response.get('mensagem') == SUCCESSFULLY or response.get('mensagem') == ALREADY:
+            if response.get('IsValid') is True:
                 LOGGER.debug('Validate password at DMCard Api proxy successfully')
-                return response.get('status')
+                return response.get('IsValid')
             LOGGER.error('Unexpected response from DMCard Api proxy validate password')
             raise RequestError(code=200, body=response)
 

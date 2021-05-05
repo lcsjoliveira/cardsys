@@ -502,11 +502,12 @@ class CardAction:
     async def validate_password(self, request, account_data):
         try:
             LOGGER.debug('Card validate password')
+            body = await request.json()
             tax_id = account_data.get('account', {}).get('tax_id')
             card_id = request.path_params.get('card_id')
 
             message = CardService().validate_password(
-                payload=payload,
+                payload=body,
                 card_id=card_id,
                 tax_id=tax_id
             )

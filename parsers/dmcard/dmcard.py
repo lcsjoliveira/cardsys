@@ -66,3 +66,9 @@ class DMCardParser:
         return {
             "invoice_expiration": invoice_expiration
         }
+
+    def validate_password_payload(self, password: str, card_end: str) -> dict:
+        return {
+            'Password': password,
+            'CardEnd': card_end
+        }

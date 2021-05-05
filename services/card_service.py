@@ -163,11 +163,19 @@ class CardService:
         return start_time <= check_time <= end_time
 
     def validate_password(self, payload: dict, card_id: str, tax_id: str) -> bool:
-        DMCardParser().service_validate_password(data=payload)
+        # DMCardParser().service_validate_password(data=payload)
+        # Validar payload
+        password = payload.get('password')
+        card_list = self.get_customer_cards_by_tax_id(tax_id=tax_id)
+        for card in card_list:
+            if card_id == card.get('id'):
+                card_end = card.get('card')[-4:]
+        # Validar se o cartão pertence ao usuário, caso não, retornar erro “card not found“ (E235)
         card_id = DMParser().card_id_to_dmcard(card_id=card_id)
         dmcard_connection = DMCardConnection(settings.DM_CARD_PROXY_API_URL)
+        validate_password_payload = DMCardParser().validate_password_payload(password=password, card_end=card_end)
         response = dmcard_connection.validate_password(
-            payload=parsed_payload,
+            payload=validate_password_payload,
             card_id=card_id,
             tax_id=tax_id
         )
