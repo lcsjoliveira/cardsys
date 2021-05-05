@@ -28,8 +28,8 @@ class RedisConnectionTest(unittest.TestCase):  # pylint: disable=too-many-public
 
         with self.assertRaises(RedisConnectionError):
             redis_connection.save_validate_card_password(
-                card_id='1',
-                account_id='2',
+                card_id='1290543:4533547',
+                account_id='5e31dda992609f001cbfb2a0',
                 validate_password=True
             )
 
@@ -40,6 +40,6 @@ class RedisConnectionTest(unittest.TestCase):  # pylint: disable=too-many-public
 
         with self.assertRaises(RedisConnectionError):
             redis_connection.get_validate_card_password(
-                card_id='1',
-                account_id='2'
+                card_id='1290543:4533547',
+                account_id='5e31dda992609f001cbfb2a0'
             )
