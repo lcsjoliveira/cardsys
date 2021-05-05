@@ -48,3 +48,16 @@ class CacheConnection:
             LOGGER.debug(traceback.format_exc())
             LOGGER.critical("Error connecting on redis database")
             raise RedisConnectionError from error
+
+    def delete_validate_card_password(self, card_id: str, account_id: str):
+        """
+        Exceptions:
+            - utilslib.exceptions.database.RedisConnectionError: Raises when unable to connect on redis
+        """
+        LOGGER.debug('Delete validate card password info on redis')
+        try:
+            return self.redis.delete_item(f'validate_card_password:{card_id}:{account_id}')
+        except Exception as error:
+            LOGGER.debug(traceback.format_exc())
+            LOGGER.critical("Error connecting on redis database")
+            raise RedisConnectionError from error

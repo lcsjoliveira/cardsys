@@ -70,6 +70,6 @@ ESTABLISHMENT_DOES_NOT_ALLOW_LIMIT_INCREASE = {
 }
 ONLY_ADMIN_ALLOWED = {'code': 'E247', 'message': 'Only administrator is allowed'}
 PASSWORD_VALIDATION_IS_REQUIRED = {
-    'code': 'E???',
+    'code': 'E261',
     'message': 'Operation denied, a password validation is required'
-}  # TODO
+}

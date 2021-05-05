@@ -165,5 +165,9 @@ class CardService:
         return start_time <= check_time <= end_time
 
     def verify_password(self, account_id: str, card_id: str) -> None:
-        if not CacheConnection().get_validate_card_password(account_id=account_id, card_id=card_id):
-            raise PasswordValidationIsRequired
+        cache_connection = CacheConnection()
+        value = cache_connection.get_validate_card_password(account_id=account_id, card_id=card_id)
+        if value is True:
+            cache_connection.delete_validate_card_password(account_id=account_id, card_id=card_id)
+            return
+        raise PasswordValidationIsRequired
