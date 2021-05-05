@@ -3,12 +3,14 @@
 from datetime import time, datetime, timedelta
 
 import settings
+from connections.cache import CacheConnection
 from connections.dmcard import DMCardConnection
 from exceptions.dmcard import (
     RetrieveCardFailedException,
     InvalidCardNumberException,
     ChangePeriodNotAllowed,
-    IncreasePeriodNotAllowed
+    IncreasePeriodNotAllowed,
+    PasswordValidationIsRequired
 )
 from parsers.card import CardParser
 from parsers.dmcard.dmcard import DMCardParser
@@ -162,5 +164,6 @@ class CardService:
     def is_enable_to_increase_limit(self, check_time, start_time=time(6, 0), end_time=time(23, 0)) -> bool:
         return start_time <= check_time <= end_time
 
-    def verify_password(self, account_id):
-        pass
+    def verify_password(self, account_id: str, card_id: str) -> None:
+        if not CacheConnection().get_validate_card_password(account_id=account_id, card_id=card_id):
+            raise PasswordValidationIsRequired

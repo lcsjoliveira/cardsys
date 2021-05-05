@@ -14,7 +14,7 @@ from utilslib.exceptions.validations import (
     InvalidFieldValueError,
     RequiredFieldsError
 )
-
+from utilslib.exceptions.database import RedisConnectionError
 from exceptions.card import RetrieveCardFailedException
 from exceptions.dmcard import (
     RecentlyChangedDueDate,
@@ -501,19 +501,21 @@ class CardAction:
             )
 
     @require_authentication
-    async def verify_password(self, request, admin_account_data):
+    async def verify_password(self, request, account_data):
         try:
             LOGGER.debug('Start verify password')
-            if not admin_account_data.get('account').get('is_admin'):
-                LOGGER.warning(f'Unauthorized for {admin_account_data}')
+            if not account_data.get('account').get('is_admin'):
+                LOGGER.warning(f'Unauthorized for {account_data}')
                 return response_generator.generate(
                     message=[ONLY_ADMIN_ALLOWED],
                     status_code=403
                 )
             account_id = request.query_params.get('account_id')
+            card_id = request.path_params.get('card_id')
 
             CardService().verify_password(
                 account_id=account_id,
+                card_id=card_id
             )
 
             LOGGER.debug('Password has been validated')
@@ -524,7 +526,16 @@ class CardAction:
             return response_generator.generate(
                 message=[PASSWORD_VALIDATION_IS_REQUIRED],
                 status_code=422,
-                # token=admin_account_data.get('token') es necesario retornar el token aca ?
+                token=account_data.get('token')
+            )
+
+        except RedisConnectionError:
+            LOGGER.debug(traceback.format_exc())
+            LOGGER.critical('Redis server error')
+            return response_generator.generate(
+                message=[SERVICE_UNAVAILABLE],
+                status_code=503,
+                token=account_data.get('token')
             )
 
         except Exception:
@@ -534,5 +545,5 @@ class CardAction:
             return response_generator.generate(
                 message=[CRITICAL_ERROR],
                 status_code=500,
-                # token=admin_account_data.get('token') es necesario retornar el token aca ?
+                token=account_data.get('token')
             )
