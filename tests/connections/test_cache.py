@@ -43,3 +43,14 @@ class RedisConnectionTest(unittest.TestCase):  # pylint: disable=too-many-public
                 card_id='1290543:4533547',
                 account_id='5e31dda992609f001cbfb2a0'
             )
+
+    def test_delete_validate_card_password_raises_redis_exception(self):
+        self.mocker.patch.object(Redis, 'delete_item', side_effect=Exception)
+
+        redis_connection = CacheConnection()
+
+        with self.assertRaises(RedisConnectionError):
+            redis_connection.get_validate_card_password(
+                card_id='1290543:4533547',
+                account_id='5e31dda992609f001cbfb2a0'
+            )
