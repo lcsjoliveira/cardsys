@@ -8,3 +8,7 @@ class InvalidCardNumberException(Exception):
 
 class InvalidCardStatusException(Exception):
     """Raised when parse card failed"""
+
+
+class InvalidCardPasswordException(Exception):
+    """ Raised when password is invalid """

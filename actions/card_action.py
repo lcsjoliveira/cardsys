@@ -14,7 +14,10 @@ from utilslib.exceptions.validations import (
     RequiredFieldsError
 )
 
-from exceptions.card import RetrieveCardFailedException
+from exceptions.card import (
+    RetrieveCardFailedException,
+    InvalidCardPasswordException
+)
 from exceptions.dmcard import RecentlyChangedDueDate, IncreasePeriodNotAllowed
 from exceptions.invoice import CardDoesNotBelongToClient
 from parsers.dmcard.dmcard import DMCardParser
@@ -30,6 +33,7 @@ from services.invoices import InvoicesService
 from utils.system_messages import (
     CRITICAL_ERROR,
     VALIDATED_CARD_PASSWORD,
+    INVALID_CARD_PASSWORD,
     PROBLEM_RETRIEVING_CARDS,
     CARD_NOT_FOUND,
     CVC_CARD,
@@ -514,41 +518,30 @@ class CardAction:
             )
 
         except (RequestError, ServerException):
-            LOGGER.critical('The server card temporary password is currently unavailable')
+            LOGGER.critical('The server validate card password is currently unavailable')
             return response_generator.generate(
+                data={},
                 message=[SERVICE_UNAVAILABLE],
                 status_code=503,
                 token=account_data.get('token')
             )
 
-        except RequiredFieldsError as error:
-            LOGGER.info("missing required field")
+        except InvalidCardPasswordException as error:
+            LOGGER.info("Invalid password")
 
             return response_generator.generate(
-                message=messages,
-                status_code=422,
-                token=account_data.get('token')
-            )
-
-        except InvalidFieldValueError as error:
-            LOGGER.info(f"Invalid value to fields {error.invalid_fields}")
-            messages = []
-            for field in error.invalid_fields:
-                message = INVALID_VALUE
-                message["field"] = field
-                messages.append({**message})
-
-            return response_generator.generate(
-                message=messages,
+                data={},
+                message=INVALID_CARD_PASSWORD,
                 status_code=422,
                 token=account_data.get('token')
             )
 
         except Exception:
             LOGGER.debug(traceback.format_exc())
-            LOGGER.critical('Unknow error on card temporary password')
+            LOGGER.critical('Unknow error on validate card password')
 
             return response_generator.generate(
+                data={},
                 message=[CRITICAL_ERROR],
                 status_code=500,
                 token=account_data.get('token')

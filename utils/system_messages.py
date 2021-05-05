@@ -6,6 +6,7 @@ PROBLEM_RETRIEVING_CARD_TRANSACTIONS = {"code": "E115",
 INVALID_DATE_FORMAT = {'code': 'E031', 'message': "Invalid date format"}
 INVALID_CARD_NUMBER = {'code': 'E149', 'message': "Card must be a 4 digit number"}
 VALIDATED_CARD_PASSWORD = {'code': 'I013', 'message': 'Valid password'}
+INVALID_CARD_PASSWORD = {'code': 'I033', 'message': 'Invalid password'}
 BLOCK_CARD = {'code': 'I026', 'message': 'Card successfully blocked'}
 UNBLOCK_CARD = {'code': 'I027', 'message': 'Card successfully unblocked'}
 CARD_NOT_FOUND = {'code': 'E235', 'message': 'Card not found'}
