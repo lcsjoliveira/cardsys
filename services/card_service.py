@@ -2,6 +2,8 @@
 
 from datetime import time, datetime, timedelta
 
+from connections.cache import CacheConnection
+
 import settings
 from connections.dmcard import DMCardConnection
 from exceptions.dmcard import (
@@ -162,7 +164,7 @@ class CardService:
     def is_enable_to_increase_limit(self, check_time, start_time=time(6, 0), end_time=time(23, 0)) -> bool:
         return start_time <= check_time <= end_time
 
-    def validate_password(self, payload: dict, card_id: str, tax_id: str) -> bool:
+    def validate_password(self, payload: dict, card_id: str, tax_id: str, account_id: str) -> None:
         # DMCardParser().service_validate_password(data=payload)
         # Validar payload
         password = payload.get('password')
@@ -179,3 +181,9 @@ class CardService:
             card_id=card_id,
             tax_id=tax_id
         )
+        if response is True:
+            CacheConnection.save_validate_card_password(
+                card_id=card_id,
+                account_id=account_id,
+                validate_password=True
+            )

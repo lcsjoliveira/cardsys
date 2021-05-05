@@ -504,12 +504,14 @@ class CardAction:
             LOGGER.debug('Card validate password')
             body = await request.json()
             tax_id = account_data.get('account', {}).get('tax_id')
+            account_id = account_data.get('account', {}).get('id')
             card_id = request.path_params.get('card_id')
 
-            message = CardService().validate_password(
+            CardService().validate_password(
                 payload=body,
                 card_id=card_id,
-                tax_id=tax_id
+                tax_id=tax_id,
+                account_id=account_id
             )
 
             return response_generator.generate(
