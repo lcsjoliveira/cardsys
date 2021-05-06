@@ -165,7 +165,7 @@ class CardService:
         return start_time <= check_time <= end_time
 
     def verify_password(self, account_id: str, card_id: str) -> None:
-        card_id = DMParser().card_id_to_dmcard(card_id=card_id)
+        card_id = card_id.replace('_', ':')
         cache_connection = CacheConnection()
         value = cache_connection.get_validate_card_password(account_id=account_id, card_id=card_id)
         if value is True:
