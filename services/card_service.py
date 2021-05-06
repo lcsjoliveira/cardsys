@@ -166,8 +166,7 @@ class CardService:
         return start_time <= check_time <= end_time
 
     def validate_password(self, payload: dict, card_id: str, tax_id: str, account_id: str) -> None:
-        # DMCardParser().service_validate_password(data=payload)
-        # Validar payload
+        PayloadValidation().payload_validate_password(data=payload)
         password = payload.get('password')
         card_list = self.get_customer_cards_by_tax_id(tax_id=tax_id)
         card_end = ''

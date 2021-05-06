@@ -520,6 +520,34 @@ class CardAction:
                 token=account_data.get('token')
             )
 
+        except RequiredFieldsError as error:
+            LOGGER.info("missing required field")
+            messages = []
+            for field in error.missing_fields:
+                message = MISSING_REQUIRED_FIELDS
+                message["field"] = field
+                messages.append(message)
+
+            return response_generator.generate(
+                message=messages,
+                status_code=422,
+                token=account_data.get('token')
+            )
+
+        except InvalidFieldValueError as error:
+            LOGGER.info(f"Invalid value to fields {error.invalid_fields}")
+            messages = []
+            for field in error.invalid_fields:
+                message = INVALID_VALUE
+                message["field"] = field
+                messages.append({**message})
+
+            return response_generator.generate(
+                message=messages,
+                status_code=422,
+                token=account_data.get('token')
+            )
+
         except InvalidCardPasswordException as error:
             LOGGER.info("Invalid password")
 

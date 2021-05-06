@@ -28,3 +28,21 @@ class PayloadValidation:
             raise InvalidFieldValueError(invalid_fields)
 
         return True
+
+    def payload_validate_password(self, data: dict) -> bool:
+        """
+            Exceptions:
+                - utilslib.exceptions.validations.RequiredFieldsError: Raises when some field is missing
+                - utilslib.exceptions.validations.InvalidFieldValueError: Raises when some field value is invalid
+        """
+        invalid_fields = []
+        self.base_validator.required_fields(['password'], data)
+        password = data.get('password')
+
+        if not isinstance(password, str) or not password.isdigit() or not len(password) in {4, 6}:
+            invalid_fields.append('password')
+
+        if invalid_fields:
+            raise InvalidFieldValueError(invalid_fields)
+
+        return True
