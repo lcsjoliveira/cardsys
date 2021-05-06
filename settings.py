@@ -14,6 +14,7 @@ VAR_PATH = f'/deploy_configs/{ENVIRONMENT}'
 SERVICE_PORT = os.environ.get('SERVICE_PORT', default=4000)
 SERVICE_HOST = os.environ.get('SERVICE_HOST', default='0.0.0.0')
 AWS_SSM_URL = os.environ.get('AWS_SSM_URL', default=None)
+REDIS_DB_URL = os.environ.get('REDIS_DB_URL')
 
 # Dynamic vars
 AUTH_URL = None

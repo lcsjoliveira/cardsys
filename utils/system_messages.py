@@ -70,3 +70,6 @@ ESTABLISHMENT_DOES_NOT_ALLOW_LIMIT_INCREASE = {
     'code': 'E260',
     'message': 'Card {name} currently does not allow increase limit requests'
 }
+INVALID_CARD = {'code': 'E???', 'message': "Invalid card"}  # TODO code error number
+CANCELED_CARD = {'code': 'E???', 'message': "Canceled card"}  # TODO code error number
+GO_TO_THE_STORE = {'code': 'E???', 'message': "Necessary to go to the store"}  # TODO code error number

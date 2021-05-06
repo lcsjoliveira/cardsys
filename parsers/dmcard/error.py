@@ -18,7 +18,10 @@ from utils.system_messages import (
     PASSWORD_CANNOT_BE_BIRTH_DATE,
     PASSWORD_CANNOT_BE_THE_SAME,
     NEW_PASSWORD_IS_INVALID,
-    ESTABLISHMENT_DOES_NOT_ALLOW_LIMIT_INCREASE
+    ESTABLISHMENT_DOES_NOT_ALLOW_LIMIT_INCREASE,
+    INVALID_CARD,
+    CANCELED_CARD,
+    GO_TO_THE_STORE
 )
 
 LOGGER = logging.getLogger("sLogger")
@@ -249,5 +252,36 @@ class ErrorMessage:  # pylint: disable=R0904
                 return ESTABLISHMENT_DOES_NOT_ALLOW_LIMIT_INCREASE, {
                     "name": value_match.group(1)
                 }
+
+        return None, None
+
+    def validate_password_invalid_card(self, message: dict) -> (dict, dict):
+        LOGGER.debug("Checking if the error is invalid card")
+        if message.get("Message"):
+            regex = re.compile(r"Cartão inválido! Entre em contato com o SAC.")
+            if re.match(regex, message.get("Message")):
+                LOGGER.debug("Is invalid card")
+                return INVALID_CARD, {}
+
+        return None, None
+
+    def validate_password_card_canceled(self, message: dict) -> (dict, dict):
+        LOGGER.debug("Checking if the error is canceled card")
+        if message.get("Message"):
+            regex = re.compile(r"Cartão cancelado! Entre em contato com o SAC.")
+            if re.match(regex, message.get("Message")):
+                LOGGER.debug("Is canceled card")
+                return CANCELED_CARD, {}
+
+        return None, None
+
+    def validate_password_necessary_to_go_to_the_store(self, message: dict) -> (dict, dict):
+        LOGGER.debug("Checking if the error is necessary to go to the store")
+        if message.get("Message"):
+            regex = re.compile(r"Prezado cliente, é necessário dirigir-se a loja para realizar \(re\)cadastramento "
+                               r"de sua senha. Qualquer dúvida em contato com o SAC.")
+            if re.match(regex, message.get("Message")):
+                LOGGER.debug("Is canceled card")
+                return GO_TO_THE_STORE, {}
 
         return None, None

@@ -6,6 +6,7 @@ from utilslib.exceptions.server import (
     ServerException
 )
 
+from exceptions.card import InvalidCardPasswordException
 from exceptions.dmcard import RecentlyChangedDueDate
 from parsers.dmcard.error import ErrorMessage
 
@@ -362,16 +363,22 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
             if response.get('IsValid') is True:
                 LOGGER.debug('Validate password at DMCard Api proxy successfully')
                 return response.get('IsValid')
-            LOGGER.error('Unexpected response from DMCard Api proxy validate password')
+            elif response.get('IsValid') is False:
+                raise InvalidCardPasswordException
+            LOGGER.debug('Unexpected response from DMCard Api proxy validate password')
             raise RequestError(code=200, body=response)
+
+        except InvalidCardPasswordException as error:
+            LOGGER.debug("Error because the password is invalid")
+            raise error
 
         except RequestError as error:
             raise error
 
         except ServerException as error:
-            LOGGER.debug("DMCard validate password endpoint is off")
+            LOGGER.debug("DMCard Api proxy validate password endpoint is off")
             raise error
 
         except Exception as error:
-            LOGGER.critical("Unkown error on DMCard validate password endpoint")
+            LOGGER.critical("Unkown error on DMCard Api proxy validate password endpoint")
             raise ServerException from error
