@@ -6,7 +6,6 @@ PROBLEM_RETRIEVING_CARD_TRANSACTIONS = {"code": "E115",
 INVALID_DATE_FORMAT = {'code': 'E031', 'message': "Invalid date format"}
 INVALID_CARD_NUMBER = {'code': 'E149', 'message': "Card must be a 4 digit number"}
 VALIDATED_CARD_PASSWORD = {'code': 'I013', 'message': 'Valid password'}
-INVALID_CARD_PASSWORD = {'code': 'I033', 'message': 'Invalid password'}
 BLOCK_CARD = {'code': 'I026', 'message': 'Card successfully blocked'}
 UNBLOCK_CARD = {'code': 'I027', 'message': 'Card successfully unblocked'}
 CARD_NOT_FOUND = {'code': 'E235', 'message': 'Card not found'}
@@ -70,6 +69,6 @@ ESTABLISHMENT_DOES_NOT_ALLOW_LIMIT_INCREASE = {
     'code': 'E260',
     'message': 'Card {name} currently does not allow increase limit requests'
 }
-INVALID_CARD = {'code': 'E???', 'message': "Invalid card"}  # TODO code error number
-CANCELED_CARD = {'code': 'E???', 'message': "Canceled card"}  # TODO code error number
-GO_TO_THE_STORE = {'code': 'E???', 'message': "Necessary to go to the store"}  # TODO code error number
+INVALID_CARD = {'code': 'E033', 'message': 'Invalid card! Please contact SAC.'}
+CANCELED_CARD = {'code': 'E034', 'message': 'Card canceled! Please contact SAC.'}
+GO_TO_THE_STORE = {'code': 'E035', 'message': "Necessary to go to the store"}

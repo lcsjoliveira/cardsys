@@ -2,9 +2,8 @@
 
 from datetime import time, datetime, timedelta
 
-from connections.cache import CacheConnection
-
 import settings
+from connections.cache import CacheConnection
 from connections.dmcard import DMCardConnection
 from exceptions.card import DoesNotBelongException
 from exceptions.dmcard import (

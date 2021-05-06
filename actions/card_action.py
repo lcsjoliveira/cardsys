@@ -32,8 +32,10 @@ from services.invoice_expiration_card import InvoiceExpirationService
 from services.invoices import InvoicesService
 from utils.system_messages import (
     CRITICAL_ERROR,
-    VALIDATED_CARD_PASSWORD,
-    INVALID_CARD_PASSWORD,
+    # VALIDATED_CARD_PASSWORD,
+    INVALID_CARD,
+    CANCELED_CARD,
+    GO_TO_THE_STORE,
     PROBLEM_RETRIEVING_CARDS,
     CARD_NOT_FOUND,
     CVC_CARD,
