@@ -16,7 +16,7 @@ from utilslib.exceptions.validations import (
 
 from exceptions.card import (
     RetrieveCardFailedException,
-    InvalidCardPasswordException
+    InvalidCardPasswordException, DoesNotBelongException
 )
 from exceptions.dmcard import RecentlyChangedDueDate, IncreasePeriodNotAllowed
 from exceptions.invoice import CardDoesNotBelongToClient
@@ -527,6 +527,14 @@ class CardAction:
                 data={},
                 message=INVALID_CARD_PASSWORD,
                 status_code=422,
+                token=account_data.get('token')
+            )
+
+        except DoesNotBelongException:
+            LOGGER.debug('Card id does not belong to the user')
+            return response_generator.generate(
+                message=[CARD_NOT_FOUND],
+                status_code=404,
                 token=account_data.get('token')
             )
 

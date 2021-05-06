@@ -6,6 +6,7 @@ from connections.cache import CacheConnection
 
 import settings
 from connections.dmcard import DMCardConnection
+from exceptions.card import DoesNotBelongException
 from exceptions.dmcard import (
     RetrieveCardFailedException,
     InvalidCardNumberException,
@@ -174,7 +175,7 @@ class CardService:
             if card_id == card.get('id'):
                 card_end = card.get('card')[-4:]
         if not card_end:
-            print('hola')  # retornar erro “card not found“ (E235)
+            raise DoesNotBelongException
 
         dmcard_connection = DMCardConnection(settings.DM_CARD_PROXY_API_URL)
         validate_password_payload = DMCardParser().validate_password_payload(password=password, card_end=card_end)
