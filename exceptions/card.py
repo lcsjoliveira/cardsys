@@ -8,3 +8,7 @@ class InvalidCardNumberException(Exception):
 
 class InvalidCardStatusException(Exception):
     """Raised when parse card failed"""
+
+
+class DoesNotBelongException(Exception):
+    """ Raised when card does not belong to the user """
