@@ -71,7 +71,7 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
                     messages=messages,
                     data=data
                 )
-            LOGGER.debug(f'Unexpected response from DMCard update card invoice expiration')
+            LOGGER.debug('Unexpected response from DMCard update card invoice expiration')
             raise RequestError(code=200, body=response)
 
         except RecentlyChangedDueDate as error:
