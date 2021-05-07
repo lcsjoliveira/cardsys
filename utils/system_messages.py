@@ -69,6 +69,6 @@ ESTABLISHMENT_DOES_NOT_ALLOW_LIMIT_INCREASE = {
     'code': 'E260',
     'message': 'Card {name} currently does not allow increase limit requests'
 }
-INVALID_CARD = {'code': 'E033', 'message': 'Invalid card! Please contact SAC.'}
-CANCELED_CARD = {'code': 'E034', 'message': 'Card canceled! Please contact SAC.'}
-GO_TO_THE_STORE = {'code': 'E035', 'message': "Necessary to go to the store"}
+INVALID_CARD = {'code': 'E262', 'message': 'Invalid card! Please contact SAC.'}
+CANCELED_CARD = {'code': 'E263', 'message': 'Card canceled! Please contact SAC.'}
+GO_TO_THE_STORE = {'code': 'E264', 'message': "Necessary to go to the store"}
