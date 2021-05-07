@@ -32,7 +32,7 @@ from services.invoice_expiration_card import InvoiceExpirationService
 from services.invoices import InvoicesService
 from utils.system_messages import (
     CRITICAL_ERROR,
-    # VALIDATED_CARD_PASSWORD,
+    VALIDATED_CARD_PASSWORD,
     INVALID_CARD,
     CANCELED_CARD,
     GO_TO_THE_STORE,
@@ -44,7 +44,8 @@ from utils.system_messages import (
     INVALID_VALUE,
     MISSING_REQUIRED_FIELDS,
     CARD_CONTACT_NOT_FOUND,
-    INCREASE_LIMIT
+    INCREASE_LIMIT,
+    INVALID_CARD_PASSWORD
 )
 
 LOGGER = logging.getLogger('sLogger')

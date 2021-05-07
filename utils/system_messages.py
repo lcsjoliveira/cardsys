@@ -71,4 +71,5 @@ ESTABLISHMENT_DOES_NOT_ALLOW_LIMIT_INCREASE = {
 }
 INVALID_CARD = {'code': 'E262', 'message': 'Invalid card! Please contact SAC.'}
 CANCELED_CARD = {'code': 'E263', 'message': 'Card canceled! Please contact SAC.'}
-GO_TO_THE_STORE = {'code': 'E264', 'message': "Necessary to go to the store"}
+GO_TO_THE_STORE = {'code': 'E264', 'message': 'Necessary to go to the store'}
+INVALID_CARD_PASSWORD = {'code': 'I264', 'message': 'Invalid password'}

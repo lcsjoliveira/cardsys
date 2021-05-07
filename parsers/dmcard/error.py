@@ -281,7 +281,7 @@ class ErrorMessage:  # pylint: disable=R0904
             regex = re.compile(r"Prezado cliente, é necessário dirigir-se a loja para realizar \(re\)cadastramento "
                                r"de sua senha. Qualquer dúvida em contato com o SAC.")
             if re.match(regex, message.get("Message")):
-                LOGGER.debug("Is canceled card")
+                LOGGER.debug("Necessary to go to the store")
                 return GO_TO_THE_STORE, {}
 
         return None, None
