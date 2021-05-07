@@ -103,24 +103,6 @@ class CardParserTest(unittest.TestCase):  # pylint: disable=R0904
 
         assert cards == []
 
-    def test_closing_invoice_date(self):
-        card_parser = CardParser()
-        result = card_parser.get_date(
-            better_shop_day=4,
-            days=-1,
-            today=datetime.strptime('29/03/2021', '%d/%m/%Y')
-        )
-        assert result == '03/04'
-
-    def test_expiration_date(self):
-        card_parser = CardParser()
-        result = card_parser.get_date(
-            better_shop_day=4,
-            days=14,
-            today=datetime.strptime('29/03/2021', '%d/%m/%Y')
-        )
-        assert result == '18/04'
-
     def test_card_blocked_without_identifying_the_reason(self):
         card_parser = CardParser()
 
@@ -161,3 +143,13 @@ class CardParserTest(unittest.TestCase):  # pylint: disable=R0904
         }
         result = CardParser().increase_limit(response=response)
         assert result == {'value': 200.0}
+
+    def test_card_has_invoice_expiration_date(self):
+        card_parser = CardParser()
+
+        cards = card_parser.cards_list(
+            card_list=CARD_LIST_CLIENT_Q_103
+        )
+
+        assert cards[0]["invoice_expiration_date"] == "11/06"
+        assert cards[0]["closing_invoice_date"] == "27/05"
