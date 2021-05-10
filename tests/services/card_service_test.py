@@ -173,8 +173,13 @@ class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
             }
 
         )
+        self.mocker.patch.object(
+            CardService,
+            'get_customer_cards_by_tax_id',
+            return_value=[{'id': '4286275_6519123'}]
+        )
 
-        card_id = '4286275:6519123'
+        card_id = '4286275_6519123'
         tax_id = '64085946030'
         card_interface = CardService()
 
@@ -195,8 +200,13 @@ class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
                 body=''
             )
         )
+        self.mocker.patch.object(
+            CardService,
+            'get_customer_cards_by_tax_id',
+            return_value=[{'id': '4286275_6519123'}]
+        )
 
-        card_id = '4286275:6519123'
+        card_id = '4286275_6519123'
         tax_id = '64085946030'
         card_interface = CardService()
 
@@ -218,8 +228,13 @@ class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
                 'melhorDiaCompra': 28
             }
         )
+        self.mocker.patch.object(
+            CardService,
+            'get_customer_cards_by_tax_id',
+            return_value=[{'id': '4286275_6519123'}]
+        )
 
-        card_id = '4286275:6519123'
+        card_id = '4286275_6519123'
         tax_id = '64085946030'
         card_interface = CardService()
 
