@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ## Release [0.15.0] - 2021-05-10
 ### Added
 - Added verify password endpoint [Ramiro Alvaro](https://github.com/ramiroalvaro)
+### Fixed
+- Error message handle [Allan Santos](https://github.com/allsou)
 
 ## Release [0.14.4] - 2021-05-07
 ### Fixed
