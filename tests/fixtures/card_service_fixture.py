@@ -5,6 +5,17 @@ def mock_card_response():
     """ Mock dmcard card api response """
     return [
         {
+            "account_id": 2618783,
+            "id": "2618783:7778798",
+            "created_at": "2020-11-20T00:00:00",
+            "expiration_date": "1125",
+            "card_type": "PL",
+            "is_provisional": False,
+            "provisional_card_link": "https://www.cachemonet.com",
+            "client_status": "L",
+            "client_status_reason": 8,
+            "invoice_expiration_date": "11/06",
+            "closing_invoice_date": "27/05",
             "card": "6048 **** **** 5777",
             "better_shop_day": 14,
             "total_limit": 550.00,
@@ -14,6 +25,17 @@ def mock_card_response():
             "status": "B"
         },
         {
+            "account_id": 2618783,
+            "id": "2618783:7778798",
+            "created_at": "2020-11-20T00:00:00",
+            "expiration_date": "1125",
+            "card_type": "PL",
+            "is_provisional": False,
+            "provisional_card_link": "https://www.cachemonet.com",
+            "client_status": "L",
+            "client_status_reason": 8,
+            "invoice_expiration_date": "11/06",
+            "closing_invoice_date": "27/05",
             "card": "6048 **** **** 3800",
             "better_shop_day": 14,
             "total_limit": 550.00,
@@ -27,6 +49,12 @@ def mock_card_response():
 
 CARD_LIST = [
     {
+        "account_id": 2618783,
+        "created_at": "2020-11-20T00:00:00",
+        "card_type": "PL",
+        "provisional_card_link": "https://www.cachemonet.com",
+        "invoice_expiration_date": "11/06",
+        "closing_invoice_date": "27/05",
         "id": "1439542:2101826",
         "card": "6048 **** **** 5777",
         "better_shop_day": 14,
@@ -41,6 +69,12 @@ CARD_LIST = [
         "expiration_date": "1250"
     },
     {
+        "account_id": 2618783,
+        "created_at": "2020-11-20T00:00:00",
+        "card_type": "PL",
+        "provisional_card_link": "https://www.cachemonet.com",
+        "invoice_expiration_date": "11/06",
+        "closing_invoice_date": "27/05",
         "id": "1439542:2101829",
         "card": "6048 **** **** 3800",
         "better_shop_day": 14,
@@ -58,6 +92,11 @@ CARD_LIST = [
 
 CARD_LIST_CLIENT_Q_100 = [
     {
+        "account_id": 2618783,
+        "card_type": "PL",
+        "provisional_card_link": "https://www.cachemonet.com",
+        "invoice_expiration_date": "11/06",
+        "closing_invoice_date": "27/05",
         "id": "2550567:4533765",
         "card": "9955 **** **** 6519",
         "created_at": "2021-02-10T15:01:25.939Z",
@@ -76,6 +115,11 @@ CARD_LIST_CLIENT_Q_100 = [
 
 CARD_LIST_CLIENT_Q_102 = [
     {
+        "account_id": 2618783,
+        "card_type": "PL",
+        "provisional_card_link": "https://www.cachemonet.com",
+        "invoice_expiration_date": "11/06",
+        "closing_invoice_date": "27/05",
         "id": "2550567:4533765",
         "card": "9955 **** **** 6519",
         "created_at": "2021-02-10T15:01:25.939Z",
@@ -94,6 +138,11 @@ CARD_LIST_CLIENT_Q_102 = [
 
 CARD_LIST_CLIENT_Q_103 = [
     {
+        "account_id": 2618783,
+        "card_type": "PL",
+        "provisional_card_link": "https://www.cachemonet.com",
+        "invoice_expiration_date": "11/06",
+        "closing_invoice_date": "27/05",
         "id": "2550567:4533765",
         "card": "9955 **** **** 6519",
         "created_at": "2021-02-10T15:01:25.939Z",
@@ -112,6 +161,11 @@ CARD_LIST_CLIENT_Q_103 = [
 
 CARD_LIST_CLIENT_B = [
     {
+        "account_id": 2618783,
+        "card_type": "PL",
+        "provisional_card_link": "https://www.cachemonet.com",
+        "invoice_expiration_date": "11/06",
+        "closing_invoice_date": "27/05",
         "id": "2550567:4533765",
         "card": "9955 **** **** 6519",
         "created_at": "2021-02-10T15:01:25.939Z",
@@ -130,6 +184,11 @@ CARD_LIST_CLIENT_B = [
 
 CARD_LIST_CLIENT_J = [
     {
+        "account_id": 2618783,
+        "card_type": "PL",
+        "provisional_card_link": "https://www.cachemonet.com",
+        "invoice_expiration_date": "11/06",
+        "closing_invoice_date": "27/05",
         "id": "2550567:4533765",
         "card": "9955 **** **** 6519",
         "created_at": "2021-02-10T15:01:25.939Z",
@@ -148,6 +207,11 @@ CARD_LIST_CLIENT_J = [
 
 CARD_LIST_CLIENT_C = [
     {
+        "account_id": 2618783,
+        "card_type": "PL",
+        "provisional_card_link": "https://www.cachemonet.com",
+        "invoice_expiration_date": "11/06",
+        "closing_invoice_date": "27/05",
         "id": "445324:4533765",
         "card": "1233 **** **** 5566",
         "created_at": "2021-02-10T15:01:25.939Z",
@@ -166,6 +230,11 @@ CARD_LIST_CLIENT_C = [
 
 CARD_LIST_CLIENT_U = [
     {
+        "account_id": 2618783,
+        "card_type": "PL",
+        "provisional_card_link": "https://www.cachemonet.com",
+        "invoice_expiration_date": "11/06",
+        "closing_invoice_date": "27/05",
         "id": "2550567:4533765",
         "card": "9955 **** **** 6519",
         "created_at": "2021-02-10T15:01:25.939Z",
@@ -184,6 +253,11 @@ CARD_LIST_CLIENT_U = [
 
 CARD_LIST_CLIENT_L = [
     {
+        "account_id": 2618783,
+        "card_type": "PL",
+        "provisional_card_link": "https://www.cachemonet.com",
+        "invoice_expiration_date": "11/06",
+        "closing_invoice_date": "27/05",
         "id": "2550567:4533765",
         "card": "9955 **** **** 6519",
         "created_at": "2021-02-10T15:01:25.939Z",
@@ -202,6 +276,11 @@ CARD_LIST_CLIENT_L = [
 
 CARD_LIST_OTHER_CLIENTS = [
     {
+        "account_id": 2618783,
+        "card_type": "PL",
+        "provisional_card_link": "https://www.cachemonet.com",
+        "invoice_expiration_date": "11/06",
+        "closing_invoice_date": "27/05",
         "id": "2550567:4533765",
         "card": "9955 **** **** 6519",
         "created_at": "2021-02-10T15:01:25.939Z",
@@ -268,6 +347,9 @@ def mock_card_list_http_call():
 
 INVOICE_CARDS = [
     {
+        "account_id": 2618783,
+        "invoice_expiration_date": "11/06",
+        "closing_invoice_date": "27/05",
         "id": "8036014:9984008",
         "card": "2228 **** **** 0000",
         "created_at": "2020-08-19T14:44:28.027",
@@ -288,6 +370,11 @@ INVOICE_CARDS = [
 
 CARD_LIST_CLIENT_Q = [
     {
+        "account_id": 2618783,
+        "card_type": "PL",
+        "provisional_card_link": "https://www.cachemonet.com",
+        "invoice_expiration_date": "11/06",
+        "closing_invoice_date": "27/05",
         "id": "8350367:2533563",
         "card": "7733 **** **** 4137",
         "created_at": "2021-04-09T15:01:25.939Z",
