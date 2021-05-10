@@ -4,6 +4,7 @@ from datetime import time, datetime, timedelta
 
 import settings
 from connections.dmcard import DMCardConnection
+from exceptions.card import DoesNotBelongException
 from exceptions.dmcard import (
     RetrieveCardFailedException,
     InvalidCardNumberException,
@@ -103,6 +104,11 @@ class CardService:
         if self.is_not_allowed_time_to_update_card_invoice_expiration():
             LOGGER.debug('Not allowed time to update card invoice expiration')
             raise ChangePeriodNotAllowed()
+
+        card_list = self.get_customer_cards_by_tax_id(tax_id=tax_id)
+        set_card_ids = {card.get('id') for card in card_list}
+        if card_id not in set_card_ids:
+            raise DoesNotBelongException
 
         card_id = DMParser().card_id_to_dmcard(card_id=card_id)
 
