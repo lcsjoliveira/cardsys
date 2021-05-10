@@ -21,7 +21,7 @@ from utils.system_messages import (
     ESTABLISHMENT_DOES_NOT_ALLOW_LIMIT_INCREASE,
     INVALID_CARD,
     CANCELED_CARD,
-    GO_TO_THE_STORE
+    MUST_RENEW_PASSWORD_REGISTRATION
 )
 
 LOGGER = logging.getLogger("sLogger")
@@ -275,13 +275,13 @@ class ErrorMessage:  # pylint: disable=R0904
 
         return None, None
 
-    def validate_password_necessary_to_go_to_the_store(self, message: dict) -> (dict, dict):
+    def validate_password_renew_registration(self, message: dict) -> (dict, dict):
         LOGGER.debug("Checking if the error is necessary to go to the store")
         if message.get("Message"):
             regex = re.compile(r"Prezado cliente, é necessário dirigir-se a loja para realizar \(re\)cadastramento "
                                r"de sua senha. Qualquer dúvida em contato com o SAC.")
             if re.match(regex, message.get("Message")):
-                LOGGER.debug("Necessary to go to the store")
-                return GO_TO_THE_STORE, {}
+                LOGGER.debug("It is necessary to re-register your password")
+                return MUST_RENEW_PASSWORD_REGISTRATION, {}
 
         return None, None

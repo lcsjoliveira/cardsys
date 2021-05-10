@@ -20,7 +20,7 @@ from utils.system_messages import (
     COMUNICATION_ERROR,
     INVALID_CARD,
     CANCELED_CARD,
-    GO_TO_THE_STORE
+    MUST_RENEW_PASSWORD_REGISTRATION
 )
 
 ENABLE_DAY = (datetime.now().date() + timedelta(days=40)).strftime('%d/%m/%Y')
@@ -45,7 +45,7 @@ ERRORS_RESULT = [
     (ESTABLISHMENT_DOES_NOT_ALLOW_LIMIT_INCREASE, {"name": "MERCADINHO PIRATININGA"}),
     (INVALID_CARD, {}),
     (CANCELED_CARD, {}),
-    (GO_TO_THE_STORE, {}),
+    (MUST_RENEW_PASSWORD_REGISTRATION, {}),
     (COMUNICATION_ERROR, {})
 ]
 

@@ -35,7 +35,7 @@ from utils.system_messages import (
     VALIDATED_CARD_PASSWORD,
     INVALID_CARD,
     CANCELED_CARD,
-    GO_TO_THE_STORE,
+    MUST_RENEW_PASSWORD_REGISTRATION,
     PROBLEM_RETRIEVING_CARDS,
     CARD_NOT_FOUND,
     CVC_CARD,
@@ -533,7 +533,7 @@ class CardAction:
 
             return response_generator.generate(
                 message=messages,
-                status_code=422,
+                status_code=400,
                 token=account_data.get('token')
             )
 
