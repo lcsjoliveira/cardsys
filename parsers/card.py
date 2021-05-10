@@ -1,7 +1,6 @@
 import logging
 import re
-from datetime import datetime, timedelta
-from dateutil.relativedelta import relativedelta
+from datetime import datetime
 
 from exceptions.card import InvalidCardStatusException
 from utils.system_messages import (
