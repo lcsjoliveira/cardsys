@@ -37,3 +37,7 @@ class IncreasePeriodNotAllowed(Exception):
             'start_time': '06:00',
             'end_time': '23:00'
         }
+
+
+class PasswordValidationIsRequired(Exception):
+    """ Raised when password has not been validated """

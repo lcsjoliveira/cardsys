@@ -54,7 +54,7 @@ class Router:
                 methods=['POST']
             ),
             Route(
-                f'{BASE_PATH}/card/' + '{card_id}' + '/invoice_expiration',
+                f'{BASE_PATH}/card/{{card_id}}/invoice_expiration',
                 CardAction().change_card_invoice_expire_day,
                 methods=['PATCH']
             ),
@@ -72,5 +72,10 @@ class Router:
                 f'{BASE_PATH}/card/{{card_id}}/increase_limit',
                 CardAction().increase_limit,
                 methods=['POST']
+            ),
+            Route(
+                f'{BASE_PATH}/card/{{card_id}}/validate_password/verify',
+                CardAction().verify_password,
+                methods=['GET']
             )
         ]
