@@ -1721,6 +1721,45 @@
               }
             }
           },
+          "400": {
+            "description": "Missing required field",
+            "schema": {
+              "properties": {
+                "data": {
+                  "type": "object"
+                },
+                "message": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "example": [
+                    {
+                      "code": "E019",
+                      "message": "Missing required field",
+                      "field": [
+                        "password"
+                      ]
+                    }
+                  ]
+                },
+                "notice": {
+                  "example": []
+                },
+                "token": {
+                  "type": "string"
+                }
+              }
+            }
+          },
           "404": {
             "description": "Card not found",
             "schema": {
@@ -1758,7 +1797,7 @@
             }
           },
           "422": {
-            "description": "Invalid password",
+            "description": "Invalid value to key",
             "schema": {
               "properties": {
                 "data": {
@@ -1779,8 +1818,11 @@
                   },
                   "example": [
                     {
-                      "code": "I033",
-                      "message": "Invalid password"
+                      "code": "E153",
+                      "message": "Invalid value to key",
+                      "field": [
+                        "password"
+                      ]
                     }
                   ]
                 },
