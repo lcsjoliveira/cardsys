@@ -276,7 +276,7 @@ class ErrorMessage:  # pylint: disable=R0904
         return None, None
 
     def validate_password_renew_registration(self, message: dict) -> (dict, dict):
-        LOGGER.debug("Checking if the error is necessary to go to the store")
+        LOGGER.debug("Checking if the error is necessary to re-register your password")
         if message.get("Message"):
             regex = re.compile(r"Prezado cliente, é necessário dirigir-se a loja para realizar \(re\)cadastramento "
                                r"de sua senha. Qualquer dúvida em contato com o SAC.")

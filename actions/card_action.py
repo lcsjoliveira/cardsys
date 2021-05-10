@@ -16,7 +16,7 @@ from utilslib.exceptions.validations import (
 
 from exceptions.card import (
     RetrieveCardFailedException,
-    InvalidCardPasswordException, DoesNotBelongException
+    DoesNotBelongException
 )
 from exceptions.dmcard import RecentlyChangedDueDate, IncreasePeriodNotAllowed
 from exceptions.invoice import CardDoesNotBelongToClient
@@ -32,10 +32,6 @@ from services.invoice_expiration_card import InvoiceExpirationService
 from services.invoices import InvoicesService
 from utils.system_messages import (
     CRITICAL_ERROR,
-    VALIDATED_CARD_PASSWORD,
-    INVALID_CARD,
-    CANCELED_CARD,
-    MUST_RENEW_PASSWORD_REGISTRATION,
     PROBLEM_RETRIEVING_CARDS,
     CARD_NOT_FOUND,
     CVC_CARD,
@@ -44,8 +40,7 @@ from utils.system_messages import (
     INVALID_VALUE,
     MISSING_REQUIRED_FIELDS,
     CARD_CONTACT_NOT_FOUND,
-    INCREASE_LIMIT,
-    INVALID_CARD_PASSWORD
+    INCREASE_LIMIT
 )
 
 LOGGER = logging.getLogger('sLogger')
@@ -510,7 +505,7 @@ class CardAction:
             account_id = account_data.get('account', {}).get('id')
             card_id = request.path_params.get('card_id')
 
-            CardService().validate_password(
+            message = CardService().validate_password(
                 payload=body,
                 card_id=card_id,
                 tax_id=tax_id,
@@ -519,7 +514,7 @@ class CardAction:
 
             return response_generator.generate(
                 data={},
-                message=[VALIDATED_CARD_PASSWORD],
+                message=[message],
                 token=account_data.get('token')
             )
 
@@ -547,16 +542,6 @@ class CardAction:
 
             return response_generator.generate(
                 message=messages,
-                status_code=422,
-                token=account_data.get('token')
-            )
-
-        except InvalidCardPasswordException as error:
-            LOGGER.info("Invalid password")
-
-            return response_generator.generate(
-                data={},
-                message=INVALID_CARD_PASSWORD,
                 status_code=422,
                 token=account_data.get('token')
             )

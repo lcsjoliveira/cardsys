@@ -16,6 +16,7 @@ from parsers.card import CardParser
 from parsers.dmcard.dmcard import DMCardParser
 from parsers.dm_parser import DMCardParser as DMParser
 from settings import LOGGER
+from utils.system_messages import VALIDATED_CARD_PASSWORD, INVALID_CARD_PASSWORD
 from validations.payload import PayloadValidation
 
 FORBIDDEN_PERIOD_START_TIME = time(0)
@@ -164,7 +165,7 @@ class CardService:
     def is_enable_to_increase_limit(self, check_time, start_time=time(6, 0), end_time=time(23, 0)) -> bool:
         return start_time <= check_time <= end_time
 
-    def validate_password(self, payload: dict, card_id: str, tax_id: str, account_id: str) -> None:
+    def validate_password(self, payload: dict, card_id: str, tax_id: str, account_id: str) -> dict:
         PayloadValidation().payload_validate_password(data=payload)
         password = payload.get('password')
         card_list = self.get_customer_cards_by_tax_id(tax_id=tax_id)
@@ -188,3 +189,6 @@ class CardService:
                 account_id=account_id,
                 validate_password=True
             )
+            return VALIDATED_CARD_PASSWORD
+
+        return INVALID_CARD_PASSWORD

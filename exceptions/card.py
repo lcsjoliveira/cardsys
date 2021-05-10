@@ -10,9 +10,5 @@ class InvalidCardStatusException(Exception):
     """Raised when parse card failed"""
 
 
-class InvalidCardPasswordException(Exception):
-    """ Raised when password is invalid """
-
-
 class DoesNotBelongException(Exception):
     """ Raised when card does not belong to the user """
