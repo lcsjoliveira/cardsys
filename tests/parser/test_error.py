@@ -18,7 +18,7 @@ from utils.system_messages import (
     PASSWORD_CANNOT_BE_BIRTH_DATE,
     PASSWORD_CANNOT_BE_THE_SAME,
     NEW_PASSWORD_IS_INVALID,
-    ESTABLISHMENT_DOES_NOT_ALLOW_LIMIT_INCREASE
+    ESTABLISHMENT_DOES_NOT_ALLOW_LIMIT_INCREASE, INVALID_CARD, CANCELED_CARD, MUST_RENEW_PASSWORD_REGISTRATION
 )
 
 
@@ -181,6 +181,31 @@ class CardErrorMessageTest(unittest.TestCase):  # pylint: disable=R0904
         assert data == {
             "name": "MERCADINHO PIRATININGA"
         }
+
+    def test_validate_password_invalid_card(self):
+        message = {
+            'Message': 'Cartão inválido! Entre em contato com o SAC.'
+        }
+        msg, data = ErrorMessage().validate_password_invalid_card(message=message)
+        assert msg == INVALID_CARD
+        assert data == {}
+
+    def test_validate_password_card_canceled(self):
+        message = {
+            'Message': 'Cartão cancelado! Entre em contato com o SAC.'
+        }
+        msg, data = ErrorMessage().validate_password_card_canceled(message=message)
+        assert msg == CANCELED_CARD
+        assert data == {}
+
+    def test_validate_password_renew_registration(self):
+        message = {
+            'Message': 'Prezado cliente, é necessário dirigir-se a loja para realizar (re)cadastramento de sua senha. '
+                       'Qualquer dúvida em contato com o SAC.'
+        }
+        msg, data = ErrorMessage().validate_password_renew_registration(message=message)
+        assert msg == MUST_RENEW_PASSWORD_REGISTRATION
+        assert data == {}
 
     def test_all_error_messages(self):
         result = [DMCardParser.error_message(message=message) for message in MESSAGES]
