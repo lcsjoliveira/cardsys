@@ -68,3 +68,8 @@ ESTABLISHMENT_DOES_NOT_ALLOW_LIMIT_INCREASE = {
     'code': 'E260',
     'message': 'Card {name} currently does not allow increase limit requests'
 }
+ONLY_ADMIN_ALLOWED = {'code': 'E247', 'message': 'Only administrator is allowed'}
+PASSWORD_VALIDATION_IS_REQUIRED = {
+    'code': 'E261',
+    'message': 'Operation denied, a password validation is required'
+}
