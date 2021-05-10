@@ -227,14 +227,13 @@ class ErrorMessage:  # pylint: disable=R0904
 
     def unable_to_increase_limit_reached_maximum(self, message: dict) -> (dict, dict):
         LOGGER.debug('Checking if is error because increase limit now, reached the maximum available limit')
-        if message.get('ResultDescription'):
-            regex = re.compile(r'Neste momento não conseguimos aumentar seu limite além do que já está disponível '
-                               r'hoje. Você já atingiu o limite máximo disponível para o cartão DMCARD MASTERCARD, '
-                               r'parabéns!')
-            value_match = re.match(regex, message.get('ResultDescription'))
-            if value_match:
-                LOGGER.debug('Cannot increase limit now, reached the maximum available limit')
-                return UNABLE_TO_INCREASE_LIMIT_REACHED_MAXIMUM, {}
+        message_prefix = 'Neste momento não conseguimos aumentar seu limite além do que já está disponível '
+        if message.get('ResultDescription') and isinstance(message.get('ResultDescription'), str):
+            if message.get('ResultDescription').startswith(message_prefix):
+                value_match = re.search(r'\b[A-Z]{2,}\b', message.get('ResultDescription'))
+                if value_match:
+                    LOGGER.debug('Cannot increase limit now, reached the maximum available limit')
+                    return UNABLE_TO_INCREASE_LIMIT_REACHED_MAXIMUM, {}
 
         return None, None
 
