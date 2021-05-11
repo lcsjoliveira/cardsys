@@ -10,7 +10,8 @@ from exceptions.dmcard import (
     RetrieveCardFailedException,
     InvalidCardNumberException,
     ChangePeriodNotAllowed,
-    IncreasePeriodNotAllowed
+    IncreasePeriodNotAllowed,
+    PasswordValidationIsRequired
 )
 from parsers.card import CardParser
 from parsers.dmcard.dmcard import DMCardParser
@@ -107,6 +108,11 @@ class CardService:
             LOGGER.debug('Not allowed time to update card invoice expiration')
             raise ChangePeriodNotAllowed()
 
+        card_list = self.get_customer_cards_by_tax_id(tax_id=tax_id)
+        set_card_ids = {card.get('id') for card in card_list}
+        if card_id not in set_card_ids:
+            raise DoesNotBelongException
+
         card_id = DMParser().card_id_to_dmcard(card_id=card_id)
 
         dmcard_connection = DMCardConnection(settings.DM_CARD_PROXY_API_URL)
@@ -192,3 +198,12 @@ class CardService:
             return VALIDATED_CARD_PASSWORD
 
         return INVALID_CARD_PASSWORD
+
+    def verify_password(self, account_id: str, card_id: str) -> None:
+        card_id = card_id.replace('_', ':')
+        cache_connection = CacheConnection()
+        value = cache_connection.get_validate_card_password(account_id=account_id, card_id=card_id)
+        if value is True:
+            cache_connection.delete_validate_card_password(account_id=account_id, card_id=card_id)
+            return
+        raise PasswordValidationIsRequired

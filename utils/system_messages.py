@@ -74,5 +74,11 @@ CANCELED_CARD = {'code': 'E263', 'message': 'Card canceled! Please contact SAC.'
 MUST_RENEW_PASSWORD_REGISTRATION = {
     'code': 'E264',
     'message': 'Dear customer, it is necessary to go to the store to perform (re) registration of your password. '
-               'Any questions in contact with the SAC'}
+               'Any questions in contact with the SAC'
+}
 INVALID_CARD_PASSWORD = {'code': 'I033', 'message': 'Invalid password'}
+ONLY_ADMIN_ALLOWED = {'code': 'E247', 'message': 'Only administrator is allowed'}
+PASSWORD_VALIDATION_IS_REQUIRED = {
+    'code': 'E261',
+    'message': 'Operation denied, a password validation is required'
+}

@@ -102,6 +102,14 @@ class CardErrorMessageTest(unittest.TestCase):  # pylint: disable=R0904
         assert msg == UNABLE_TO_INCREASE_LIMIT_REACHED_MAXIMUM
         assert data == {}
 
+        message['ResultDescription'] = 'Neste momento não conseguimos aumentar seu limite além do que já está' \
+                                       ' disponível hoje. Você já atingiu o limite máximo disponível para o cartão ' \
+                                       'DMCARD MASTERCARD, parabéns!'
+
+        msg, data = ErrorMessage().unable_to_increase_limit_reached_maximum(message=message)
+        assert msg == UNABLE_TO_INCREASE_LIMIT_REACHED_MAXIMUM
+        assert data == {}
+
     def test_change_password_invalid_password_too_many_attempts(self):
         message = {
             'Message': 'Senha bloqueada por excesso de tentativas de acesso erradas! Entre em contato com o '

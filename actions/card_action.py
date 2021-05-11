@@ -3,6 +3,7 @@ import logging
 import traceback
 from datetime import datetime
 
+from starlette.responses import JSONResponse
 from authlib.authlib import require_authentication
 from utilslib import response_generator
 from utilslib.exceptions.server import (
@@ -19,6 +20,13 @@ from exceptions.card import (
     DoesNotBelongException
 )
 from exceptions.dmcard import RecentlyChangedDueDate, IncreasePeriodNotAllowed
+from utilslib.exceptions.database import RedisConnectionError
+from exceptions.card import RetrieveCardFailedException, DoesNotBelongException
+from exceptions.dmcard import (
+    RecentlyChangedDueDate,
+    IncreasePeriodNotAllowed,
+    PasswordValidationIsRequired
+)
 from exceptions.invoice import CardDoesNotBelongToClient
 from parsers.dmcard.dmcard import DMCardParser
 from services.card_service import (
@@ -40,7 +48,9 @@ from utils.system_messages import (
     INVALID_VALUE,
     MISSING_REQUIRED_FIELDS,
     CARD_CONTACT_NOT_FOUND,
-    INCREASE_LIMIT
+    INCREASE_LIMIT,
+    ONLY_ADMIN_ALLOWED,
+    PASSWORD_VALIDATION_IS_REQUIRED
 )
 
 LOGGER = logging.getLogger('sLogger')
@@ -230,6 +240,14 @@ class CardAction:
 
             return response_generator.generate(
                 data=new_expiration_date,
+                token=account_data.get('token')
+            )
+
+        except DoesNotBelongException:
+            LOGGER.debug('Card id does not belong to the user')
+            return response_generator.generate(
+                message=[CARD_NOT_FOUND],
+                status_code=404,
                 token=account_data.get('token')
             )
 
@@ -561,12 +579,42 @@ class CardAction:
             return response_generator.generate(
                 data=data,
                 message=[message],
+                token=account_data.get('token')
+            )
+
+    async def verify_password(self, request, account_data):
+        try:
+            LOGGER.debug('Start verify password')
+            if not account_data.get('account').get('is_admin'):
+                LOGGER.warning(f'Unauthorized for {account_data}')
+                return response_generator.generate(
+                    message=[ONLY_ADMIN_ALLOWED],
+                    status_code=403
+                )
+            account_id = request.query_params.get('account_id')
+            card_id = request.path_params.get('card_id')
+
+            CardService().verify_password(
+                account_id=account_id,
+                card_id=card_id
+            )
+
+            LOGGER.debug('Password has been validated')
+            return JSONResponse(status_code=200)
+
+        except PasswordValidationIsRequired:
+            LOGGER.debug('Password has not been validated')
+            return response_generator.generate(
+                message=[PASSWORD_VALIDATION_IS_REQUIRED],
                 status_code=422,
                 token=account_data.get('token')
             )
 
         except ServerException:
             LOGGER.critical('The server to validate card password is currently unavailable')
+        except RedisConnectionError:
+            LOGGER.debug(traceback.format_exc())
+            LOGGER.critical('Redis server error')
             return response_generator.generate(
                 message=[SERVICE_UNAVAILABLE],
                 status_code=503,
@@ -578,7 +626,6 @@ class CardAction:
             LOGGER.critical('Unknow error on validate card password')
 
             return response_generator.generate(
-                data={},
                 message=[CRITICAL_ERROR],
                 status_code=500,
                 token=account_data.get('token')
