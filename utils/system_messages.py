@@ -25,10 +25,51 @@ PERIOD_NOT_ALLOWED = {
 }
 INVALID_PASSWORD_TWO_ATTEMPTS = {'code': 'E128', 'message': 'Invalid password, two attempts left'}
 INVALID_PASSWORD_ONE_ATTEMPT = {'code': 'E129', 'message': 'Invalid password, one attempt left'}
-CARD_BLOCKED_TOO_MANY_ATTEMPTS = {'code': 'E215', 'message': 'Card blocked due to too many invalid access attempts'}
+INVALID_CURRENT_PASSWORD_TWO_ATTEMPTS = {'code': 'E255', 'message': 'Invalid current password, two attempts left'}
+INVALID_CURRENT_PASSWORD_ONE_ATTEMPT = {'code': 'E256', 'message': 'Invalid current password, one attempt left'}
+PASSWORD_CANNOT_BE_BIRTH_DATE = {'code': 'E257', 'message': 'New password cannot be birth date'}
+PASSWORD_CANNOT_BE_THE_SAME = {'code': 'E258', 'message': 'New password cannot be the same as the current'}
+NEW_PASSWORD_IS_INVALID = {'code': 'E259', 'message': 'New password is invalid'}
+PASSWORD_BLOCKED_TOO_MANY_ATTEMPTS = {'code': 'E254', 'message': 'Password blocked due to too many invalid access '
+                                                                 'attempts'}
 TEMPORARY_PASSWORD_SUCCESSFULLY_SENT = {'code': 'I030', 'message': 'Temporary password successfully sent'}
 TEMPORARY_PASSWORD_ALREADY_SENT = {'code': 'I031', 'message': 'Temporary password already sent'}
 INVALID_VALUE = {'code': 'E153', 'message': 'Invalid value to key'}
 MISSING_REQUIRED_FIELDS = {'code': 'E019', 'message': 'Missing required field'}
 CARD_CONTACT_NOT_FOUND = {'code': 'E245', 'message': 'Card contact data not found'}
 UNABLE_TO_CHANGE_PASSWORD = {'code': 'E246', 'message': 'Unable to change password'}
+INCREASE_LIMIT = {'code': 'I032', 'message': 'Limit increased by {value}'}
+UNABLE_TO_INCREASE_LIMIT_RECENT_REQUEST = {
+    'code': 'E248',
+    'message': 'Unable to increase limit now due to recent request, wait {days} days before attempting again'
+}
+UNABLE_TO_INCREASE_LIMIT_RECENT_CREATED_CARD = {
+    'code': 'E249',
+    'message': 'Unable to increase limit now due to recently created card, wait {days} days before attempting again'
+}
+UNABLE_TO_INCREASE_LIMIT_USER_ONLY_PAID = {
+    'code': 'E250',
+    'message': 'Unable to increase limit now, user only paid {invoices_paid} of 4 invoices required to to increase '
+               'limit'
+}
+UNABLE_TO_INCREASE_LIMIT_NINETY_DAYS = {
+    'code': 'E251',
+    'message': 'Unable to increase limit now, wait {days} days before attempting again'
+}
+UNABLE_TO_INCREASE_LIMIT_PERIOD_NOT_ALLOWED = {
+    'code': 'E252',
+    'message': 'Period not allowed, must be between {start_time} and {end_time}'
+}
+UNABLE_TO_INCREASE_LIMIT_REACHED_MAXIMUM = {
+    'code': 'E253',
+    'message': 'Unable to increase limit now, reached the maximum available limit'
+}
+ESTABLISHMENT_DOES_NOT_ALLOW_LIMIT_INCREASE = {
+    'code': 'E260',
+    'message': 'Card {name} currently does not allow increase limit requests'
+}
+ONLY_ADMIN_ALLOWED = {'code': 'E247', 'message': 'Only administrator is allowed'}
+PASSWORD_VALIDATION_IS_REQUIRED = {
+    'code': 'E261',
+    'message': 'Operation denied, a password validation is required'
+}

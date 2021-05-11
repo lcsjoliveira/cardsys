@@ -3,8 +3,16 @@
 from datetime import time, datetime, timedelta
 
 import settings
+from connections.cache import CacheConnection
 from connections.dmcard import DMCardConnection
-from exceptions.dmcard import RetrieveCardFailedException, InvalidCardNumberException, ChangePeriodNotAllowed
+from exceptions.card import DoesNotBelongException
+from exceptions.dmcard import (
+    RetrieveCardFailedException,
+    InvalidCardNumberException,
+    ChangePeriodNotAllowed,
+    IncreasePeriodNotAllowed,
+    PasswordValidationIsRequired
+)
 from parsers.card import CardParser
 from parsers.dmcard.dmcard import DMCardParser
 from parsers.dm_parser import DMCardParser as DMParser
@@ -99,6 +107,11 @@ class CardService:
             LOGGER.debug('Not allowed time to update card invoice expiration')
             raise ChangePeriodNotAllowed()
 
+        card_list = self.get_customer_cards_by_tax_id(tax_id=tax_id)
+        set_card_ids = {card.get('id') for card in card_list}
+        if card_id not in set_card_ids:
+            raise DoesNotBelongException
+
         card_id = DMParser().card_id_to_dmcard(card_id=card_id)
 
         dmcard_connection = DMCardConnection(settings.DM_CARD_PROXY_API_URL)
@@ -136,3 +149,32 @@ class CardService:
             tax_id=tax_id
         )
         return CardParser().message_card_temporary_password(response=response)
+
+    def increase_limit(self, card_id: str, tax_id: str, check_time) -> dict:
+        """
+            Exceptions:
+                - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
+                - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
+        """
+        if not self.is_enable_to_increase_limit(check_time=check_time):
+            LOGGER.debug('Not allowed time to increase limit')
+            raise IncreasePeriodNotAllowed()
+        card_id = DMParser().card_id_to_dmcard(card_id=card_id)
+        dmcard_connection = DMCardConnection(settings.DM_CARD_PROXY_API_URL)
+        response = dmcard_connection.increase_limit(
+            card_id=card_id,
+            tax_id=tax_id
+        )
+        return CardParser().increase_limit(response=response)
+
+    def is_enable_to_increase_limit(self, check_time, start_time=time(6, 0), end_time=time(23, 0)) -> bool:
+        return start_time <= check_time <= end_time
+
+    def verify_password(self, account_id: str, card_id: str) -> None:
+        card_id = card_id.replace('_', ':')
+        cache_connection = CacheConnection()
+        value = cache_connection.get_validate_card_password(account_id=account_id, card_id=card_id)
+        if value is True:
+            cache_connection.delete_validate_card_password(account_id=account_id, card_id=card_id)
+            return
+        raise PasswordValidationIsRequired

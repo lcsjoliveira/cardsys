@@ -12,14 +12,16 @@ class DMCardInvoicesParser:
 
     def invoices_parser(self, invoices: List[Dict]) -> List[Dict]:
         LOGGER.debug('Getting invoices parser')
-        return [self.invoice_parser(invoice) for invoice in invoices if invoice]
+        invoices = [self.invoice_parser(invoice) for invoice in invoices if invoice]
+        invoices.reverse()
+        return invoices
 
     def invoice_parser(self, invoice: dict) -> dict:
         return {
             'total': float(invoice.get('totalPagar')),
             'paid': float(invoice.get('totalJaPago')),
             'minimum': float(invoice.get('minimoPagar')),
-            'amount_due': float(invoice.get('totalVencer')),
+            'amount_due': float(invoice.get('totalPagar')) - float(invoice.get('totalJaPago')),
             'status': self.get_status(
                 status=invoice.get('fechado'),
                 paid=float(invoice.get('totalJaPago')),

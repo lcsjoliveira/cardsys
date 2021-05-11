@@ -1,6 +1,9 @@
 """Module to handler requests to card actions"""
 import logging
 import traceback
+from datetime import datetime
+
+from starlette.responses import JSONResponse
 from authlib.authlib import require_authentication
 from utilslib import response_generator
 from utilslib.exceptions.server import (
@@ -11,9 +14,13 @@ from utilslib.exceptions.validations import (
     InvalidFieldValueError,
     RequiredFieldsError
 )
-
-from exceptions.card import RetrieveCardFailedException
-from exceptions.dmcard import RecentlyChangedDueDate
+from utilslib.exceptions.database import RedisConnectionError
+from exceptions.card import RetrieveCardFailedException, DoesNotBelongException
+from exceptions.dmcard import (
+    RecentlyChangedDueDate,
+    IncreasePeriodNotAllowed,
+    PasswordValidationIsRequired
+)
 from exceptions.invoice import CardDoesNotBelongToClient
 from parsers.dmcard.dmcard import DMCardParser
 from services.card_service import (
@@ -34,7 +41,10 @@ from utils.system_messages import (
     PASSWORD_CARD_UPDATED,
     INVALID_VALUE,
     MISSING_REQUIRED_FIELDS,
-    CARD_CONTACT_NOT_FOUND
+    CARD_CONTACT_NOT_FOUND,
+    INCREASE_LIMIT,
+    ONLY_ADMIN_ALLOWED,
+    PASSWORD_VALIDATION_IS_REQUIRED
 )
 
 LOGGER = logging.getLogger('sLogger')
@@ -227,6 +237,14 @@ class CardAction:
                 token=account_data.get('token')
             )
 
+        except DoesNotBelongException:
+            LOGGER.debug('Card id does not belong to the user')
+            return response_generator.generate(
+                message=[CARD_NOT_FOUND],
+                status_code=404,
+                token=account_data.get('token')
+            )
+
         except RequestError as error:
             LOGGER.warning('DMCard server respond with a error')
             message, data = DMCardParser.error_message(error.body)
@@ -341,7 +359,7 @@ class CardAction:
             )
 
             return response_generator.generate(
-                message=message,
+                message=[message],
                 token=account_data.get('token')
             )
 
@@ -426,6 +444,112 @@ class CardAction:
         except Exception:
             LOGGER.debug(traceback.format_exc())
             LOGGER.critical('Unknow error on generate card contact')
+            return response_generator.generate(
+                message=[CRITICAL_ERROR],
+                status_code=500,
+                token=account_data.get('token')
+            )
+
+    @require_authentication
+    async def increase_limit(self, request, account_data):
+        try:
+            LOGGER.debug('Card increase limit')
+            tax_id = account_data.get('account', {}).get('tax_id')
+            card_id = request.path_params.get('card_id')
+
+            data = CardService().increase_limit(
+                card_id=card_id,
+                tax_id=tax_id,
+                check_time=datetime.now().time()
+            )
+
+            LOGGER.debug('Card increase limit successfully')
+            return response_generator.generate(
+                data=data,
+                message=[INCREASE_LIMIT],
+                token=account_data.get('token')
+            )
+
+        except RequestError as error:
+            LOGGER.warning('DMCard server respond with a error')
+            message, data = DMCardParser.error_message(error.body)
+
+            return response_generator.generate(
+                data=data,
+                message=[message],
+                status_code=422,
+                token=account_data.get('token')
+            )
+
+        except IncreasePeriodNotAllowed as exception:
+            LOGGER.debug('Period not allowed, not increase limit')
+            return response_generator.generate(
+                data=exception.data,
+                message=[exception.message],
+                status_code=422,
+                token=account_data.get('token')
+            )
+
+        except ServerException:
+            LOGGER.critical('The server card increase limit is currently unavailable')
+            return response_generator.generate(
+                message=[SERVICE_UNAVAILABLE],
+                status_code=503,
+                token=account_data.get('token')
+            )
+
+        except Exception:
+            LOGGER.debug(traceback.format_exc())
+            LOGGER.critical('Unknow error on card increase limit')
+
+            return response_generator.generate(
+                message=[CRITICAL_ERROR],
+                status_code=500,
+                token=account_data.get('token')
+            )
+
+    @require_authentication
+    async def verify_password(self, request, account_data):
+        try:
+            LOGGER.debug('Start verify password')
+            if not account_data.get('account').get('is_admin'):
+                LOGGER.warning(f'Unauthorized for {account_data}')
+                return response_generator.generate(
+                    message=[ONLY_ADMIN_ALLOWED],
+                    status_code=403
+                )
+            account_id = request.query_params.get('account_id')
+            card_id = request.path_params.get('card_id')
+
+            CardService().verify_password(
+                account_id=account_id,
+                card_id=card_id
+            )
+
+            LOGGER.debug('Password has been validated')
+            return JSONResponse(status_code=200)
+
+        except PasswordValidationIsRequired:
+            LOGGER.debug('Password has not been validated')
+            return response_generator.generate(
+                message=[PASSWORD_VALIDATION_IS_REQUIRED],
+                status_code=422,
+                token=account_data.get('token')
+            )
+
+        except RedisConnectionError:
+            LOGGER.debug(traceback.format_exc())
+            LOGGER.critical('Redis server error')
+            return response_generator.generate(
+                message=[SERVICE_UNAVAILABLE],
+                status_code=503,
+                token=account_data.get('token')
+            )
+
+        except Exception:
+            LOGGER.debug(traceback.format_exc())
+            LOGGER.critical('Unknow error on card verify password')
+
             return response_generator.generate(
                 message=[CRITICAL_ERROR],
                 status_code=500,

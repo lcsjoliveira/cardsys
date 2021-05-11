@@ -1,5 +1,4 @@
 import unittest
-from datetime import datetime
 
 from parsers.card import (
     CardParser,
@@ -103,24 +102,6 @@ class CardParserTest(unittest.TestCase):  # pylint: disable=R0904
 
         assert cards == []
 
-    def test_closing_invoice_date(self):
-        card_parser = CardParser()
-        result = card_parser.get_date(
-            better_shop_day=4,
-            days=-1,
-            today=datetime.strptime('29/03/2021', '%d/%m/%Y')
-        )
-        assert result == '03/04'
-
-    def test_expiration_date(self):
-        card_parser = CardParser()
-        result = card_parser.get_date(
-            better_shop_day=4,
-            days=14,
-            today=datetime.strptime('29/03/2021', '%d/%m/%Y')
-        )
-        assert result == '18/04'
-
     def test_card_blocked_without_identifying_the_reason(self):
         card_parser = CardParser()
 
@@ -151,3 +132,23 @@ class CardParserTest(unittest.TestCase):  # pylint: disable=R0904
         card_parser = CardParser()
         card_id_parsed = card_parser.card_id_to_response(card_id=card_id)
         assert card_id_parsed == "3700551_6806574"
+
+    def test_increase_limit(self):
+        response = {
+            'ResultCode': 1,
+            'ResultStatus': True,
+            'ResultDescription': 'Parabéns! O aumento de limite do seu cartão foi aprovado e você recebeu um acréscimo'
+                                 ' de R$200,00 para realizar suas compras. \nAproveite!'
+        }
+        result = CardParser().increase_limit(response=response)
+        assert result == {'value': 200.0}
+
+    def test_card_has_invoice_expiration_date(self):
+        card_parser = CardParser()
+
+        cards = card_parser.cards_list(
+            card_list=CARD_LIST_CLIENT_Q_103
+        )
+
+        assert cards[0]["invoice_expiration_date"] == "11/06"
+        assert cards[0]["closing_invoice_date"] == "27/05"

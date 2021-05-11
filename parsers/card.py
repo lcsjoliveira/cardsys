@@ -1,6 +1,6 @@
 import logging
-from datetime import datetime, timedelta
-from dateutil.relativedelta import relativedelta
+import re
+from datetime import datetime
 
 from exceptions.card import InvalidCardStatusException
 from utils.system_messages import (
@@ -78,16 +78,8 @@ class CardParser:
                 expiration_date=card.get("expiration_date"),
                 provisional=card.get("is_provisional")
             ),
-            "closing_invoice_date": self.get_date(
-                better_shop_day=card.get("better_shop_day"),
-                days=-1,
-                today=datetime.now().date()
-            ),
-            "invoice_expiration_date": self.get_date(
-                better_shop_day=card.get("better_shop_day"),
-                days=14,
-                today=datetime.now().date()
-            ),
+            "closing_invoice_date": card.get("closing_invoice_date"),
+            "invoice_expiration_date": card.get("invoice_expiration_date"),
             "expiration_date": self.__get_expiration_date(card.get("expiration_date"))
         }
 
@@ -152,13 +144,6 @@ class CardParser:
         expiration_date = datetime.strptime(expiration_date, '%d%m%y')
         return expiration_date.date() < datetime.now().date()
 
-    def get_date(self, better_shop_day: int, days: int, today) -> str:
-        better_shop_day_datetime = today.replace(day=better_shop_day)
-        date = better_shop_day_datetime + timedelta(days=days)
-        if date < today:
-            date = date + relativedelta(months=+1)
-        return date.strftime('%d/%m')
-
     def card_temporary_password(self, payload: dict) -> dict:
         return {
             'cardEnd': payload.get('card_end'),
@@ -169,3 +154,8 @@ class CardParser:
         if not response:
             return TEMPORARY_PASSWORD_ALREADY_SENT
         return TEMPORARY_PASSWORD_SUCCESSFULLY_SENT
+
+    def increase_limit(self, response: dict) -> dict:
+        message = response.get('ResultDescription')
+        value = re.findall(r'\d+', message)
+        return {'value': float('.'.join(value))}
