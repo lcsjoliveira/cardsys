@@ -1469,7 +1469,7 @@
         "x-throttling-tier": "Unlimited"
       }
     },
-    "/cards/{card_id}/change_password": {
+    "/card/{card_id}/change_password": {
       "post": {
         "security": [
           {
