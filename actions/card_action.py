@@ -15,11 +15,6 @@ from utilslib.exceptions.validations import (
     RequiredFieldsError
 )
 
-from exceptions.card import (
-    RetrieveCardFailedException,
-    DoesNotBelongException
-)
-from exceptions.dmcard import RecentlyChangedDueDate, IncreasePeriodNotAllowed
 from utilslib.exceptions.database import RedisConnectionError
 from exceptions.card import RetrieveCardFailedException, DoesNotBelongException
 from exceptions.dmcard import (
