@@ -610,8 +610,6 @@ class CardAction:
                 token=account_data.get('token')
             )
 
-        except ServerException:
-            LOGGER.critical('The server to validate card password is currently unavailable')
         except RedisConnectionError:
             LOGGER.debug(traceback.format_exc())
             LOGGER.critical('Redis server error')
@@ -623,7 +621,7 @@ class CardAction:
 
         except Exception:
             LOGGER.debug(traceback.format_exc())
-            LOGGER.critical('Unknow error on validate card password')
+            LOGGER.critical('Unknow error on card verify password')
 
             return response_generator.generate(
                 message=[CRITICAL_ERROR],
