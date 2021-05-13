@@ -14,6 +14,7 @@ from utilslib.exceptions.validations import (
     InvalidFieldValueError,
     RequiredFieldsError
 )
+
 from utilslib.exceptions.database import RedisConnectionError
 from exceptions.card import RetrieveCardFailedException, DoesNotBelongException
 from exceptions.dmcard import (
@@ -509,6 +510,73 @@ class CardAction:
             )
 
     @require_authentication
+    async def validate_password(self, request, account_data):
+        try:
+            LOGGER.debug('Card validate password')
+            body = await request.json()
+            tax_id = account_data.get('account', {}).get('tax_id')
+            account_id = account_data.get('account', {}).get('id')
+            card_id = request.path_params.get('card_id')
+
+            message = CardService().validate_password(
+                payload=body,
+                card_id=card_id,
+                tax_id=tax_id,
+                account_id=account_id
+            )
+
+            return response_generator.generate(
+                data={},
+                message=[message],
+                token=account_data.get('token')
+            )
+
+        except RequiredFieldsError as error:
+            LOGGER.info("missing required field")
+            messages = []
+            for field in error.missing_fields:
+                message = MISSING_REQUIRED_FIELDS
+                message["field"] = field
+                messages.append(message)
+
+            return response_generator.generate(
+                message=messages,
+                status_code=400,
+                token=account_data.get('token')
+            )
+
+        except InvalidFieldValueError as error:
+            LOGGER.info(f"Invalid value to fields {error.invalid_fields}")
+            messages = []
+            for field in error.invalid_fields:
+                message = INVALID_VALUE
+                message["field"] = field
+                messages.append({**message})
+
+            return response_generator.generate(
+                message=messages,
+                status_code=422,
+                token=account_data.get('token')
+            )
+
+        except DoesNotBelongException:
+            LOGGER.debug('Card id does not belong to the user')
+            return response_generator.generate(
+                message=[CARD_NOT_FOUND],
+                status_code=404,
+                token=account_data.get('token')
+            )
+
+        except RequestError as error:
+            LOGGER.warning('DMCard server respond with a error')
+            message, data = DMCardParser.error_message(error.body)
+
+            return response_generator.generate(
+                data=data,
+                message=[message],
+                token=account_data.get('token')
+            )
+
     async def verify_password(self, request, account_data):
         try:
             LOGGER.debug('Start verify password')

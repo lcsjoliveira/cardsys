@@ -37,6 +37,9 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
             return response
 
         except RequestError as error:
+            if error.code == 404 and not error.body:
+                LOGGER.debug('Membership without credit card')
+                return []
             LOGGER.debug(
                 f"Request Error, status_code: {error.code}, body: {error.body}")
             raise error
@@ -350,4 +353,34 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
 
         except Exception as error:
             LOGGER.critical("Unkown error on DMCard card increase limit endpoint")
+            raise ServerException from error
+
+    def validate_password(self, payload: dict, card_id: str, tax_id: str) -> bool:
+        """
+        Exceptions:
+            - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
+            - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
+        """
+        try:
+            LOGGER.debug('Validate card password')
+            response = self.get(
+                url=f'{self.host}/associados/{tax_id}/cartoes/{card_id}/validarsenha',
+                json=payload
+            )
+            if response.get('IsValid') is True or response.get('IsValid') is False:
+                LOGGER.debug('Validate password at DMCard Api proxy successfully')
+                return response.get('IsValid')
+
+            LOGGER.debug('Unexpected response from DMCard Api proxy validate password')
+            raise RequestError(code=200, body=response)
+
+        except RequestError as error:
+            raise error
+
+        except ServerException as error:
+            LOGGER.debug("DMCard Api proxy validate password endpoint is off")
+            raise error
+
+        except Exception as error:
+            LOGGER.critical("Unkown error on DMCard Api proxy validate password endpoint")
             raise ServerException from error

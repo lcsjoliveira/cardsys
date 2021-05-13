@@ -5,6 +5,7 @@ PROBLEM_RETRIEVING_CARD_TRANSACTIONS = {"code": "E115",
                                         "message": "Não foi possivel obter a fatura, tente novamente mais tarde"}
 INVALID_DATE_FORMAT = {'code': 'E031', 'message': "Invalid date format"}
 INVALID_CARD_NUMBER = {'code': 'E149', 'message': "Card must be a 4 digit number"}
+VALIDATED_CARD_PASSWORD = {'code': 'I013', 'message': 'Valid password'}
 BLOCK_CARD = {'code': 'I026', 'message': 'Card successfully blocked'}
 UNBLOCK_CARD = {'code': 'I027', 'message': 'Card successfully unblocked'}
 CARD_NOT_FOUND = {'code': 'E235', 'message': 'Card not found'}
@@ -68,6 +69,14 @@ ESTABLISHMENT_DOES_NOT_ALLOW_LIMIT_INCREASE = {
     'code': 'E260',
     'message': 'Card {name} currently does not allow increase limit requests'
 }
+INVALID_CARD = {'code': 'E262', 'message': 'Invalid card! Please contact SAC.'}
+CANCELED_CARD = {'code': 'E263', 'message': 'Card canceled! Please contact SAC.'}
+MUST_RENEW_PASSWORD_REGISTRATION = {
+    'code': 'E264',
+    'message': 'Dear customer, it is necessary to go to the store to perform (re) registration of your password. '
+               'Any questions in contact with the SAC'
+}
+INVALID_CARD_PASSWORD = {'code': 'I033', 'message': 'Invalid password'}
 ONLY_ADMIN_ALLOWED = {'code': 'E247', 'message': 'Only administrator is allowed'}
 PASSWORD_VALIDATION_IS_REQUIRED = {
     'code': 'E261',

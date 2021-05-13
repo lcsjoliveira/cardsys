@@ -17,6 +17,7 @@ from parsers.card import CardParser
 from parsers.dmcard.dmcard import DMCardParser
 from parsers.dm_parser import DMCardParser as DMParser
 from settings import LOGGER
+from utils.system_messages import VALIDATED_CARD_PASSWORD, INVALID_CARD_PASSWORD
 from validations.payload import PayloadValidation
 
 FORBIDDEN_PERIOD_START_TIME = time(0)
@@ -169,6 +170,34 @@ class CardService:
 
     def is_enable_to_increase_limit(self, check_time, start_time=time(6, 0), end_time=time(23, 0)) -> bool:
         return start_time <= check_time <= end_time
+
+    def validate_password(self, payload: dict, card_id: str, tax_id: str, account_id: str) -> dict:
+        PayloadValidation().payload_validate_password(data=payload)
+        password = payload.get('password')
+        card_list = self.get_customer_cards_by_tax_id(tax_id=tax_id)
+        card_end = ''
+        for card in card_list:
+            if card_id == card.get('id'):
+                card_end = card.get('card')[-4:]
+        if not card_end:
+            raise DoesNotBelongException
+
+        dmcard_connection = DMCardConnection(settings.DM_CARD_PROXY_API_URL)
+        validate_password_payload = DMCardParser().validate_password_payload(password=password, card_end=card_end)
+        response = dmcard_connection.validate_password(
+            payload=validate_password_payload,
+            card_id=DMParser().card_id_to_dmcard(card_id=card_id),
+            tax_id=tax_id
+        )
+        if response is True:
+            CacheConnection().save_validate_card_password(
+                card_id=card_id.replace('_', ':'),
+                account_id=account_id,
+                validate_password=True
+            )
+            return VALIDATED_CARD_PASSWORD
+
+        return INVALID_CARD_PASSWORD
 
     def verify_password(self, account_id: str, card_id: str) -> None:
         card_id = card_id.replace('_', ':')

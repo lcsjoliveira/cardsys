@@ -17,7 +17,10 @@ from utils.system_messages import (
     UNABLE_TO_INCREASE_LIMIT_NINETY_DAYS,
     UNABLE_TO_INCREASE_LIMIT_REACHED_MAXIMUM,
     ESTABLISHMENT_DOES_NOT_ALLOW_LIMIT_INCREASE,
-    COMUNICATION_ERROR
+    COMUNICATION_ERROR,
+    INVALID_CARD,
+    CANCELED_CARD,
+    MUST_RENEW_PASSWORD_REGISTRATION
 )
 
 ENABLE_DAY = (datetime.now().date() + timedelta(days=40)).strftime('%d/%m/%Y')
@@ -40,6 +43,9 @@ ERRORS_RESULT = [
     (UNABLE_TO_INCREASE_LIMIT_NINETY_DAYS, {'days': 90}),
     (UNABLE_TO_INCREASE_LIMIT_REACHED_MAXIMUM, {}),
     (ESTABLISHMENT_DOES_NOT_ALLOW_LIMIT_INCREASE, {"name": "MERCADINHO PIRATININGA"}),
+    (INVALID_CARD, {}),
+    (CANCELED_CARD, {}),
+    (MUST_RENEW_PASSWORD_REGISTRATION, {}),
     (COMUNICATION_ERROR, {})
 ]
 
@@ -126,6 +132,16 @@ MESSAGES = [
         "ResultStatus": False,
         "ResultDescription": "No momento o cartão MERCADINHO PIRATININGA"
                              " não está avaliando pedidos de aumento de limite."
+    },
+    {
+        "Message": "Cartão inválido! Entre em contato com o SAC."
+    },
+    {
+        "Message": "Cartão cancelado! Entre em contato com o SAC."
+    },
+    {
+        "Message": "Prezado cliente, é necessário dirigir-se a loja para realizar (re)cadastramento de sua senha. "
+                   "Qualquer dúvida em contato com o SAC."
     },
     {
         'Not': 'mapping'
