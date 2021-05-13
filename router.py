@@ -24,32 +24,32 @@ class Router:
                 methods=['GET']
             ),
             Route(
-                f'{BASE_PATH}/card/' + '{card_id}' + '/invoices',
+                f'{BASE_PATH}/card/{{card_id}}/invoices',
                 CardAction().get_card_invoices,
                 methods=['GET']
             ),
             Route(
-                f'{BASE_PATH}/card/' + '{card_id}' + '/block',
+                f'{BASE_PATH}/card/{{card_id}}/block',
                 BlockUnblockCardAction().block_card,
                 methods=['POST']
             ),
             Route(
-                f'{BASE_PATH}/card/' + '{card_id}' + '/unblock',
+                f'{BASE_PATH}/card/{{card_id}}/unblock',
                 BlockUnblockCardAction().unblock_card,
                 methods=['POST']
             ),
             Route(
-                f'{BASE_PATH}/card/' + '{card_id}' + '/cvc',
+                f'{BASE_PATH}/card/{{card_id}}/cvc',
                 CardAction().get_cvc,
                 methods=['GET']
             ),
             Route(
-                f'{BASE_PATH}/card/' + '{card_id}' + '/invoice_expiration',
+                f'{BASE_PATH}/card/{{card_id}}/invoice_expiration',
                 CardAction().get_invoice_expirations,
                 methods=['GET']
             ),
             Route(
-                f"{BASE_PATH}/cards/{{card_id}}/change_password",
+                f"{BASE_PATH}/card/{{card_id}}/change_password",
                 CardAction().change_card_password,
                 methods=['POST']
             ),
