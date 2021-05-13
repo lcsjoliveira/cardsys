@@ -37,6 +37,9 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
             return response
 
         except RequestError as error:
+            if error.code == 404 and not error.body:
+                LOGGER.debug('Membership without credit card')
+                return []
             LOGGER.debug(
                 f"Request Error, status_code: {error.code}, body: {error.body}")
             raise error
