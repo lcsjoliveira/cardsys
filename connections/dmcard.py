@@ -37,6 +37,9 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
             return response
 
         except RequestError as error:
+            if error.code == 404 and not error.body:
+                LOGGER.debug('Membership without credit card')
+                return []
             LOGGER.debug(
                 f"Request Error, status_code: {error.code}, body: {error.body}")
             raise error
@@ -311,6 +314,7 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
                 LOGGER.debug('Temporary password at DMCard Api proxy successfully')
                 return response.get('status')
             LOGGER.error('Unexpected response from DMCard Api proxy temporary password')
+            LOGGER.debug(response)
             raise RequestError(code=200, body=response)
 
         except RequestError as error:
