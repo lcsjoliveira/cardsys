@@ -50,7 +50,7 @@ class BlockUnblockCardAction:
             )
 
         except ServerException:
-            LOGGER.debug('The server to block card is currently unavailable')
+            LOGGER.debug('Block card service is currently unavailable')
             return response_generator.generate(
                 message=[SERVICE_UNAVAILABLE],
                 status_code=503,
