@@ -24,8 +24,8 @@ PERIOD_NOT_ALLOWED = {
     "code": "E242",
     "message": "Do not allow changing the expiration date between 00:00 and 06:00 due to the cutting process"
 }
-INVALID_PASSWORD_TWO_ATTEMPTS = {'code': 'E128', 'message': 'Invalid password, two attempts left'}
-INVALID_PASSWORD_ONE_ATTEMPT = {'code': 'E129', 'message': 'Invalid password, one attempt left'}
+INVALID_PASSWORD_TWO_ATTEMPTS = {'code': 'E270', 'message': 'Invalid password, two attempts left'}
+INVALID_PASSWORD_ONE_ATTEMPT = {'code': 'E271', 'message': 'Invalid password, one attempt left'}
 INVALID_CURRENT_PASSWORD_TWO_ATTEMPTS = {'code': 'E255', 'message': 'Invalid current password, two attempts left'}
 INVALID_CURRENT_PASSWORD_ONE_ATTEMPT = {'code': 'E256', 'message': 'Invalid current password, one attempt left'}
 PASSWORD_CANNOT_BE_BIRTH_DATE = {'code': 'E257', 'message': 'New password cannot be birth date'}
