@@ -6,6 +6,9 @@ LOGGER = logging.getLogger("sLogger")
 DAY = slice(8, 10)
 MONTH = slice(5, 7)
 YEAR = slice(0, 4)
+OVERDUE = 'overdue'
+REVOLVED = 'revolved'
+STATUS_S = {'overdue', 'paid', 'closed'}
 
 
 class DMCardInvoicesParser:
@@ -14,6 +17,9 @@ class DMCardInvoicesParser:
         LOGGER.debug('Getting invoices parser')
         invoices = [self.invoice_parser(invoice) for invoice in invoices if invoice]
         invoices.reverse()
+        for index, invoice in enumerate(invoices[:-1]):
+            if invoice.get('status') == OVERDUE and invoices[index + 1].get('status') in STATUS_S:
+                invoice['status'] = REVOLVED
         return invoices
 
     def invoice_parser(self, invoice: dict) -> dict:
