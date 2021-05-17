@@ -271,12 +271,10 @@
               "properties": {
                 "data": {
                   "type": "object",
-                  "example": [
-                    {
-                      "phone": "2799*****97",
-                      "email": "and************@gm***.com"
-                    }
-                  ]
+                  "example": {
+                    "phone": "2799*****97",
+                    "email": "and************@gm***.com"
+                  }
                 },
                 "message": {
                   "example": []
@@ -2404,7 +2402,7 @@
         }
       },
       "example": {
-        "cvc": 658,
+        "cvc": "072",
         "total_time": 60,
         "time_left": 45
       }
