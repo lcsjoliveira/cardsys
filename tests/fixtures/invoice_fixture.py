@@ -1764,7 +1764,7 @@ EXPECTED_RESULT = [
             },
             {
                 "type": "d",
-                "description": "ST MARCHE",
+                "description": "ST MARCHE             ",
                 "value": 377.1,
                 "invoice_code": "55067992",
                 "date": "28/04/2020"
@@ -1778,14 +1778,14 @@ EXPECTED_RESULT = [
             },
             {
                 "type": "d",
-                "description": "PAG*CasualeAlimEireli",
+                "description": "PAG*CasualeAlimEireli ",
                 "value": 64.85,
                 "invoice_code": "55067992",
                 "date": "08/05/2020"
             },
             {
                 "type": "d",
-                "description": "CARNES PANAMBY LTDA",
+                "description": "CARNES PANAMBY LTDA   ",
                 "value": 109.68,
                 "invoice_code": "55067992",
                 "date": "10/05/2020"
@@ -1799,56 +1799,56 @@ EXPECTED_RESULT = [
             },
             {
                 "type": "d",
-                "description": "PAES E DOCES LE CHAMP",
+                "description": "PAES E DOCES LE CHAMP ",
                 "value": 11.7,
                 "invoice_code": "55067992",
                 "date": "17/05/2020"
             },
             {
                 "type": "d",
-                "description": "LOJA 5401",
+                "description": "LOJA 5401             ",
                 "value": 26.6,
                 "invoice_code": "55067992",
                 "date": "17/05/2020"
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 195.0,
                 "invoice_code": "55067992",
                 "date": "18/05/2020"
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 58.78,
                 "invoice_code": "55067992",
                 "date": "20/05/2020"
             },
             {
                 "type": "d",
-                "description": "PAES E DOCES LE CHAMP",
+                "description": "PAES E DOCES LE CHAMP ",
                 "value": 10.45,
                 "invoice_code": "55067992",
                 "date": "24/05/2020"
             },
             {
                 "type": "d",
-                "description": "DROG SAO PAULO FL 086",
+                "description": "DROG SAO PAULO FL 086 ",
                 "value": 33.22,
                 "invoice_code": "55067992",
                 "date": "24/05/2020"
             },
             {
                 "type": "d",
-                "description": "DROG SAO PAULO FL 086",
+                "description": "DROG SAO PAULO FL 086 ",
                 "value": 91.85,
                 "invoice_code": "55067992",
                 "date": "24/05/2020"
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 153.56,
                 "invoice_code": "55067992",
                 "date": "24/05/2020"
@@ -1877,14 +1877,14 @@ EXPECTED_RESULT = [
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 41.49,
                 "invoice_code": "55795843",
                 "date": "28/05/2020"
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 155.19,
                 "invoice_code": "55795843",
                 "date": "31/05/2020"
@@ -1898,42 +1898,42 @@ EXPECTED_RESULT = [
             },
             {
                 "type": "d",
-                "description": "MASSERIA FONTANINI",
+                "description": "MASSERIA FONTANINI    ",
                 "value": 40.0,
                 "invoice_code": "55795843",
                 "date": "04/06/2020"
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 184.33,
                 "invoice_code": "55795843",
                 "date": "10/06/2020"
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 120.73,
                 "invoice_code": "55795843",
                 "date": "15/06/2020"
             },
             {
                 "type": "d",
-                "description": "ST MARCHE",
+                "description": "ST MARCHE             ",
                 "value": 169.67,
                 "invoice_code": "55795843",
                 "date": "17/06/2020"
             },
             {
                 "type": "d",
-                "description": "PAES E DOCES LE CHAMP",
+                "description": "PAES E DOCES LE CHAMP ",
                 "value": 41.39,
                 "invoice_code": "55795843",
                 "date": "20/06/2020"
             },
             {
                 "type": "d",
-                "description": "LOJA 5401",
+                "description": "LOJA 5401             ",
                 "value": 53.74,
                 "invoice_code": "55795843",
                 "date": "22/06/2020"
@@ -1947,7 +1947,7 @@ EXPECTED_RESULT = [
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 121.66,
                 "invoice_code": "55795843",
                 "date": "24/06/2020"
@@ -1983,7 +1983,7 @@ EXPECTED_RESULT = [
             },
             {
                 "type": "d",
-                "description": "MAMBO PANAMBY",
+                "description": "MAMBO PANAMBY         ",
                 "value": 64.28,
                 "invoice_code": "56524011",
                 "date": "29/06/2020"
@@ -1997,49 +1997,49 @@ EXPECTED_RESULT = [
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 98.46,
                 "invoice_code": "56524011",
                 "date": "08/07/2020"
             },
             {
                 "type": "d",
-                "description": "MAMBO PANAMBY",
+                "description": "MAMBO PANAMBY         ",
                 "value": 18.88,
                 "invoice_code": "56524011",
                 "date": "11/07/2020"
             },
             {
                 "type": "d",
-                "description": "PAES E DOCES LE CHAMP",
+                "description": "PAES E DOCES LE CHAMP ",
                 "value": 38.76,
                 "invoice_code": "56524011",
                 "date": "11/07/2020"
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 124.56,
                 "invoice_code": "56524011",
                 "date": "12/07/2020"
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 60.87,
                 "invoice_code": "56524011",
                 "date": "15/07/2020"
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 133.69,
                 "invoice_code": "56524011",
                 "date": "20/07/2020"
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 76.9,
                 "invoice_code": "56524011",
                 "date": "22/07/2020"
@@ -2082,7 +2082,7 @@ EXPECTED_RESULT = [
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 73.68,
                 "invoice_code": "57274965",
                 "date": "29/07/2020"
@@ -2096,28 +2096,28 @@ EXPECTED_RESULT = [
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 106.25,
                 "invoice_code": "57274965",
                 "date": "30/07/2020"
             },
             {
                 "type": "d",
-                "description": "ST MARCHE",
+                "description": "ST MARCHE             ",
                 "value": 70.09,
                 "invoice_code": "57274965",
                 "date": "05/08/2020"
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 90.0,
                 "invoice_code": "57274965",
                 "date": "07/08/2020"
             },
             {
                 "type": "d",
-                "description": "Amazon.com.br",
+                "description": "Amazon.com.br         ",
                 "value": 75.22,
                 "invoice_code": "57274965",
                 "date": "09/08/2020"
@@ -2131,14 +2131,14 @@ EXPECTED_RESULT = [
             },
             {
                 "type": "d",
-                "description": "DROG SAO PAULO FL 086",
+                "description": "DROG SAO PAULO FL 086 ",
                 "value": 112.37,
                 "invoice_code": "57274965",
                 "date": "13/08/2020"
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 82.75,
                 "invoice_code": "57274965",
                 "date": "14/08/2020"
@@ -2167,14 +2167,14 @@ EXPECTED_RESULT = [
             },
             {
                 "type": "d",
-                "description": "Amazon.com.br",
+                "description": "Amazon.com.br         ",
                 "value": 75.23,
                 "invoice_code": "58057012",
                 "date": "09/08/2020"
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 184.35,
                 "invoice_code": "58057012",
                 "date": "29/08/2020"
@@ -2195,7 +2195,7 @@ EXPECTED_RESULT = [
             },
             {
                 "type": "d",
-                "description": "PAES E DOCES LE CHAMP",
+                "description": "PAES E DOCES LE CHAMP ",
                 "value": 16.86,
                 "invoice_code": "58057012",
                 "date": "05/09/2020"
@@ -2209,70 +2209,70 @@ EXPECTED_RESULT = [
             },
             {
                 "type": "d",
-                "description": "LOJA 5401",
+                "description": "LOJA 5401             ",
                 "value": 0.01,
                 "invoice_code": "58057012",
                 "date": "11/09/2020"
             },
             {
                 "type": "d",
-                "description": "LOJA 5401",
+                "description": "LOJA 5401             ",
                 "value": 11.98,
                 "invoice_code": "58057012",
                 "date": "11/09/2020"
             },
             {
                 "type": "d",
-                "description": "LOJA 5401",
+                "description": "LOJA 5401             ",
                 "value": 6.95,
                 "invoice_code": "58057012",
                 "date": "12/09/2020"
             },
             {
                 "type": "d",
-                "description": "LOJA 5401",
+                "description": "LOJA 5401             ",
                 "value": 6.95,
                 "invoice_code": "58057012",
                 "date": "12/09/2020"
             },
             {
                 "type": "c",
-                "description": "EST. LOJA 5401",
+                "description": "EST. LOJA 5401             ",
                 "value": 6.95,
                 "invoice_code": "58057012",
                 "date": "12/09/2020"
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 88.41,
                 "invoice_code": "58057012",
                 "date": "13/09/2020"
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 134.28,
                 "invoice_code": "58057012",
                 "date": "14/09/2020"
             },
             {
                 "type": "d",
-                "description": "LOJA 5401",
+                "description": "LOJA 5401             ",
                 "value": 25.13,
                 "invoice_code": "58057012",
                 "date": "16/09/2020"
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 107.23,
                 "invoice_code": "58057012",
                 "date": "22/09/2020"
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 100.97,
                 "invoice_code": "58057012",
                 "date": "24/09/2020"
@@ -2301,35 +2301,35 @@ EXPECTED_RESULT = [
             },
             {
                 "type": "d",
-                "description": "Amazon.com.br",
+                "description": "Amazon.com.br         ",
                 "value": 75.23,
                 "invoice_code": "58872879",
                 "date": "09/08/2020"
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 20.28,
                 "invoice_code": "58872879",
                 "date": "26/09/2020"
             },
             {
                 "type": "d",
-                "description": "Amazon.com.br",
+                "description": "Amazon.com.br         ",
                 "value": 1499.0,
                 "invoice_code": "58872879",
                 "date": "27/09/2020"
             },
             {
                 "type": "d",
-                "description": "Amazon.com.br",
+                "description": "Amazon.com.br         ",
                 "value": 597.4,
                 "invoice_code": "58872879",
                 "date": "27/09/2020"
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 56.56,
                 "invoice_code": "58872879",
                 "date": "29/09/2020"
@@ -2343,28 +2343,28 @@ EXPECTED_RESULT = [
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 73.63,
                 "invoice_code": "58872879",
                 "date": "01/10/2020"
             },
             {
                 "type": "d",
-                "description": "PAES E DOCES LE CHAMP",
+                "description": "PAES E DOCES LE CHAMP ",
                 "value": 10.6,
                 "invoice_code": "58872879",
                 "date": "01/10/2020"
             },
             {
                 "type": "d",
-                "description": "ST MARCHE",
+                "description": "ST MARCHE             ",
                 "value": 22.58,
                 "invoice_code": "58872879",
                 "date": "02/10/2020"
             },
             {
                 "type": "d",
-                "description": "DROGASIL 1152",
+                "description": "DROGASIL 1152         ",
                 "value": 90.16,
                 "invoice_code": "58872879",
                 "date": "04/10/2020"
@@ -2378,77 +2378,77 @@ EXPECTED_RESULT = [
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 77.63,
                 "invoice_code": "58872879",
                 "date": "07/10/2020"
             },
             {
                 "type": "d",
-                "description": "MASSERIA FONTANINI",
+                "description": "MASSERIA FONTANINI    ",
                 "value": 40.0,
                 "invoice_code": "58872879",
                 "date": "07/10/2020"
             },
             {
                 "type": "d",
-                "description": "LOJA 5401",
+                "description": "LOJA 5401             ",
                 "value": 13.43,
                 "invoice_code": "58872879",
                 "date": "09/10/2020"
             },
             {
                 "type": "d",
-                "description": "Amazon.com.br Digital",
+                "description": "Amazon.com.br Digital ",
                 "value": 14.9,
                 "invoice_code": "58872879",
                 "date": "11/10/2020"
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 55.14,
                 "invoice_code": "58872879",
                 "date": "11/10/2020"
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 75.29,
                 "invoice_code": "58872879",
                 "date": "12/10/2020"
             },
             {
                 "type": "d",
-                "description": "PAES E DOCES LE CHAMP",
+                "description": "PAES E DOCES LE CHAMP ",
                 "value": 60.85,
                 "invoice_code": "58872879",
                 "date": "12/10/2020"
             },
             {
                 "type": "d",
-                "description": "MASSERIA FONTANINI",
+                "description": "MASSERIA FONTANINI    ",
                 "value": 66.5,
                 "invoice_code": "58872879",
                 "date": "15/10/2020"
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 88.77,
                 "invoice_code": "58872879",
                 "date": "18/10/2020"
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 89.28,
                 "invoice_code": "58872879",
                 "date": "20/10/2020"
             },
             {
                 "type": "d",
-                "description": "AmazonPrimeBR",
+                "description": "AmazonPrimeBR         ",
                 "value": 9.9,
                 "invoice_code": "58872879",
                 "date": "23/10/2020"
@@ -2484,28 +2484,28 @@ EXPECTED_RESULT = [
             },
             {
                 "type": "d",
-                "description": "Amazon.com.br",
+                "description": "Amazon.com.br         ",
                 "value": 75.23,
                 "invoice_code": "60281652",
                 "date": "09/08/2020"
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 100.79,
                 "invoice_code": "60281652",
                 "date": "30/10/2020"
             },
             {
                 "type": "d",
-                "description": "Amazon.com.br Digital",
+                "description": "Amazon.com.br Digital ",
                 "value": 16.9,
                 "invoice_code": "60281652",
                 "date": "31/10/2020"
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 141.65,
                 "invoice_code": "60281652",
                 "date": "03/11/2020"
@@ -2519,21 +2519,21 @@ EXPECTED_RESULT = [
             },
             {
                 "type": "d",
-                "description": "Amazon.com.br Digital",
+                "description": "Amazon.com.br Digital ",
                 "value": 14.9,
                 "invoice_code": "60281652",
                 "date": "11/11/2020"
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 140.64,
                 "invoice_code": "60281652",
                 "date": "16/11/2020"
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 203.41,
                 "invoice_code": "60281652",
                 "date": "20/11/2020"
@@ -2562,21 +2562,21 @@ EXPECTED_RESULT = [
             },
             {
                 "type": "d",
-                "description": "Amazon.com.br",
+                "description": "Amazon.com.br         ",
                 "value": 75.23,
                 "invoice_code": "61166103",
                 "date": "09/08/2020"
             },
             {
                 "type": "d",
-                "description": "AmazonPrimeBR",
+                "description": "AmazonPrimeBR         ",
                 "value": 9.9,
                 "invoice_code": "61166103",
                 "date": "23/11/2020"
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 59.94,
                 "invoice_code": "61166103",
                 "date": "27/11/2020"
@@ -2590,49 +2590,49 @@ EXPECTED_RESULT = [
             },
             {
                 "type": "d",
-                "description": "Amazon.com.br Digital",
+                "description": "Amazon.com.br Digital ",
                 "value": 16.9,
                 "invoice_code": "61166103",
                 "date": "30/11/2020"
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 91.1,
                 "invoice_code": "61166103",
                 "date": "01/12/2020"
             },
             {
                 "type": "d",
-                "description": "CARNES PANAMBY LTDA",
+                "description": "CARNES PANAMBY LTDA   ",
                 "value": 116.7,
                 "invoice_code": "61166103",
                 "date": "03/12/2020"
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 229.12,
                 "invoice_code": "61166103",
                 "date": "04/12/2020"
             },
             {
                 "type": "d",
-                "description": "Amazon.com.br Digital",
+                "description": "Amazon.com.br Digital ",
                 "value": 14.9,
                 "invoice_code": "61166103",
                 "date": "11/12/2020"
             },
             {
                 "type": "d",
-                "description": "Amazon-Marketplace",
+                "description": "Amazon-Marketplace    ",
                 "value": 55.2,
                 "invoice_code": "61166103",
                 "date": "13/12/2020"
             },
             {
                 "type": "d",
-                "description": "DROGASIL 2540",
+                "description": "DROGASIL 2540         ",
                 "value": 133.8,
                 "invoice_code": "61166103",
                 "date": "17/12/2020"
@@ -2689,7 +2689,7 @@ EXPECTED_RESULT = [
             },
             {
                 "type": "d",
-                "description": "Amazon.com.br",
+                "description": "Amazon.com.br         ",
                 "value": 75.23,
                 "invoice_code": "62091217",
                 "date": "09/08/2020"
@@ -2703,28 +2703,28 @@ EXPECTED_RESULT = [
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 133.69,
                 "invoice_code": "62091217",
                 "date": "04/01/2021"
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 161.58,
                 "invoice_code": "62091217",
                 "date": "13/01/2021"
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 17.29,
                 "invoice_code": "62091217",
                 "date": "13/01/2021"
             },
             {
                 "type": "d",
-                "description": "PAES E DOCES LE CHAMP",
+                "description": "PAES E DOCES LE CHAMP ",
                 "value": 71.36,
                 "invoice_code": "62091217",
                 "date": "14/01/2021"
@@ -2738,7 +2738,7 @@ EXPECTED_RESULT = [
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 229.01,
                 "invoice_code": "62091217",
                 "date": "20/01/2021"
@@ -2774,7 +2774,7 @@ EXPECTED_RESULT = [
             },
             {
                 "type": "d",
-                "description": "Amazon.com.br",
+                "description": "Amazon.com.br         ",
                 "value": 75.23,
                 "invoice_code": "63015124",
                 "date": "09/08/2020"
@@ -2788,21 +2788,21 @@ EXPECTED_RESULT = [
             },
             {
                 "type": "d",
-                "description": "PADARIA FUNCHALENSE",
+                "description": "PADARIA FUNCHALENSE   ",
                 "value": 31.82,
                 "invoice_code": "63015124",
                 "date": "30/01/2021"
             },
             {
                 "type": "d",
-                "description": "CARNES PANAMBY LTDA",
+                "description": "CARNES PANAMBY LTDA   ",
                 "value": 15.64,
                 "invoice_code": "63015124",
                 "date": "30/01/2021"
             },
             {
                 "type": "d",
-                "description": "PAES E DOCES LE CHAMP",
+                "description": "PAES E DOCES LE CHAMP ",
                 "value": 69.43,
                 "invoice_code": "63015124",
                 "date": "31/01/2021"
@@ -2830,14 +2830,14 @@ EXPECTED_RESULT = [
             },
             {
                 "type": "d",
-                "description": "PAES E DOCES LE CHAMP",
+                "description": "PAES E DOCES LE CHAMP ",
                 "value": 27.22,
                 "invoice_code": "63015124",
                 "date": "13/02/2021"
             },
             {
                 "type": "d",
-                "description": "PAES E DOCES LE CHAMP",
+                "description": "PAES E DOCES LE CHAMP ",
                 "value": 11.9,
                 "invoice_code": "63015124",
                 "date": "18/02/2021"
@@ -2851,7 +2851,7 @@ EXPECTED_RESULT = [
             },
             {
                 "type": "d",
-                "description": "PAES E DOCES LE CHAMP",
+                "description": "PAES E DOCES LE CHAMP ",
                 "value": 45.76,
                 "invoice_code": "63015124",
                 "date": "20/02/2021"
@@ -2879,14 +2879,14 @@ EXPECTED_RESULT = [
             },
             {
                 "type": "d",
-                "description": "Amazon.com.br",
+                "description": "Amazon.com.br         ",
                 "value": 75.23,
                 "invoice_code": "63949462",
                 "date": "09/08/2020"
             },
             {
                 "type": "d",
-                "description": "AMZN Mktp US",
+                "description": "AMZN Mktp US          ",
                 "value": 1931.95,
                 "invoice_code": "63949462",
                 "date": "13/12/2020"
@@ -2907,7 +2907,7 @@ EXPECTED_RESULT = [
             },
             {
                 "type": "d",
-                "description": "MERCURE COLINAS SJC",
+                "description": "MERCURE COLINAS SJC   ",
                 "value": 38.0,
                 "invoice_code": "63949462",
                 "date": "02/03/2021"
@@ -2928,21 +2928,21 @@ EXPECTED_RESULT = [
             },
             {
                 "type": "d",
-                "description": "PAES E DOCES LE CHAMP",
+                "description": "PAES E DOCES LE CHAMP ",
                 "value": 38.11,
                 "invoice_code": "63949462",
                 "date": "21/03/2021"
             },
             {
                 "type": "d",
-                "description": "A GALETERIA",
+                "description": "A GALETERIA           ",
                 "value": 49.0,
                 "invoice_code": "63949462",
                 "date": "22/03/2021"
             },
             {
                 "type": "d",
-                "description": "A GALETERIA",
+                "description": "A GALETERIA           ",
                 "value": 28.0,
                 "invoice_code": "63949462",
                 "date": "22/03/2021"
@@ -2977,21 +2977,21 @@ EXPECTED_RESULT = [
             },
             {
                 "type": "d",
-                "description": "Amazon.com.br",
+                "description": "Amazon.com.br         ",
                 "value": 75.23,
                 "invoice_code": "64877920",
                 "date": "09/08/2020"
             },
             {
                 "type": "d",
-                "description": "PAES E DOCES LE CHAMP",
+                "description": "PAES E DOCES LE CHAMP ",
                 "value": 44.3,
                 "invoice_code": "64877920",
                 "date": "25/03/2021"
             },
             {
                 "type": "d",
-                "description": "LJ 1722 PANAMBY",
+                "description": "LJ 1722 PANAMBY       ",
                 "value": 133.01,
                 "invoice_code": "64877920",
                 "date": "29/03/2021"
@@ -3026,7 +3026,7 @@ EXPECTED_RESULT = [
             },
             {
                 "type": "d",
-                "description": "AMAZON.COM.BR",
+                "description": "AMAZON.COM.BR         ",
                 "value": 75.23,
                 "invoice_code": "0",
                 "date": "09/08/2020"
@@ -3047,21 +3047,21 @@ EXPECTED_RESULT = [
             },
             {
                 "type": "d",
-                "description": "PAES E DOCES LE CHAMP",
+                "description": "PAES E DOCES LE CHAMP ",
                 "value": 34.34,
                 "invoice_code": "0",
                 "date": "04/05/2021"
             },
             {
                 "type": "d",
-                "description": "PAES E DOCES LE CHAMP",
+                "description": "PAES E DOCES LE CHAMP ",
                 "value": 35.78,
                 "invoice_code": "0",
                 "date": "08/05/2021"
             },
             {
                 "type": "d",
-                "description": "A GALETERIA",
+                "description": "A GALETERIA           ",
                 "value": 68.0,
                 "invoice_code": "0",
                 "date": "10/05/2021"

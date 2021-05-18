@@ -57,7 +57,7 @@ class DMCardInvoicesParser:
     def __transaction_parser(self, transaction: dict) -> dict:
         return {
             'type': transaction.get('tipoLancamento').lower(),
-            'description': transaction.get('descricao').rstrip(),
+            'description': transaction.get('descricao'),
             'value': float(transaction.get('valor')),
             'invoice_code': transaction.get('codigoFatura'),
             'date': transaction.get('dataLancamento')
