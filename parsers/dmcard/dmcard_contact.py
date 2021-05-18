@@ -4,10 +4,9 @@ LAST = 1
 
 class DMCardContactParser:
     def card_contact(self, associated: dict) -> dict:
-        contact = associated.get('contact')
         return {
-            'phone': self.masked_phone(phone=contact.get('phone')),
-            'email': self.masked_email(email=contact.get('email'))
+            'phone': self.masked_phone(phone=associated.get('phone')),
+            'email': self.masked_email(email=associated.get('email'))
         }
 
     def masked_phone(self, phone: str):

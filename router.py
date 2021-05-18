@@ -64,7 +64,7 @@ class Router:
                 methods=['POST']
             ),
             Route(
-                f'{BASE_PATH}/card_contact',
+                f'{BASE_PATH}/card/{{card_id}}/card_contact',
                 CardAction().get_card_contact,
                 methods=['GET']
             ),

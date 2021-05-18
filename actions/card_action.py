@@ -411,18 +411,28 @@ class CardAction:
             )
 
     @require_authentication
-    async def get_card_contact(self, _, account_data):
+    async def get_card_contact(self, request, account_data):
         try:
             LOGGER.debug(f'Retrieving contacts to account {account_data["account"]["id"]}')
             tax_id = account_data.get('account', {}).get('tax_id')
+            card_id = request.path_params.get('card_id')
             contact_interface = DMCardContactService()
 
             contact = contact_interface.get_card_contact(
+                card_id=card_id,
                 tax_id=tax_id
             )
             return response_generator.generate(
                 data=contact,
                 status_code=200,
+                token=account_data.get('token')
+            )
+
+        except DoesNotBelongException:
+            LOGGER.debug('Card id does not belong to the user')
+            return response_generator.generate(
+                message=[CARD_NOT_FOUND],
+                status_code=404,
                 token=account_data.get('token')
             )
 
