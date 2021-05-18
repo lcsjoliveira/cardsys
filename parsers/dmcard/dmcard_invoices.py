@@ -19,10 +19,12 @@ class DMCardInvoicesParser:
         LOGGER.debug('Getting invoices parser')
         invoices = [self.invoice_parser(invoice) for invoice in invoices if invoice]
         invoices.reverse()
+
         all_status = [S if invoice.get('status') in STATUS_S else A for invoice in invoices]
         for index, invoice in enumerate(invoices[: -1]):
             if invoice.get('status') == OVERDUE and S in all_status[index + 1:]:
                 invoice['status'] = REVOLVED
+
         return invoices
 
     def invoice_parser(self, invoice: dict) -> dict:
