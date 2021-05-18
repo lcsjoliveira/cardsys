@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## Release [0.15.5] - 2021-05-18
 ### Added
-- Added revolved status to invoices [Ramiro Alvaro](https://github.com/ramiroalvaro)
+- Add revolved status to invoices [Ramiro Alvaro](https://github.com/ramiroalvaro)
 
 ## Release [0.15.4] - 2021-05-14
 ### Fixed
