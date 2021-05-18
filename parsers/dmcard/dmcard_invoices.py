@@ -9,6 +9,8 @@ YEAR = slice(0, 4)
 OVERDUE = 'overdue'
 REVOLVED = 'revolved'
 STATUS_S = {'overdue', 'paid', 'closed'}
+S = 'S'
+A = 'A'
 
 
 class DMCardInvoicesParser:
@@ -17,8 +19,9 @@ class DMCardInvoicesParser:
         LOGGER.debug('Getting invoices parser')
         invoices = [self.invoice_parser(invoice) for invoice in invoices if invoice]
         invoices.reverse()
-        for index, invoice in enumerate(invoices[:-1]):
-            if invoice.get('status') == OVERDUE and invoices[index + 1].get('status') in STATUS_S:
+        all_status = [S if invoice.get('status') in STATUS_S else A for invoice in invoices]
+        for index, invoice in enumerate(invoices[: -1]):
+            if invoice.get('status') == OVERDUE and S in all_status[index + 1:]:
                 invoice['status'] = REVOLVED
         return invoices
 
@@ -52,7 +55,7 @@ class DMCardInvoicesParser:
     def __transaction_parser(self, transaction: dict) -> dict:
         return {
             'type': transaction.get('tipoLancamento').lower(),
-            'description': transaction.get('descricao'),
+            'description': transaction.get('descricao').rstrip(),
             'value': float(transaction.get('valor')),
             'invoice_code': transaction.get('codigoFatura'),
             'date': transaction.get('dataLancamento')
@@ -67,7 +70,7 @@ class DMCardInvoicesParser:
         try:
             return ''.join(i for i in digitable if i.isdigit())
         except TypeError:
-            return ""
+            return ''
 
     def get_status(self, status: str, paid: float, minimum: float, due_date: str) -> str:
         result = ''
