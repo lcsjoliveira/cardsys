@@ -1,15 +1,15 @@
-DMCARD_ASSOCIATED_RESPONSE = {
+DMCARD_CONTACT_RESPONSE = {
     "phone": "27995240397",
     "email": "andressamoraisbia@gmail.com"
 }
 
 
-DMCARD_ASSOCIATED_RESPONSE_PARSED = {
+DMCARD_CONTACT_RESPONSE_PARSED = {
     "phone": "2799*****97",
     "email": "and**************@gm***.com"
 }
 
-DMCARD_ASSOCIATED_RESPONSE_ERROR = {
+DMCARD_CONTACT_RESPONSE_ERROR = {
     "updated_at": "2020-09-17T00:00:00",
     "name": "MILENA ALESSANDRA LOPES",
     "registry": "12208058",

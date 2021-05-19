@@ -6,9 +6,9 @@ from utilslib.exceptions.server import RequestError
 from services.dmcard_contact import DMCardContactService
 from services.card_service import CardService
 from tests.fixtures.card_contact_fixture import (
-    DMCARD_ASSOCIATED_RESPONSE,
-    DMCARD_ASSOCIATED_RESPONSE_PARSED,
-    DMCARD_ASSOCIATED_RESPONSE_ERROR
+    DMCARD_CONTACT_RESPONSE,
+    DMCARD_CONTACT_RESPONSE_PARSED,
+    DMCARD_CONTACT_RESPONSE_ERROR
 )
 
 
@@ -24,7 +24,7 @@ class TestDMCardContactService(unittest.TestCase):
         contact_mock = self.mocker.patch.object(
             Requests,
             'get',
-            return_value=DMCARD_ASSOCIATED_RESPONSE
+            return_value=DMCARD_CONTACT_RESPONSE
         )
         card_list_mock = self.mocker.patch.object(
             CardService,
@@ -32,7 +32,7 @@ class TestDMCardContactService(unittest.TestCase):
             return_value=[{'id': '1290543_4533547', 'card': '6048 **** **** 5480'}]
         )
         result = DMCardContactService.get_card_contact(card_id='1290543_4533547', tax_id='00000000191')
-        assert result == DMCARD_ASSOCIATED_RESPONSE_PARSED
+        assert result == DMCARD_CONTACT_RESPONSE_PARSED
         contact_mock.assert_called()
         card_list_mock.assert_called()
 
@@ -59,7 +59,7 @@ class TestDMCardContactService(unittest.TestCase):
         contact_mock = self.mocker.patch.object(
             Requests,
             'get',
-            return_value=DMCARD_ASSOCIATED_RESPONSE_ERROR
+            return_value=DMCARD_CONTACT_RESPONSE_ERROR
         )
         card_list_mock = self.mocker.patch.object(
             CardService,

@@ -3,10 +3,10 @@ LAST = 1
 
 
 class DMCardContactParser:
-    def card_contact(self, associated: dict) -> dict:
+    def card_contact(self, data: dict) -> dict:
         return {
-            'phone': self.masked_phone(phone=associated.get('phone')),
-            'email': self.masked_email(email=associated.get('email'))
+            'phone': self.masked_phone(phone=data.get('phone')),
+            'email': self.masked_email(email=data.get('email'))
         }
 
     def masked_phone(self, phone: str):
