@@ -82,5 +82,10 @@ class Router:
                 f'{BASE_PATH}/card/{{card_id}}/validate_password/verify',
                 CardAction().verify_password,
                 methods=['GET']
+            ),
+            Route(
+                f'{BASE_PATH}/card/{{card_id}}/details',
+                CardAction().get_details,
+                methods=['GET']
             )
         ]

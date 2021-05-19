@@ -623,3 +623,54 @@ class CardAction:
                 status_code=500,
                 token=account_data.get('token')
             )
+
+    @require_authentication
+    async def get_details(self, request, account_data):
+        try:
+            LOGGER.debug(f'Retrieving details to account {account_data["account"]["id"]}')
+            tax_id = account_data.get('account', {}).get('tax_id')
+            card_id = request.path_params.get('card_id')
+            details_interface = CardService()
+
+            details = details_interface.get_details(
+                card_id=card_id,
+                tax_id=tax_id
+            )
+            return response_generator.generate(
+                data=details,
+                status_code=200,
+                token=account_data.get('token')
+            )
+
+        except DoesNotBelongException:
+            LOGGER.debug('Card id does not belong to the user')
+            return response_generator.generate(
+                message=[CARD_NOT_FOUND],
+                status_code=404,
+                token=account_data.get('token')
+            )
+
+        except RequestError:
+            LOGGER.debug('Invalid or non-existent card details')
+            return response_generator.generate(
+                message=[CARD_CONTACT_NOT_FOUND],
+                status_code=404,
+                token=account_data.get('token')
+            )
+
+        except ServerException:
+            LOGGER.critical('The server to get card details is currently unavailable')
+            return response_generator.generate(
+                message=[SERVICE_UNAVAILABLE],
+                status_code=503,
+                token=account_data.get('token')
+            )
+
+        except Exception:
+            LOGGER.debug(traceback.format_exc())
+            LOGGER.critical('Unknow error on generate card details')
+            return response_generator.generate(
+                message=[CRITICAL_ERROR],
+                status_code=500,
+                token=account_data.get('token')
+            )
