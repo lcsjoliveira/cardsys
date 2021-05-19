@@ -8,9 +8,9 @@ MONTH = slice(5, 7)
 YEAR = slice(0, 4)
 OVERDUE = 'overdue'
 REVOLVED = 'revolved'
-STATUS_S = {'overdue', 'paid', 'closed'}
-S = 'S'
-A = 'A'
+CLOSED_STATUS_SET = {OVERDUE, 'paid', 'closed'}
+PROXY_API_STATUS_CLOSED = 'S'
+PROXY_API_STATUS_OPEN = 'A'
 
 
 class DMCardInvoicesParser:
@@ -20,9 +20,12 @@ class DMCardInvoicesParser:
         invoices = [self.invoice_parser(invoice) for invoice in invoices if invoice]
         invoices.reverse()
 
-        all_status = [S if invoice.get('status') in STATUS_S else A for invoice in invoices]
+        all_status = [
+            PROXY_API_STATUS_CLOSED if invoice.get('status') in CLOSED_STATUS_SET else PROXY_API_STATUS_OPEN
+            for invoice in invoices
+        ]
         for index, invoice in enumerate(invoices[: -1]):
-            if invoice.get('status') == OVERDUE and S in all_status[index + 1:]:
+            if invoice.get('status') == OVERDUE and PROXY_API_STATUS_CLOSED in all_status[index + 1:]:
                 invoice['status'] = REVOLVED
 
         return invoices
