@@ -24,10 +24,20 @@ PERIOD_NOT_ALLOWED = {
     "code": "E242",
     "message": "Do not allow changing the expiration date between 00:00 and 06:00 due to the cutting process"
 }
+INVALID_PASSWORD_THREE_ATTEMPT = {'code': 'E272', 'message': 'Invalid password, three attempts left'}
 INVALID_PASSWORD_TWO_ATTEMPTS = {'code': 'E270', 'message': 'Invalid password, two attempts left'}
 INVALID_PASSWORD_ONE_ATTEMPT = {'code': 'E271', 'message': 'Invalid password, one attempt left'}
+INVALID_PASSWORD = {
+    1: INVALID_PASSWORD_ONE_ATTEMPT, 2: INVALID_PASSWORD_TWO_ATTEMPTS, 3: INVALID_PASSWORD_THREE_ATTEMPT
+}
+INVALID_CURRENT_PASSWORD_THREE_ATTEMPT = {'code': 'E273', 'message': 'Invalid current password, three attempt left'}
 INVALID_CURRENT_PASSWORD_TWO_ATTEMPTS = {'code': 'E255', 'message': 'Invalid current password, two attempts left'}
 INVALID_CURRENT_PASSWORD_ONE_ATTEMPT = {'code': 'E256', 'message': 'Invalid current password, one attempt left'}
+INVALID_CURRENT_PASSWORD = {
+    1: INVALID_CURRENT_PASSWORD_ONE_ATTEMPT,
+    2: INVALID_CURRENT_PASSWORD_TWO_ATTEMPTS,
+    3: INVALID_CURRENT_PASSWORD_THREE_ATTEMPT
+}
 PASSWORD_CANNOT_BE_BIRTH_DATE = {'code': 'E257', 'message': 'New password cannot be birth date'}
 PASSWORD_CANNOT_BE_THE_SAME = {'code': 'E258', 'message': 'New password cannot be the same as the current'}
 NEW_PASSWORD_IS_INVALID = {'code': 'E259', 'message': 'New password is invalid'}
