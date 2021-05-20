@@ -199,6 +199,30 @@ class CardService:
 
         return INVALID_CARD_PASSWORD
 
+    def subscribe_card_to_ecoinvoice(self, tax_id: str, card_id: str) -> bool:
+        LOGGER.info("subscribing card to ecoinvoice")
+
+        LOGGER.debug("retrieving user email")
+        card_id = DMParser().card_id_to_dmcard(card_id=card_id)
+        dmcard_connection = DMCardConnection(settings.DM_CARD_PROXY_API_URL)
+        contact = dmcard_connection.get_card_contact(
+            card_id=card_id,
+            tax_id=tax_id
+        )
+
+        payload = {
+            "Email": contact["email"]
+        }
+
+        LOGGER.debug("user email retrieved successfully")
+        dmcard_connection.subscribe_ecoinvoice(
+            tax_id=tax_id,
+            card_id=card_id,
+            payload=payload)
+
+        LOGGER.debug(f"card {card_id} subscribed successfully")
+        return True
+
     def verify_password(self, account_id: str, card_id: str) -> None:
         card_id = card_id.replace('_', ':')
         cache_connection = CacheConnection()

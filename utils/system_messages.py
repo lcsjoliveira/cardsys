@@ -82,3 +82,7 @@ PASSWORD_VALIDATION_IS_REQUIRED = {
     'code': 'E261',
     'message': 'Operation denied, a password validation is required'
 }
+INVOICE_ACQUIRED = {
+    'code': 'I034',
+    'message': 'Ecoinvoice acquired!'
+}
