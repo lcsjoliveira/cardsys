@@ -397,7 +397,7 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
             response = self.get(
                 url=f'{self.host}/associados/{tax_id}/cartoes/{card_id}/ecofatura'
             )
-            if response.keys() == GET_DETAILS_KEYS:
+            if isinstance(response, dict) and response.keys() == GET_DETAILS_KEYS:
                 LOGGER.debug('Get details card at DMCard Api proxy successfully')
                 return response
 

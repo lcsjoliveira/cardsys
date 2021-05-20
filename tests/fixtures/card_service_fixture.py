@@ -390,3 +390,11 @@ CARD_LIST_CLIENT_Q = [
         "expiration_date": "1250"
     }
 ]
+
+DETAILS_EXPECTED = {
+    'ecoinvoice': {
+        'digital_company': False,
+        'active': True
+    },
+    'blocked_password': False
+}
