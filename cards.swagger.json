@@ -243,7 +243,7 @@
         "x-throttling-tier": "Unlimited"
       }
     },
-    "/card_contact": {
+    "/card/{card_id}/card_contact": {
       "get": {
         "security": [
           {
@@ -259,6 +259,13 @@
             "in": "header",
             "required": true,
             "type": "string"
+          },
+          {
+            "in": "path",
+            "name": "card_id",
+            "type": "string",
+            "required": true,
+            "description": "Card ID"
           }
         ],
         "produces": [
