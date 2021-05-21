@@ -13,8 +13,10 @@ from utils.system_messages import (
     PASSWORD_BLOCKED_TOO_MANY_ATTEMPTS,
     INVALID_PASSWORD_TWO_ATTEMPTS,
     INVALID_PASSWORD_ONE_ATTEMPT,
+    INVALID_PASSWORD_THREE_ATTEMPT,
     INVALID_CURRENT_PASSWORD_TWO_ATTEMPTS,
     INVALID_CURRENT_PASSWORD_ONE_ATTEMPT,
+    INVALID_CURRENT_PASSWORD_THREE_ATTEMPT,
     PASSWORD_CANNOT_BE_BIRTH_DATE,
     PASSWORD_CANNOT_BE_THE_SAME,
     NEW_PASSWORD_IS_INVALID,
@@ -113,17 +115,25 @@ class CardErrorMessageTest(unittest.TestCase):  # pylint: disable=R0904
     def test_change_password_invalid_password_too_many_attempts(self):
         message = {
             'Message': 'Senha bloqueada por excesso de tentativas de acesso erradas! Entre em contato com o '
-            'SAC.'
+                       'SAC.'
         }
         msg, data = ErrorMessage().change_password_invalid_password_too_many_attempts(message=message)
         assert msg == PASSWORD_BLOCKED_TOO_MANY_ATTEMPTS
         assert data == {}
 
+    def test_change_password_invalid_password_three_attempts_left(self):
+        message = {
+            'Message': 'Contra-senha inválida! 3 tentativas restantes.'
+        }
+        msg, data = ErrorMessage().change_password_invalid_password_attempts_left(message=message)
+        self.assertEqual(msg, INVALID_PASSWORD_THREE_ATTEMPT)
+        self.assertEqual(data, {})
+
     def test_change_password_invalid_password_two_attempts_left(self):
         message = {
             'Message': 'Contra-senha inválida! 2 tentativas restantes.'
         }
-        msg, data = ErrorMessage().change_password_invalid_password_two_attempts_left(message=message)
+        msg, data = ErrorMessage().change_password_invalid_password_attempts_left(message=message)
         assert msg == INVALID_PASSWORD_TWO_ATTEMPTS
         assert data == {}
 
@@ -131,15 +141,23 @@ class CardErrorMessageTest(unittest.TestCase):  # pylint: disable=R0904
         message = {
             'Message': 'Contra-senha inválida!<br/>1 tentativa restante, a senha será bloqueada caso falhe!'
         }
-        msg, data = ErrorMessage().change_password_invalid_password_one_attempt_left(message=message)
+        msg, data = ErrorMessage().change_password_invalid_password_attempts_left(message=message)
         assert msg == INVALID_PASSWORD_ONE_ATTEMPT
         assert data == {}
+
+    def test_change_password_invalid_current_password_three_attempts_left(self):
+        message = {
+            'Message': 'Senha atual inválida!<br/>3 tentativas restantes.'
+        }
+        msg, data = ErrorMessage().change_password_invalid_current_password_attempts_left(message=message)
+        self.assertEqual(msg, INVALID_CURRENT_PASSWORD_THREE_ATTEMPT)
+        self.assertEqual(data, {})
 
     def test_change_password_invalid_current_password_two_attempts_left(self):
         message = {
             'Message': 'Senha atual inválida!<br/>2 tentativas restantes.'
         }
-        msg, data = ErrorMessage().change_password_invalid_current_password_two_attempts_left(message=message)
+        msg, data = ErrorMessage().change_password_invalid_current_password_attempts_left(message=message)
         assert msg == INVALID_CURRENT_PASSWORD_TWO_ATTEMPTS
         assert data == {}
 
@@ -147,7 +165,7 @@ class CardErrorMessageTest(unittest.TestCase):  # pylint: disable=R0904
         message = {
             'Message': 'Senha atual inválida! 1 tentativa restante, a senha será bloqueada caso falhe!'
         }
-        msg, data = ErrorMessage().change_password_invalid_current_password_one_attempt_left(message=message)
+        msg, data = ErrorMessage().change_password_invalid_current_password_attempts_left(message=message)
         assert msg == INVALID_CURRENT_PASSWORD_ONE_ATTEMPT
         assert data == {}
 
