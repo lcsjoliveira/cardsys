@@ -577,6 +577,7 @@ class CardAction:
                 token=account_data.get('token')
             )
 
+    @require_authentication
     async def verify_password(self, request, account_data):
         try:
             LOGGER.debug('Start verify password')
