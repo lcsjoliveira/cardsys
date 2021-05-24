@@ -2477,6 +2477,10 @@
             "description": "status B means blocked and status L means that the card is not blocked",
             "type": "string"
           },
+          "password_created": {
+            "description": "card password created",
+            "type": "string"
+          },
           "created_at": {
             "description": "card creation date",
             "type": "string"
