@@ -160,11 +160,12 @@ class CardParser:
         value = re.findall(r'\d+', message)
         return {'value': float('.'.join(value))}
 
-    def get_details(self, response: dict) -> dict:
+    def get_details(self, response: dict, contact: dict) -> dict:
         return {
             'ecoinvoice': {
                 'digital_company': response.get('always_bill_by_email'),
                 'active': response.get('bill_by_email_active')
             },
-            'blocked_password': response.get('blocked_password')
+            'blocked_password': response.get('blocked_password'),
+            'contact': contact
         }
