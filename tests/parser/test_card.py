@@ -156,12 +156,16 @@ class CardParserTest(unittest.TestCase):  # pylint: disable=R0904
 
     def test_get_details(self):
         card_parser = CardParser()
-
         details = card_parser.get_details(
             response={
                 'always_bill_by_email': False,
                 'bill_by_email_active': True,
                 'blocked_password': False
+            },
+            contact={
+                'phone': '2799*****97',
+                'email': 'and************@gm***.com'
             }
         )
+
         assert details == DETAILS_EXPECTED

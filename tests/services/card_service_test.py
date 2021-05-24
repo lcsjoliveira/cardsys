@@ -9,6 +9,7 @@ from exceptions.card import DoesNotBelongException
 from exceptions.dmcard import RecentlyChangedDueDate
 from tests.fixtures.card_service_fixture import CARD_LIST, DETAILS_EXPECTED
 from connections.dmcard import DMCardConnection
+from services.dmcard_contact import DMCardContactService
 from utilslib.connections.base_request import Requests
 from services.card_service import (
     CardService,
@@ -399,15 +400,21 @@ class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
             'get_customer_cards_by_tax_id',
             return_value=[{'id': '1290543_4533547', 'card': '6048 **** **** 5480'}]
         )
+        card_contact_mock = self.mocker.patch.object(
+            DMCardContactService,
+            'get_card_contact',
+            return_value={
+                'phone': '2799*****97',
+                'email': 'and************@gm***.com'
+            })
         card_id = '1290543_4533547'
         tax_id = '64085946030'
         card_interface = CardService()
-
         details = card_interface.get_details(
             card_id=card_id,
             tax_id=tax_id
         )
-
         assert details == DETAILS_EXPECTED
         details_mock.assert_called()
         card_list_mock.assert_called()
+        card_contact_mock.assert_called()

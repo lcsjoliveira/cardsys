@@ -16,6 +16,7 @@ from exceptions.dmcard import (
 from parsers.card import CardParser
 from parsers.dmcard.dmcard import DMCardParser
 from parsers.dm_parser import DMCardParser as DMParser
+from services.dmcard_contact import DMCardContactService
 from settings import LOGGER
 from utils.system_messages import VALIDATED_CARD_PASSWORD, INVALID_CARD_PASSWORD
 from validations.payload import PayloadValidation
