@@ -3,7 +3,12 @@ import unittest
 from datetime import datetime, timedelta
 
 from parsers.dmcard.dmcard_invoices import DMCardInvoicesParser
-from tests.fixtures.invoice_fixture import DMCARD_TRANSACTIONS, DMCARD_TRANSACTIONS_PARSED
+from tests.fixtures.invoice_fixture import (
+    DMCARD_TRANSACTIONS,
+    DMCARD_TRANSACTIONS_PARSED,
+    DMCARD_INVOICES_RESPONSE_REVOLVED,
+    EXPECTED_RESULT
+)
 
 
 class DMCardLegacyParserTest(unittest.TestCase):
@@ -84,3 +89,9 @@ class DMCardLegacyParserTest(unittest.TestCase):
             days=15
         )
         assert result == '03/03/2021'
+
+    def test_invoices_parser(self):
+        result = DMCardInvoicesParser().invoices_parser(
+            invoices=DMCARD_INVOICES_RESPONSE_REVOLVED
+        )
+        assert result == EXPECTED_RESULT

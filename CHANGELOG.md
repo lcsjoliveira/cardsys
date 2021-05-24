@@ -7,6 +7,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Fixed
 - Error message handle [Allan Santos](https://github.com/allsou)
 
+## Release [0.15.5] - 2021-05-18
+### Added
+- Add revolved status to invoices [Ramiro Alvaro](https://github.com/ramiroalvaro)
+
 ## Release [0.15.4] - 2021-05-14
 ### Fixed
 - Fix code error messages [Ramiro Alvaro](https://github.com/ramiroalvaro)

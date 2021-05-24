@@ -6,6 +6,11 @@ LOGGER = logging.getLogger("sLogger")
 DAY = slice(8, 10)
 MONTH = slice(5, 7)
 YEAR = slice(0, 4)
+OVERDUE = 'overdue'
+REVOLVED = 'revolved'
+CLOSED_STATUS_SET = {OVERDUE, 'paid', 'closed'}
+PROXY_API_STATUS_CLOSED = 'S'
+PROXY_API_STATUS_OPEN = 'A'
 
 
 class DMCardInvoicesParser:
@@ -14,6 +19,15 @@ class DMCardInvoicesParser:
         LOGGER.debug('Getting invoices parser')
         invoices = [self.invoice_parser(invoice) for invoice in invoices if invoice]
         invoices.reverse()
+
+        all_status = [
+            PROXY_API_STATUS_CLOSED if invoice.get('status') in CLOSED_STATUS_SET else PROXY_API_STATUS_OPEN
+            for invoice in invoices
+        ]
+        for index, invoice in enumerate(invoices[: -1]):
+            if invoice.get('status') == OVERDUE and PROXY_API_STATUS_CLOSED in all_status[index + 1:]:
+                invoice['status'] = REVOLVED
+
         return invoices
 
     def invoice_parser(self, invoice: dict) -> dict:
@@ -61,7 +75,7 @@ class DMCardInvoicesParser:
         try:
             return ''.join(i for i in digitable if i.isdigit())
         except TypeError:
-            return ""
+            return ''
 
     def get_status(self, status: str, paid: float, minimum: float, due_date: str) -> str:
         result = ''
