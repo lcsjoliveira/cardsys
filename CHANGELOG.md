@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## Release [0.15.6] - 2021-05-25
 ### Added
-- Add check if the card belongs to the user [Ramiro Alvaro](https://github.com/ramiroalvaro)
+- Add check if the card belongs to the user in change password [Ramiro Alvaro](https://github.com/ramiroalvaro)
 
 ## Release [0.15.5] - 2021-05-20
 ### Fixed
