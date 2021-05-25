@@ -91,17 +91,30 @@ class CardService:
             - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
             - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
         """
+        card_list = self.get_customer_cards_by_tax_id(tax_id=tax_id)
+        card_end = ''
+        update_card = {}
+        for card in card_list:
+            if card_id == card.get('id'):
+                card_end = card.get('card')[-4:]
+                update_card = card
+        if not card_end:
+            raise DoesNotBelongException
+
         parsed_payload = CardParser().change_password_card(
             payload=payload,
+            card_end=card_end
         )
 
         card_id = DMParser().card_id_to_dmcard(card_id=card_id)
 
-        return DMCardConnection(settings.DM_CARD_PROXY_API_URL).update_card_password(
+        DMCardConnection(settings.DM_CARD_PROXY_API_URL).update_card_password(
             payload=parsed_payload,
             card_id=card_id,
             tax_id=tax_id
         )
+
+        return update_card
 
     def update_card_invoice_expiration_date(self, card_id: str, expiration_day: str, tax_id: str) -> dict:
         if self.is_not_allowed_time_to_update_card_invoice_expiration():

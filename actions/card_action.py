@@ -304,7 +304,7 @@ class CardAction:
             tax_id = account_data.get("account", {}).get("tax_id")
             card_id = request.path_params.get('card_id')
 
-            CardService().update_card_password(
+            data = CardService().update_card_password(
                 payload=body,
                 card_id=card_id,
                 tax_id=tax_id
@@ -312,7 +312,16 @@ class CardAction:
 
             LOGGER.debug('Card password updated successfully')
             return response_generator.generate(
+                data=data,
                 message=[PASSWORD_CARD_UPDATED],
+                token=account_data.get('token')
+            )
+
+        except DoesNotBelongException:
+            LOGGER.debug('Card id does not belong to the user')
+            return response_generator.generate(
+                message=[CARD_NOT_FOUND],
+                status_code=404,
                 token=account_data.get('token')
             )
 
