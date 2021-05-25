@@ -2479,7 +2479,7 @@
           },
           "password_created": {
             "description": "card password created",
-            "type": "string"
+            "type": "boolean"
           },
           "created_at": {
             "description": "card creation date",
