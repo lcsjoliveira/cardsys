@@ -701,6 +701,15 @@ class CardAction:
                 token=account_data.get('token')
             )
 
+        except RedisConnectionError:
+            LOGGER.debug(traceback.format_exc())
+            LOGGER.critical('Redis server error')
+            return response_generator.generate(
+                message=[SERVICE_UNAVAILABLE],
+                status_code=503,
+                token=account_data.get('token')
+            )
+
         except Exception:
             LOGGER.debug(traceback.format_exc())
             LOGGER.critical('Unknow error on permanent unblock card')

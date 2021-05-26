@@ -92,3 +92,16 @@ PASSWORD_VALIDATION_IS_REQUIRED = {
     'code': 'E261',
     'message': 'Operation denied, a password validation is required'
 }
+UNBLOCK_PERMANENT_TOO_MANY_ATTEMPTS = {
+    'code': 'E???',  # TODO CODE
+    'message': 'Unblock card exceeded number of attempts'
+}
+UNBLOCK_PERMANENT_TWO_ATTEMPTS = {
+    'code': 'E???',  # TODO CODE
+    'message': 'Invalid data, two attempts remaining'
+}
+UNBLOCK_PERMANENT_ONE_ATTEMPT = {
+    'code': 'E???',  # TODO CODE
+    'message': 'Invalid data, one attempt remaining'
+}
+

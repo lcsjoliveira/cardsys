@@ -209,6 +209,15 @@ class CardService:
         raise PasswordValidationIsRequired
 
     def unblock_permanent(self, payload: dict, card_id: str, tax_id: str) -> dict:
+        """
+            Exceptions:
+                - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
+                - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
+                - utilslib.exceptions.validations.RequiredFieldsError: Raises when some field is missing
+                - utilslib.exceptions.validations.InvalidFieldValueError: Raises when some field value is invalid
+                - utilslib.exceptions.database.RedisConnectionError: Raises when unable to connect on redis
+                - DoesNotBelongException: Raised when card does not belong to the user
+        """
         PayloadValidation().payload_unblock_permanent(data=payload)
 
         card_list = self.get_customer_cards_by_tax_id(tax_id=tax_id)
@@ -218,21 +227,23 @@ class CardService:
 
         cache_connection = CacheConnection()
         unblock_values = cache_connection.get_unblock_permanent(card_id=card_id)
-        if unblock_values:
-            dmcard_connection = DMCardConnection(settings.DM_CARD_PROXY_API_URL)
-            unblock_permanent_payload = DMCardParser().unblock_permanent_payload(
-                payload=payload,
-                unblock_values=unblock_values
-            )
-            dmcard_connection.unblock_permanent(
-                payload=unblock_permanent_payload,
-                card_id=DMParser().card_id_to_dmcard(card_id=card_id),
-                tax_id=tax_id
-            )
-            card_list = self.get_customer_cards_by_tax_id(tax_id=tax_id)
-            unblock_card = {}
-            for card in card_list:
-                if card_id == card.get('id'):
-                    unblock_card = card
+        if not unblock_values:
+            raise Exception  # TODO ver que error lanzar si expiro el tiempo
 
-            return unblock_card
+        dmcard_connection = DMCardConnection(settings.DM_CARD_PROXY_API_URL)
+        unblock_permanent_payload = DMCardParser().unblock_permanent_payload(
+            payload=payload,
+            unblock_values=unblock_values
+        )
+        dmcard_connection.unblock_permanent(
+            payload=unblock_permanent_payload,
+            card_id=DMParser().card_id_to_dmcard(card_id=card_id),
+            tax_id=tax_id
+        )
+        card_list = self.get_customer_cards_by_tax_id(tax_id=tax_id)
+        unblock_card = {}
+        for card in card_list:
+            if card_id == card.get('id'):
+                unblock_card = card
+
+        return unblock_card
