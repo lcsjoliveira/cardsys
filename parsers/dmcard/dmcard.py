@@ -72,3 +72,10 @@ class DMCardParser:
             'Password': password,
             'CardEnd': card_end
         }
+
+    def unblock_permanent_payload(self, payload: dict, cache: dict) -> dict:
+        return {
+            'numerocartao': cache.get('card_number'),
+            'validade': cache.get('validity'),
+            'token': payload.get('token')
+        }

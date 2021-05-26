@@ -384,3 +384,33 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
         except Exception as error:
             LOGGER.critical("Unkown error on DMCard Api proxy validate password endpoint")
             raise ServerException from error
+
+    def unblock_permanent(self, payload: dict, card_id: str, tax_id: str) -> bool:
+        """
+                Exceptions:
+                    - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
+                    - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
+                """
+        try:
+            LOGGER.debug('Permanent unblock card')
+            response = self.post(
+                url=f'{self.host}/associados/{tax_id}/cartoes/{card_id}/desbloquearcartao',
+                json=payload
+            )
+            if isinstance(response, dict) and response.get('Sucesso') is True:
+                LOGGER.debug('Permanent unblock card at DMCard Api proxy successfully')
+                return response.get('Sucesso')
+
+            LOGGER.debug('Unexpected response from DMCard Api proxy permanent unblock card')
+            raise RequestError(code=200, body=response)
+
+        except RequestError as error:
+            raise error
+
+        except ServerException as error:
+            LOGGER.debug("DMCard Api proxy permanent unblock card endpoint is off")
+            raise error
+
+        except Exception as error:
+            LOGGER.critical("Unkown error on DMCard Api proxy permanent unblock card endpoint")
+            raise ServerException from error

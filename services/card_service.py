@@ -207,3 +207,30 @@ class CardService:
             cache_connection.delete_validate_card_password(account_id=account_id, card_id=card_id)
             return
         raise PasswordValidationIsRequired
+
+    def unblock_permanent(self, payload: dict, card_id: str, tax_id: str) -> dict:
+        PayloadValidation().payload_unblock_permanent(data=payload)
+
+        card_list = self.get_customer_cards_by_tax_id(tax_id=tax_id)
+        set_card_ids = {card.get('id') for card in card_list}
+        if card_id not in set_card_ids:
+            raise DoesNotBelongException
+
+        # obtener de redis "numerocartao" y "validade" para formar el payload
+        cache = {'card_number': '6048910432425989', 'validity': '1024'}
+
+        dmcard_connection = DMCardConnection(settings.DM_CARD_PROXY_API_URL)
+        unblock_permanent_payload = DMCardParser().unblock_permanent_payload(payload=payload, cache=cache)
+        response = dmcard_connection.unblock_permanent(
+            payload=unblock_permanent_payload,
+            card_id=DMParser().card_id_to_dmcard(card_id=card_id),
+            tax_id=tax_id
+        )
+
+        card_list = self.get_customer_cards_by_tax_id(tax_id=tax_id)
+        unblock_card = {}
+        for card in card_list:
+            if card_id == card.get('id'):
+                unblock_card = card
+
+        return unblock_card
