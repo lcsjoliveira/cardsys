@@ -83,8 +83,9 @@ class ErrorMessage:  # pylint: disable=R0904
     def change_password_new_password_cannot_be_the_same_as_the_current(self, message: dict) -> (dict, dict):
         LOGGER.debug("Checking if the error is new password cannot be the same as the current")
         if message.get("Message"):
-            regex = re.compile(r"Nova senha deve ser diferente da atual!")
-            if re.match(regex, message.get("Message")):
+            regex_1 = re.compile(r"Nova senha deve ser diferente da atual!")
+            regex_2 = re.compile(r"Nova senha deve ser diferente da senha atual!")
+            if re.match(regex_1, message.get("Message")) or re.match(regex_2, message.get("Message")):
                 LOGGER.debug("New password cannot be the same as the current")
                 return PASSWORD_CANNOT_BE_THE_SAME, {}
 
