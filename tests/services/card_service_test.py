@@ -320,3 +320,26 @@ class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
                 tax_id=tax_id
             )
         card_mock.assert_called()
+
+    def test_should_subscribe_card_to_ecoinvoice(self):
+        self.mocker.patch.object(Requests, 'put', return_value={})
+        self.mocker.patch.object(
+            Requests,
+            'get',
+            return_value={
+                "phone": "123",
+                "email": "test@example.com",
+            }
+        )
+
+        card_id = "celso russo mano"
+        tax_id = "kd meu 1 centavo"
+
+        card_service = CardService()
+
+        subscribed = card_service.subscribe_card_to_ecoinvoice(
+            tax_id=tax_id,
+            card_id=card_id
+        )
+
+        assert subscribed is True

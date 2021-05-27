@@ -45,7 +45,8 @@ from utils.system_messages import (
     CARD_CONTACT_NOT_FOUND,
     INCREASE_LIMIT,
     ONLY_ADMIN_ALLOWED,
-    PASSWORD_VALIDATION_IS_REQUIRED
+    PASSWORD_VALIDATION_IS_REQUIRED,
+    INVOICE_ACQUIRED
 )
 
 LOGGER = logging.getLogger('sLogger')
@@ -420,18 +421,28 @@ class CardAction:
             )
 
     @require_authentication
-    async def get_card_contact(self, _, account_data):
+    async def get_card_contact(self, request, account_data):
         try:
             LOGGER.debug(f'Retrieving contacts to account {account_data["account"]["id"]}')
             tax_id = account_data.get('account', {}).get('tax_id')
+            card_id = request.path_params.get('card_id')
             contact_interface = DMCardContactService()
 
             contact = contact_interface.get_card_contact(
+                card_id=card_id,
                 tax_id=tax_id
             )
             return response_generator.generate(
                 data=contact,
                 status_code=200,
+                token=account_data.get('token')
+            )
+
+        except DoesNotBelongException:
+            LOGGER.debug('Card id does not belong to the user')
+            return response_generator.generate(
+                message=[CARD_NOT_FOUND],
+                status_code=404,
                 token=account_data.get('token')
             )
 
@@ -627,6 +638,44 @@ class CardAction:
         except Exception:
             LOGGER.debug(traceback.format_exc())
             LOGGER.critical('Unknow error on card verify password')
+
+            return response_generator.generate(
+                message=[CRITICAL_ERROR],
+                status_code=500,
+                token=account_data.get('token')
+            )
+
+    @require_authentication
+    async def subscribe_ecoinvoice(self, request, account_data):
+        try:
+            LOGGER.info('Start subscribe ecoinvoice')
+
+            tax_id = account_data["account"]["tax_id"]
+            card_id = request.path_params.get('card_id')
+
+            CardService().subscribe_card_to_ecoinvoice(
+                tax_id=tax_id,
+                card_id=card_id
+            )
+
+            LOGGER.info('Card has been subscribed to ecoinvoice')
+            return response_generator.generate(
+                message=[INVOICE_ACQUIRED],
+                status_code=200,
+                token=account_data.get('token')
+            )
+
+        except ServerException:
+            LOGGER.critical('The server card get contact or subscribe ecoinvoice is currently unavailable')
+            return response_generator.generate(
+                message=[SERVICE_UNAVAILABLE],
+                status_code=503,
+                token=account_data.get('token')
+            )
+
+        except Exception:
+            LOGGER.debug(traceback.format_exc())
+            LOGGER.critical('Unknow error on card subscribe ecoinvoice')
 
             return response_generator.generate(
                 message=[CRITICAL_ERROR],

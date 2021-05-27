@@ -64,6 +64,7 @@ class CardParser:
         return {
             "id": self.card_id_to_response(card.get("id")),
             "card": card.get("card"),
+            "password_created": card.get("password_created"),
             "created_at": card.get("created_at"),
             "better_shop_day": card.get("better_shop_day"),
             "total_limit": card.get("total_limit"),
