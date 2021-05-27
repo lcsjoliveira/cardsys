@@ -181,10 +181,8 @@ class CardService:
         set_card_ids = {card.get('id') for card in card_list}
         if card_id not in set_card_ids:
             raise DoesNotBelongException
-        example = {'card_number': '6048910432425989', 'validity': '1024'}  # TODO BORRAR SOLO PARA REALIZAR TEST
+
         cache_connection = CacheConnection()
-        cache_connection.save_unblock_permanent(card_id=card_id,
-                                                unblock_permanent=example)  # TODO BORRAR SOLO PARA REALIZAR TEST
         unblock_values = cache_connection.get_unblock_permanent(card_id=card_id)
         if not unblock_values:
             raise TokenSmsExpiredException
