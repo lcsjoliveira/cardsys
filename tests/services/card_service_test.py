@@ -9,6 +9,7 @@ from exceptions.card import DoesNotBelongException
 from exceptions.dmcard import RecentlyChangedDueDate
 from tests.fixtures.card_service_fixture import CARD_LIST, DETAILS_EXPECTED
 from connections.dmcard import DMCardConnection
+from services.dmcard_contact import DMCardContactService
 from utilslib.connections.base_request import Requests
 from services.card_service import (
     CardService,
@@ -16,6 +17,7 @@ from services.card_service import (
     InvalidCardNumberException
 )
 from tests.fixtures import card_service_fixture
+from tests.fixtures.card_service_fixture import CARD_LIST_CLIENT_L
 from utils.system_messages import (
     TEMPORARY_PASSWORD_ALREADY_SENT,
     TEMPORARY_PASSWORD_SUCCESSFULLY_SENT
@@ -332,11 +334,11 @@ class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
             )
         )
         card_list_mock = self.mocker.patch.object(
-            CardService,
-            'get_customer_cards_by_tax_id',
-            return_value=[{'id': '1290543_4533547', 'card': '6048 **** **** 5480'}]
+            DMCardConnection,
+            'get_cards',
+            return_value=CARD_LIST_CLIENT_L
         )
-        card_id = '1290543_4533547'
+        card_id = '2550567_4533765'
         tax_id = '64085946030'
         card_interface = CardService()
 
@@ -355,11 +357,11 @@ class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
             return_value={'Pepe': 'Argento'}
         )
         card_list_mock = self.mocker.patch.object(
-            CardService,
-            'get_customer_cards_by_tax_id',
-            return_value=[{'id': '1290543_4533547', 'card': '6048 **** **** 5480'}]
+            DMCardConnection,
+            'get_cards',
+            return_value=CARD_LIST_CLIENT_L
         )
-        card_id = '1290543_4533547'
+        card_id = '2550567_4533765'
         tax_id = '64085946030'
         card_interface = CardService()
 
@@ -373,11 +375,11 @@ class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
 
     def test_get_details_should_raise_does_not_belong(self):
         card_list_mock = self.mocker.patch.object(
-            CardService,
-            'get_customer_cards_by_tax_id',
-            return_value=[{'id': '4533547_1290543', 'card': '6048 **** **** 5480'}]
+            DMCardConnection,
+            'get_cards',
+            return_value=CARD_LIST_CLIENT_L
         )
-        card_id = '1290543_4533547'
+        card_id = '12550567_4533765'
         tax_id = '64085946030'
         card_interface = CardService()
 
@@ -399,22 +401,28 @@ class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
             }
         )
         card_list_mock = self.mocker.patch.object(
-            CardService,
-            'get_customer_cards_by_tax_id',
-            return_value=[{'id': '1290543_4533547', 'card': '6048 **** **** 5480'}]
+            DMCardConnection,
+            'get_cards',
+            return_value=CARD_LIST_CLIENT_L
         )
-        card_id = '1290543_4533547'
+        card_contact_mock = self.mocker.patch.object(
+            DMCardContactService,
+            'get_card_contact',
+            return_value={
+                'phone': '2799*****97',
+                'email': 'and************@gm***.com'
+            })
+        card_id = '2550567_4533765'
         tax_id = '64085946030'
         card_interface = CardService()
-
         details = card_interface.get_details(
             card_id=card_id,
             tax_id=tax_id
         )
-
         assert details == DETAILS_EXPECTED
         details_mock.assert_called()
         card_list_mock.assert_called()
+        card_contact_mock.assert_called()
 
     def test_should_subscribe_card_to_ecoinvoice(self):
         self.mocker.patch.object(Requests, 'put', return_value={})

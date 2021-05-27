@@ -3,13 +3,14 @@ import unittest
 from utilslib.connections.base_request import Requests
 from utilslib.exceptions.server import RequestError
 
+from connections.dmcard import DMCardConnection
 from services.dmcard_contact import DMCardContactService
-from services.card_service import CardService
 from tests.fixtures.card_contact_fixture import (
     DMCARD_CONTACT_RESPONSE,
     DMCARD_CONTACT_RESPONSE_PARSED,
     DMCARD_CONTACT_RESPONSE_ERROR
 )
+from tests.fixtures.card_service_fixture import CARD_LIST_CLIENT_L
 
 
 class TestDMCardContactService(unittest.TestCase):
@@ -27,11 +28,11 @@ class TestDMCardContactService(unittest.TestCase):
             return_value=DMCARD_CONTACT_RESPONSE
         )
         card_list_mock = self.mocker.patch.object(
-            CardService,
-            'get_customer_cards_by_tax_id',
-            return_value=[{'id': '1290543_4533547', 'card': '6048 **** **** 5480'}]
+            DMCardConnection,
+            'get_cards',
+            return_value=CARD_LIST_CLIENT_L
         )
-        result = DMCardContactService.get_card_contact(card_id='1290543_4533547', tax_id='00000000191')
+        result = DMCardContactService.get_card_contact(card_id='2550567_4533765', tax_id='00000000191')
         assert result == DMCARD_CONTACT_RESPONSE_PARSED
         contact_mock.assert_called()
         card_list_mock.assert_called()
@@ -46,12 +47,12 @@ class TestDMCardContactService(unittest.TestCase):
             )
         )
         card_list_mock = self.mocker.patch.object(
-            CardService,
-            'get_customer_cards_by_tax_id',
-            return_value=[{'id': '1290543_4533547', 'card': '6048 **** **** 5480'}]
+            DMCardConnection,
+            'get_cards',
+            return_value=CARD_LIST_CLIENT_L
         )
         with self.assertRaises(RequestError):
-            DMCardContactService.get_card_contact(card_id='1290543_4533547', tax_id='00000000191')
+            DMCardContactService.get_card_contact(card_id='2550567_4533765', tax_id='00000000191')
         contact_mock.assert_called()
         card_list_mock.assert_called()
 
@@ -62,11 +63,11 @@ class TestDMCardContactService(unittest.TestCase):
             return_value=DMCARD_CONTACT_RESPONSE_ERROR
         )
         card_list_mock = self.mocker.patch.object(
-            CardService,
-            'get_customer_cards_by_tax_id',
-            return_value=[{'id': '1290543_4533547', 'card': '6048 **** **** 5480'}]
+            DMCardConnection,
+            'get_cards',
+            return_value=CARD_LIST_CLIENT_L
         )
         with self.assertRaises(RequestError):
-            DMCardContactService.get_card_contact(card_id='1290543_4533547', tax_id='00000000191')
+            DMCardContactService.get_card_contact(card_id='2550567_4533765', tax_id='00000000191')
         contact_mock.assert_called()
         card_list_mock.assert_called()

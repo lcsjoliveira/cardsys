@@ -2757,6 +2757,14 @@
             "digital_company": false,
             "active": true
           }
+        },
+        "contact": {
+          "description": "contact",
+          "type": "object",
+          "example": {
+            "phone": "2799*****97",
+            "email": "and************@gm***.com"
+          }
         }
       }
     },

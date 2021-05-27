@@ -396,5 +396,9 @@ DETAILS_EXPECTED = {
         'digital_company': False,
         'active': True
     },
-    'blocked_password': False
+    'blocked_password': False,
+    'contact': {
+        'phone': '2799*****97',
+        'email': 'and************@gm***.com'
+    }
 }

@@ -16,6 +16,7 @@ from exceptions.dmcard import (
 from parsers.card import CardParser
 from parsers.dmcard.dmcard import DMCardParser
 from parsers.dm_parser import DMCardParser as DMParser
+from services.dmcard_contact import DMCardContactService
 from settings import LOGGER
 from utils.system_messages import VALIDATED_CARD_PASSWORD, INVALID_CARD_PASSWORD
 from validations.payload import PayloadValidation
@@ -251,10 +252,12 @@ class CardService:  # pylint: disable=R0904
         if card_id not in set_card_ids:
             raise DoesNotBelongException
 
+        contact = DMCardContactService().get_card_contact(card_id=card_id, tax_id=tax_id)
+
         card_id = DMParser().card_id_to_dmcard(card_id=card_id)
         dmcard_connection = DMCardConnection(settings.DM_CARD_PROXY_API_URL)
         response = dmcard_connection.get_details(
             card_id=card_id,
             tax_id=tax_id
         )
-        return CardParser().get_details(response=response)
+        return CardParser().get_details(response=response, contact=contact)
