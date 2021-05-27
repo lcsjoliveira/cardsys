@@ -276,10 +276,10 @@ class ErrorMessage:  # pylint: disable=R0904
 
     def unblock_permanent_invalid_too_many_attempts(self, message: dict) -> (dict, dict):
         LOGGER.debug("Checking if the error is unblock permanent invalid too many attempts")
-        if message.get("Message"):
+        if message.get("message"):
             regex = re.compile(
                 r"Cartão excedeu numero de tentativas.")
-            if re.match(regex, message.get("Message")):
+            if re.match(regex, message.get("message")):
                 LOGGER.debug("Unblock permanent invalid due to too many attempts")
                 return UNBLOCK_PERMANENT_TOO_MANY_ATTEMPTS, {}
 
@@ -287,10 +287,10 @@ class ErrorMessage:  # pylint: disable=R0904
 
     def unblock_permanent_invalid_one_attempt_left(self, message: dict) -> (dict, dict):
         LOGGER.debug("Checking if the error is unblock permanent invalid with one attempt left")
-        if message.get("Message"):
+        if message.get("message"):
             regex = re.compile(
                 r"Dados inválidos, 1 tentativas restantes")
-            if re.match(regex, message.get("Message")):
+            if re.match(regex, message.get("message")):
                 LOGGER.debug("Unblock permanent invalid, one attempt left")
                 return UNBLOCK_PERMANENT_ONE_ATTEMPT, {}
 
@@ -298,10 +298,10 @@ class ErrorMessage:  # pylint: disable=R0904
 
     def unblock_permanent_invalid_two_attempts_left(self, message: dict) -> (dict, dict):
         LOGGER.debug("Checking if the error is unblock permanent invalid with two attempts left")
-        if message.get("Message"):
+        if message.get("message"):
             regex = re.compile(
                 r"Dados inválidos, 2 tentativas restantes")
-            if re.match(regex, message.get("Message")):
+            if re.match(regex, message.get("message")):
                 LOGGER.debug("Unblock permanent invalid, two attempts left")
                 return UNBLOCK_PERMANENT_TWO_ATTEMPTS, {}
 

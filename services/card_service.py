@@ -230,16 +230,17 @@ class CardService:
         if not unblock_values:
             raise Exception  # TODO ver que error lanzar si expiro el tiempo
 
-        dmcard_connection = DMCardConnection(settings.DM_CARD_PROXY_API_URL)
         unblock_permanent_payload = DMCardParser().unblock_permanent_payload(
             payload=payload,
             unblock_values=unblock_values
         )
+        dmcard_connection = DMCardConnection(settings.DM_CARD_PROXY_API_URL)
         dmcard_connection.unblock_permanent(
             payload=unblock_permanent_payload,
             card_id=DMParser().card_id_to_dmcard(card_id=card_id),
             tax_id=tax_id
         )
+
         card_list = self.get_customer_cards_by_tax_id(tax_id=tax_id)
         unblock_card = {}
         for card in card_list:
