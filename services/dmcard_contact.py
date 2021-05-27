@@ -1,11 +1,11 @@
 import logging
-
 import settings
+
 from connections.dmcard import DMCardConnection
-from exceptions.card import DoesNotBelongException
+from exceptions.card import DoesNotBelongException, RetrieveCardFailedException
 from parsers.dm_parser import DMCardParser
+from parsers.card import CardParser
 from parsers.dmcard.dmcard_contact import DMCardContactParser
-from services.card_service import CardService
 
 LOGGER = logging.getLogger('sLogger')
 
@@ -20,7 +20,15 @@ class DMCardContactService:
                 - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
         """
         LOGGER.debug('Getting card contact service')
-        card_list = CardService().get_customer_cards_by_tax_id(tax_id=tax_id)
+        if not isinstance(tax_id, str) or not str.isdigit(tax_id):
+            raise RetrieveCardFailedException
+
+        dmcard_connection = DMCardConnection(settings.DM_CARD_PROXY_API_URL)
+        response = dmcard_connection.get_cards(tax_id=tax_id)
+
+        card_list = CardParser().cards_list(
+            card_list=response
+        )
         set_card_ids = {card.get('id') for card in card_list}
         if card_id not in set_card_ids:
             raise DoesNotBelongException

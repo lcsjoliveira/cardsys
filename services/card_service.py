@@ -25,7 +25,7 @@ FORBIDDEN_PERIOD_START_TIME = time(0)
 FORBIDDEN_PERIOD_END_TIME = time(6)
 
 
-class CardService:
+class CardService:  # pylint: disable=R0904
     """Class service to external card service"""
 
     def get_customer_cards_by_tax_id(self, tax_id: str) -> list:
