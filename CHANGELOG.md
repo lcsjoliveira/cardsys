@@ -3,6 +3,11 @@ All notable changes to CardSys project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+
+## Release [0.15.7] - 2021-05-27
+### Added
+- Add check if the card belongs to the user in change password [Ramiro Alvaro](https://github.com/ramiroalvaro)
+
 ## Release [0.15.6] - 2021-05-24
 ### Fixed
 - Adding password field created in the card listing [Lucas Oliveira](https://github.com/lcsjoliveira)
