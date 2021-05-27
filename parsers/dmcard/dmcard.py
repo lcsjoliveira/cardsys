@@ -76,6 +76,6 @@ class DMCardParser:
     def unblock_permanent_payload(self, payload: dict, unblock_values: dict) -> dict:
         return {
             'numerocartao': unblock_values.get('card_number'),
-            'validade': unblock_values.get('validity'),
+            'validade': unblock_values.get('expiration_date'),
             'token': payload.get('token')
         }
