@@ -384,3 +384,29 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
         except Exception as error:
             LOGGER.critical("Unkown error on DMCard Api proxy validate password endpoint")
             raise ServerException from error
+
+    def subscribe_ecoinvoice(self, tax_id: str, card_id: str, payload: dict) -> bool:
+        """
+        Exceptions:
+            - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
+            - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
+        """
+        try:
+            LOGGER.debug(f'Subscribing card {card_id} to ecoinvoice')
+
+            self.put(
+                url=f'{self.host}/associados/{tax_id}/cartoes/{card_id}/aderirecofatura',
+                json=payload
+            )
+
+            return True
+        except RequestError as error:
+            raise error
+
+        except ServerException as error:
+            LOGGER.debug("DMCard Api proxy to subscribe ecoinvoice endpoint is off")
+            raise error
+
+        except Exception as error:
+            LOGGER.critical("Unkown error on DMCard Api proxy subscribe ecoinvoice endpoint")
+            raise ServerException from error
