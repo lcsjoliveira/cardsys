@@ -144,14 +144,18 @@ class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
         with self.assertRaises(RetrieveCardFailedException):
             card_interface.get_customer_cards_by_tax_id(tax_id)
 
-    def test_change_card_password_return_true(self):
+    def test_change_card_password_successfully(self):
         self.mocker.patch.object(DMCardConnection, 'put', return_value=None)
+        self.mocker.patch.object(
+            CardService,
+            'get_customer_cards_by_tax_id',
+            return_value=CARD_LIST
+        )
         tax_id = "00000000191"
-        card_id = "any"
+        card_id = "1439542:2101826"
         payload = {
             "current_password": "576212",
-            "new_password": "325445",
-            "card_end": "1234"
+            "new_password": "325445"
         }
 
         password_updated = CardService().update_card_password(
@@ -160,7 +164,7 @@ class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
             tax_id=tax_id
         )
 
-        assert password_updated
+        assert password_updated == CARD_LIST[0]
 
     def test_should_raise_cannot_change_card_expire_invoice(self):
         card_mock = self.mocker.patch.object(
@@ -411,3 +415,26 @@ class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
         assert details == DETAILS_EXPECTED
         details_mock.assert_called()
         card_list_mock.assert_called()
+
+    def test_should_subscribe_card_to_ecoinvoice(self):
+        self.mocker.patch.object(Requests, 'put', return_value={})
+        self.mocker.patch.object(
+            Requests,
+            'get',
+            return_value={
+                "phone": "123",
+                "email": "test@example.com",
+            }
+        )
+
+        card_id = "celso russo mano"
+        tax_id = "kd meu 1 centavo"
+
+        card_service = CardService()
+
+        subscribed = card_service.subscribe_card_to_ecoinvoice(
+            tax_id=tax_id,
+            card_id=card_id
+        )
+
+        assert subscribed is True
