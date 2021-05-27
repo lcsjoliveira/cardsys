@@ -96,3 +96,20 @@ class DmCardConnectionTest(unittest.TestCase):
                 card_id=card_id,
                 tax_id=tax_id
             )
+
+    def test_subscrive_ecoinvoice_success(self):
+        self.mocker.patch.object(DMCardConnection, 'put', return_value={})
+
+        dmcard_connection = DMCardConnection(host=settings.DM_CARD_PROXY_API_URL)
+        payload = {
+            "Email": "malandro é o cavalo marinho que se finge "
+            "de peixe pra não ter que puxar carroça"
+        }
+
+        subscribed_ecoinvoice = dmcard_connection.subscribe_ecoinvoice(
+            tax_id="invista em jogo do bicho",
+            card_id="cartão de brinquedo",
+            payload=payload,
+        )
+
+        assert subscribed_ecoinvoice is True

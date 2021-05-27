@@ -44,11 +44,11 @@ class CardParser:
 
         return cards_parsed
 
-    def change_password_card(self, payload: dict) -> dict:
+    def change_password_card(self, payload: dict, card_end: str) -> dict:
         return {
             'newPassword': payload.get('new_password'),
             'password': payload.get('current_password'),
-            'cardEnd': payload.get('card_end')
+            'cardEnd': card_end
         }
 
     def card_id_to_response(self, card_id: str) -> str:
@@ -64,6 +64,7 @@ class CardParser:
         return {
             "id": self.card_id_to_response(card.get("id")),
             "card": card.get("card"),
+            "password_created": card.get("password_created"),
             "created_at": card.get("created_at"),
             "better_shop_day": card.get("better_shop_day"),
             "total_limit": card.get("total_limit"),

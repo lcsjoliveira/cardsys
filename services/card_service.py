@@ -25,7 +25,7 @@ FORBIDDEN_PERIOD_START_TIME = time(0)
 FORBIDDEN_PERIOD_END_TIME = time(6)
 
 
-class CardService:  # pylint: disable=R0904
+class CardService:
     """Class service to external card service"""
 
     def get_customer_cards_by_tax_id(self, tax_id: str) -> list:
@@ -92,17 +92,30 @@ class CardService:  # pylint: disable=R0904
             - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
             - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
         """
+        card_list = self.get_customer_cards_by_tax_id(tax_id=tax_id)
+        card_end = ''
+        update_card = {}
+        for card in card_list:
+            if card_id == card.get('id'):
+                card_end = card.get('card')[-4:]
+                update_card = card
+        if not card_end:
+            raise DoesNotBelongException
+
         parsed_payload = CardParser().change_password_card(
             payload=payload,
+            card_end=card_end
         )
 
         card_id = DMParser().card_id_to_dmcard(card_id=card_id)
 
-        return DMCardConnection(settings.DM_CARD_PROXY_API_URL).update_card_password(
+        DMCardConnection(settings.DM_CARD_PROXY_API_URL).update_card_password(
             payload=parsed_payload,
             card_id=card_id,
             tax_id=tax_id
         )
+
+        return update_card
 
     def update_card_invoice_expiration_date(self, card_id: str, expiration_day: str, tax_id: str) -> dict:
         if self.is_not_allowed_time_to_update_card_invoice_expiration():
@@ -200,6 +213,30 @@ class CardService:  # pylint: disable=R0904
 
         return INVALID_CARD_PASSWORD
 
+    def subscribe_card_to_ecoinvoice(self, tax_id: str, card_id: str) -> bool:
+        LOGGER.info("subscribing card to ecoinvoice")
+
+        LOGGER.debug("retrieving user email")
+        card_id = DMParser().card_id_to_dmcard(card_id=card_id)
+        dmcard_connection = DMCardConnection(settings.DM_CARD_PROXY_API_URL)
+        contact = dmcard_connection.get_card_contact(
+            card_id=card_id,
+            tax_id=tax_id
+        )
+
+        payload = {
+            "Email": contact["email"]
+        }
+
+        LOGGER.debug("user email retrieved successfully")
+        dmcard_connection.subscribe_ecoinvoice(
+            tax_id=tax_id,
+            card_id=card_id,
+            payload=payload)
+
+        LOGGER.debug(f"card {card_id} subscribed successfully")
+        return True
+
     def verify_password(self, account_id: str, card_id: str) -> None:
         card_id = card_id.replace('_', ':')
         cache_connection = CacheConnection()
@@ -215,10 +252,7 @@ class CardService:  # pylint: disable=R0904
         if card_id not in set_card_ids:
             raise DoesNotBelongException
 
-        # Quando for mergiada com a branch CD-4989, precisa acrescentar o card_id nos parâmetros
-        # da função get_card_contact() abaixo
-
-        contact = DMCardContactService().get_card_contact(tax_id=tax_id)
+        contact = DMCardContactService().get_card_contact(card_id=card_id, tax_id=tax_id)
 
         card_id = DMParser().card_id_to_dmcard(card_id=card_id)
         dmcard_connection = DMCardConnection(settings.DM_CARD_PROXY_API_URL)

@@ -12,6 +12,30 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Added
 - Added details endpoint [Ramiro Alvaro](https://github.com/ramiroalvaro)
 
+## Release [0.15.7] - 2021-05-27
+### Added
+- Add check if the card belongs to the user in change password [Ramiro Alvaro](https://github.com/ramiroalvaro)
+
+## Release [0.15.6] - 2021-05-24
+### Fixed
+- Adding password field created in the card listing [Lucas Oliveira](https://github.com/lcsjoliveira)
+
+## Release [0.15.5] - 2021-05-20
+### Fixed
+- Error message handle [Allan Santos](https://github.com/allsou)
+
+## Release [0.15.5] - 2021-05-18
+### Added
+- Add revolved status to invoices [Ramiro Alvaro](https://github.com/ramiroalvaro)
+
+## Release [0.16.0] - 2021-05-20
+### Added
+- Route to subscribe to Ecoinvoice [Mateus Souza](https://github.com/mateusmsouza)
+
+## Release [0.15.5] - 2021-05-18
+### Changed
+- Changed route to get contact info [Ramiro Alvaro](https://github.com/ramiroalvaro)
+
 ## Release [0.15.4] - 2021-05-14
 ### Fixed
 - Fix code error messages [Ramiro Alvaro](https://github.com/ramiroalvaro)
