@@ -64,7 +64,7 @@ class Router:
                 methods=['POST']
             ),
             Route(
-                f'{BASE_PATH}/card_contact',
+                f'{BASE_PATH}/card/{{card_id}}/contact',
                 CardAction().get_card_contact,
                 methods=['GET']
             ),
@@ -82,5 +82,10 @@ class Router:
                 f'{BASE_PATH}/card/{{card_id}}/validate_password/verify',
                 CardAction().verify_password,
                 methods=['GET']
+            ),
+            Route(
+                f'{BASE_PATH}/card/{{card_id}}/ecoinvoice',
+                CardAction().subscribe_ecoinvoice,
+                methods=['POST']
             )
         ]
