@@ -1,20 +1,18 @@
 import unittest
 
 import pytest
+from utilslib.connections.base_request import Requests
 from utilslib.exceptions.server import (
     RequestError
 )
 
-from exceptions.dmcard import RecentlyChangedDueDate
-from tests.fixtures.card_service_fixture import CARD_LIST
 from connections.dmcard import DMCardConnection
-from utilslib.connections.base_request import Requests
+from exceptions.dmcard import RecentlyChangedDueDate
 from services.card_service import (
     CardService,
-    RetrieveCardFailedException,
-    InvalidCardNumberException
+    RetrieveCardFailedException
 )
-from tests.fixtures import card_service_fixture
+from tests.fixtures.card_service_fixture import CARD_LIST
 from utils.system_messages import (
     TEMPORARY_PASSWORD_ALREADY_SENT,
     TEMPORARY_PASSWORD_SUCCESSFULLY_SENT
@@ -28,68 +26,6 @@ class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
     def __inject_fixtures(self, mocker):
         """ Injection of mock """
         self.mocker = mocker
-
-    def test_should_return_a_list_of_card_transactions(self):
-        """
-        Test list of card transactions
-        """
-        card_list_mock = self.mocker.patch.object(
-            Requests,
-            'get',
-            return_value=card_service_fixture.mock_card_invoice_http_call()
-        )
-
-        tax_id = "42623529515"
-        card_id = "0148"
-        date = "202001"
-
-        card_interface = CardService()
-
-        customer_cards = card_interface.get_card_transactions(tax_id, card_id, date)
-
-        assert customer_cards[0]["value"] == 179.8, "get customer cards isn't working properly"
-        assert customer_cards[0]["type"] == "d", "get customer cards isn't working properly"
-        assert customer_cards[0][
-            "description"] == "COMPRA NO PARCELADO (4/6)", "get customer cards isn't working properly"
-        assert customer_cards[0]["invoice_code"] == "NULL", "get customer cards isn't working properly"
-        assert customer_cards[0]["date"] == "22/10/2019", "get customer cards isn't working properly"
-        card_list_mock.assert_called()
-
-    def test_none_tax_id_should_raise_was_not_possible_retrieve_card_transactions(self):
-        """
-        Test raise retrieve card transactions
-        """
-        tax_id = None
-        card_id = "0148"
-        date = "202001"
-        card_interface = CardService()
-
-        with self.assertRaises(RetrieveCardFailedException):
-            card_interface.get_card_transactions(tax_id, card_id, date)
-
-    def test_non_digit_card_id_should_raise_invalid_card_number(self):
-        """
-        Test if a card id has letters
-        """
-        tax_id = "42623529515"
-        card_id = "01f48"
-        date = "202001"
-        card_interface = CardService()
-
-        with self.assertRaises(InvalidCardNumberException):
-            card_interface.get_card_transactions(tax_id, card_id, date)
-
-    def test_more_digits_card_id_should_raise_invalid_card_number(self):
-        """
-        Test if a card id has wrong size
-        """
-        tax_id = "42623529515"
-        card_id = "44342"
-        date = "202001"
-        card_interface = CardService()
-
-        with self.assertRaises(InvalidCardNumberException):
-            card_interface.get_card_transactions(tax_id, card_id, date)
 
     def test_should_return_a_list_of_cards(self):
         """

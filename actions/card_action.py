@@ -16,7 +16,7 @@ from utilslib.exceptions.validations import (
 )
 
 from utilslib.exceptions.database import RedisConnectionError
-from exceptions.card import RetrieveCardFailedException, DoesNotBelongException
+from exceptions.card import RetrieveCardFailedException, DoesNotBelongException, TokenSmsExpiredException
 from exceptions.dmcard import (
     RecentlyChangedDueDate,
     IncreasePeriodNotAllowed,
@@ -45,7 +45,8 @@ from utils.system_messages import (
     CARD_CONTACT_NOT_FOUND,
     INCREASE_LIMIT,
     ONLY_ADMIN_ALLOWED,
-    PASSWORD_VALIDATION_IS_REQUIRED
+    PASSWORD_VALIDATION_IS_REQUIRED,
+    TOKEN_SMS_EXPIRED
 )
 
 LOGGER = logging.getLogger('sLogger')
@@ -679,6 +680,14 @@ class CardAction:
             return response_generator.generate(
                 message=[CARD_NOT_FOUND],
                 status_code=404,
+                token=account_data.get('token')
+            )
+
+        except TokenSmsExpiredException:
+            LOGGER.debug('Token sms has been expired')
+            return response_generator.generate(
+                message=[TOKEN_SMS_EXPIRED],
+                status_code=422,
                 token=account_data.get('token')
             )
 

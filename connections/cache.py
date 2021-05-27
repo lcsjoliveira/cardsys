@@ -63,7 +63,7 @@ class CacheConnection:
             raise RedisConnectionError from error
 
     def save_unblock_permanent(
-            self, card_id: str, unblock_permanent: dict, expires_in=480  # TODO ver un tiempo adecuado con Leonardo
+            self, card_id: str, unblock_permanent: dict, expires_in=600
     ) -> None:
         """
         Exceptions:

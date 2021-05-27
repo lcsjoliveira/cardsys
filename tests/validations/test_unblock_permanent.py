@@ -21,7 +21,7 @@ class TestUnblockPermanentPayloadValidation(unittest.TestCase):
 
     def test_invalid_payload_required_fields(self):
         payload = {
-            'title': 'Ideando la fuga'
+            'title': 'Ideando la fuga - V8'
         }
         with pytest.raises(RequiredFieldsError):
             PayloadValidation().payload_unblock_permanent(
