@@ -84,6 +84,11 @@ class Router:
                 methods=['GET']
             ),
             Route(
+                f'{BASE_PATH}/card/{{card_id}}/details',
+                CardAction().get_details,
+                methods=['GET']
+            ),
+            Route(
                 f'{BASE_PATH}/card/{{card_id}}/ecoinvoice',
                 CardAction().subscribe_ecoinvoice,
                 methods=['POST']

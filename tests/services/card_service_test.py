@@ -5,8 +5,9 @@ from utilslib.exceptions.server import (
     RequestError
 )
 
+from exceptions.card import DoesNotBelongException
 from exceptions.dmcard import RecentlyChangedDueDate
-from tests.fixtures.card_service_fixture import CARD_LIST
+from tests.fixtures.card_service_fixture import CARD_LIST, DETAILS_EXPECTED
 from connections.dmcard import DMCardConnection
 from utilslib.connections.base_request import Requests
 from services.card_service import (
@@ -320,6 +321,100 @@ class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
                 tax_id=tax_id
             )
         card_mock.assert_called()
+
+    def test_get_details_should_raise_request_error(self):
+        details_mock = self.mocker.patch.object(
+            Requests,
+            'get',
+            side_effect=RequestError(
+                code='400',
+                body=''
+            )
+        )
+        card_list_mock = self.mocker.patch.object(
+            CardService,
+            'get_customer_cards_by_tax_id',
+            return_value=[{'id': '1290543_4533547', 'card': '6048 **** **** 5480'}]
+        )
+        card_id = '1290543_4533547'
+        tax_id = '64085946030'
+        card_interface = CardService()
+
+        with self.assertRaises(RequestError):
+            card_interface.get_details(
+                card_id=card_id,
+                tax_id=tax_id
+            )
+        details_mock.assert_called()
+        card_list_mock.assert_called()
+
+    def test_get_details_should_raise_request_error_value(self):
+        details_mock = self.mocker.patch.object(
+            Requests,
+            'get',
+            return_value={'Pepe': 'Argento'}
+        )
+        card_list_mock = self.mocker.patch.object(
+            CardService,
+            'get_customer_cards_by_tax_id',
+            return_value=[{'id': '1290543_4533547', 'card': '6048 **** **** 5480'}]
+        )
+        card_id = '1290543_4533547'
+        tax_id = '64085946030'
+        card_interface = CardService()
+
+        with self.assertRaises(RequestError):
+            card_interface.get_details(
+                card_id=card_id,
+                tax_id=tax_id
+            )
+        details_mock.assert_called()
+        card_list_mock.assert_called()
+
+    def test_get_details_should_raise_does_not_belong(self):
+        card_list_mock = self.mocker.patch.object(
+            CardService,
+            'get_customer_cards_by_tax_id',
+            return_value=[{'id': '4533547_1290543', 'card': '6048 **** **** 5480'}]
+        )
+        card_id = '1290543_4533547'
+        tax_id = '64085946030'
+        card_interface = CardService()
+
+        with self.assertRaises(DoesNotBelongException):
+            card_interface.get_details(
+                card_id=card_id,
+                tax_id=tax_id
+            )
+        card_list_mock.assert_called()
+
+    def test_get_details_successfully(self):
+        details_mock = self.mocker.patch.object(
+            Requests,
+            'get',
+            return_value={
+                'always_bill_by_email': False,
+                'bill_by_email_active': True,
+                'blocked_password': False
+            }
+        )
+        card_list_mock = self.mocker.patch.object(
+            CardService,
+            'get_customer_cards_by_tax_id',
+            return_value=[{'id': '1290543_4533547', 'card': '6048 **** **** 5480'}]
+        )
+        card_id = '1290543_4533547'
+        tax_id = '64085946030'
+        card_interface = CardService()
+
+        details = card_interface.get_details(
+            card_id=card_id,
+            tax_id=tax_id
+        )
+
+        assert details == DETAILS_EXPECTED
+        details_mock.assert_called()
+        card_list_mock.assert_called()
 
     def test_should_subscribe_card_to_ecoinvoice(self):
         self.mocker.patch.object(Requests, 'put', return_value={})

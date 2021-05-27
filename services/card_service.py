@@ -244,3 +244,17 @@ class CardService:  # pylint: disable=R0904
             cache_connection.delete_validate_card_password(account_id=account_id, card_id=card_id)
             return
         raise PasswordValidationIsRequired
+
+    def get_details(self, card_id: str, tax_id: str) -> dict:
+        card_list = self.get_customer_cards_by_tax_id(tax_id=tax_id)
+        set_card_ids = {card.get('id') for card in card_list}
+        if card_id not in set_card_ids:
+            raise DoesNotBelongException
+
+        card_id = DMParser().card_id_to_dmcard(card_id=card_id)
+        dmcard_connection = DMCardConnection(settings.DM_CARD_PROXY_API_URL)
+        response = dmcard_connection.get_details(
+            card_id=card_id,
+            tax_id=tax_id
+        )
+        return CardParser().get_details(response=response)
