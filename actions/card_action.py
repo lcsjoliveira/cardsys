@@ -654,7 +654,7 @@ class CardAction:
             for field in error.missing_fields:
                 message = MISSING_REQUIRED_FIELDS
                 message['field'] = field
-                messages.append(message)
+                messages.append({**message})
 
             return response_generator.generate(
                 message=messages,
@@ -757,7 +757,7 @@ class CardAction:
             for field in error.missing_fields:
                 message = MISSING_REQUIRED_FIELDS
                 message['field'] = field
-                messages.append(message)
+                messages.append({**message})
 
             return response_generator.generate(
                 message=messages,

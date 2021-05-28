@@ -26,7 +26,8 @@ from utils.system_messages import (
     MUST_RENEW_PASSWORD_REGISTRATION,
     UNBLOCK_PERMANENT_TOO_MANY_ATTEMPTS,
     UNBLOCK_PERMANENT_ONE_ATTEMPT,
-    UNBLOCK_PERMANENT_TWO_ATTEMPTS
+    UNBLOCK_PERMANENT_TWO_ATTEMPTS,
+    UNBLOCK_TOKEN_TOO_MANY_ATTEMPTS
 )
 
 
@@ -261,6 +262,14 @@ class CardErrorMessageTest(unittest.TestCase):  # pylint: disable=R0904
         }
         msg, data = ErrorMessage().unblock_permanent_invalid_two_attempts_left(message=message)
         assert msg == UNBLOCK_PERMANENT_TWO_ATTEMPTS
+        assert data == {}
+
+    def test_unblock_token_invalid_too_many_attempts(self):
+        message = {
+            'message': 'Você excedeu o número de tentativas, favor entrar em contato com nosso SAC.'
+        }
+        msg, data = ErrorMessage().unblock_token_invalid_too_many_attempts(message=message)
+        assert msg == UNBLOCK_TOKEN_TOO_MANY_ATTEMPTS
         assert data == {}
 
     def test_all_error_messages(self):
