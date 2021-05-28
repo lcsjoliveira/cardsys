@@ -46,7 +46,8 @@ from utils.system_messages import (
     INCREASE_LIMIT,
     ONLY_ADMIN_ALLOWED,
     PASSWORD_VALIDATION_IS_REQUIRED,
-    TOKEN_SMS_EXPIRED
+    TOKEN_SMS_EXPIRED,
+    TOKEN_SMS_SENT
 )
 
 LOGGER = logging.getLogger('sLogger')
@@ -746,7 +747,7 @@ class CardAction:
             LOGGER.debug('Unblock token card successfully')
             return response_generator.generate(
                 data=data,
-                message=[],
+                message=[TOKEN_SMS_SENT],
                 token=account_data.get('token')
             )
 

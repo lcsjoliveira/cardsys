@@ -223,5 +223,12 @@ class CardService:
             tax_id=tax_id
         )
 
+        unblock_permanent_cache_payload = DMCardParser().unblock_permanent_cache_payload(
+            payload=payload,
+            response=response
+        )
+        CacheConnection().save_unblock_permanent(card_id=card_id, unblock_permanent=unblock_permanent_cache_payload)
 
-        return {}
+        data = DMCardParser().extract_cellphone(response=response)
+
+        return data
