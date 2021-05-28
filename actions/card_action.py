@@ -631,7 +631,7 @@ class CardAction:
         try:
             LOGGER.debug('Permanent unblock of the card')
             body = await request.json()
-            tax_id = account_data.get("account", {}).get("tax_id")
+            tax_id = account_data.get('account', {}).get('tax_id')
             card_id = request.path_params.get('card_id')
 
             data = CardService().unblock_permanent(
@@ -722,6 +722,101 @@ class CardAction:
         except Exception:
             LOGGER.debug(traceback.format_exc())
             LOGGER.critical('Unknow error on permanent unblock card')
+
+            return response_generator.generate(
+                message=[CRITICAL_ERROR],
+                status_code=500,
+                token=account_data.get('token')
+            )
+
+    @require_authentication
+    async def unblock_token(self, request, account_data):
+        try:
+            LOGGER.debug('Unblock token card')
+            body = await request.json()
+            tax_id = account_data.get('account', {}).get('tax_id')
+            card_id = request.path_params.get('card_id')
+
+            data = CardService().unblock_token(
+                payload=body,
+                card_id=card_id,
+                tax_id=tax_id
+            )
+
+            LOGGER.debug('Unblock token card successfully')
+            return response_generator.generate(
+                data=data,
+                message=[],
+                token=account_data.get('token')
+            )
+
+        except RequiredFieldsError as error:
+            LOGGER.info('missing required field')
+            messages = []
+            for field in error.missing_fields:
+                message = MISSING_REQUIRED_FIELDS
+                message['field'] = field
+                messages.append(message)
+
+            return response_generator.generate(
+                message=messages,
+                status_code=400,
+                token=account_data.get('token')
+            )
+
+        except InvalidFieldValueError as error:
+            LOGGER.info(f'Invalid value to fields {error.invalid_fields}')
+            messages = []
+            for field in error.invalid_fields:
+                message = INVALID_VALUE
+                message['field'] = field
+                messages.append({**message})
+
+            return response_generator.generate(
+                message=messages,
+                status_code=422,
+                token=account_data.get('token')
+            )
+
+        except DoesNotBelongException:
+            LOGGER.debug('Card id does not belong to the user')
+            return response_generator.generate(
+                message=[CARD_NOT_FOUND],
+                status_code=404,
+                token=account_data.get('token')
+            )
+
+        except RequestError as error:
+            LOGGER.warning('DMCard server respond with a error')
+            message, data = DMCardParser.error_message(error.body)
+
+            return response_generator.generate(
+                data=data,
+                message=[message],
+                status_code=422,
+                token=account_data.get('token')
+            )
+
+        except ServerException:
+            LOGGER.critical('The server unblock token card is currently unavailable')
+            return response_generator.generate(
+                message=[SERVICE_UNAVAILABLE],
+                status_code=503,
+                token=account_data.get('token')
+            )
+
+        except RedisConnectionError:
+            LOGGER.debug(traceback.format_exc())
+            LOGGER.critical('Redis server error')
+            return response_generator.generate(
+                message=[SERVICE_UNAVAILABLE],
+                status_code=503,
+                token=account_data.get('token')
+            )
+
+        except Exception:
+            LOGGER.debug(traceback.format_exc())
+            LOGGER.critical('Unknow error on unblock token card')
 
             return response_generator.generate(
                 message=[CRITICAL_ERROR],

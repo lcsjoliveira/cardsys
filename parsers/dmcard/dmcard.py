@@ -79,3 +79,9 @@ class DMCardParser:
             'validade': unblock_values.get('expiration_date'),
             'token': payload.get('token')
         }
+
+    def unblock_token_payload(self, payload: dict) -> dict:
+        return {
+            'ultimosDigitos': payload.get('card_end'),
+            'validade': payload.get('expiration_date').replace('/', '')
+        }
