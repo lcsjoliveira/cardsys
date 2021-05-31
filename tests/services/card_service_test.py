@@ -6,22 +6,16 @@ from utilslib.exceptions.server import (
     RequestError
 )
 
-from connections.dmcard import DMCardConnection
-from exceptions.dmcard import RecentlyChangedDueDate
 import settings
+from connections.dmcard import DMCardConnection
 from exceptions.card import DoesNotBelongException
 from exceptions.dmcard import RecentlyChangedDueDate
-from tests.fixtures.card_service_fixture import CARD_LIST, DETAILS_EXPECTED
-from connections.dmcard import DMCardConnection
-from services.dmcard_contact import DMCardContactService
-from utilslib.connections.base_request import Requests
 from services.card_service import (
     CardService,
     RetrieveCardFailedException
 )
-from tests.fixtures.card_service_fixture import CARD_LIST
-from tests.fixtures import card_service_fixture
-from tests.fixtures.card_service_fixture import CARD_LIST_CLIENT_L
+from services.dmcard_contact import DMCardContactService
+from tests.fixtures.card_service_fixture import CARD_LIST, DETAILS_EXPECTED, CARD_LIST_CLIENT_L
 from utils.system_messages import (
     TEMPORARY_PASSWORD_ALREADY_SENT,
     TEMPORARY_PASSWORD_SUCCESSFULLY_SENT

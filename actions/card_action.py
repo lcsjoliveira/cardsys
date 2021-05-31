@@ -738,7 +738,7 @@ class CardAction:
                 status_code=503,
                 token=account_data.get('token')
             )
-          
+
         except Exception:
             LOGGER.debug(traceback.format_exc())
             LOGGER.critical('Unknow error on permanent unblock card')
@@ -747,7 +747,8 @@ class CardAction:
                 status_code=500,
                 token=account_data.get('token')
             )
-            
+
+    @require_authentication
     async def get_details(self, request, account_data):
         try:
             LOGGER.debug(f'Retrieving details to account {account_data["account"]["id"]}')

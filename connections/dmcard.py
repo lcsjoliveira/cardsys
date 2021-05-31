@@ -408,17 +408,17 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
             LOGGER.debug('Unexpected response from DMCard Api proxy permanent unblock card')
             raise RequestError(code=200, body=response)
 
-            except RequestError as error:
-                raise error
+        except RequestError as error:
+            raise error
 
-            except ServerException as error:
-                LOGGER.debug("DMCard Api proxy permanent unblock card endpoint is off")
-                raise error
-                
-            except Exception as error:
+        except ServerException as error:
+            LOGGER.debug("DMCard Api proxy permanent unblock card endpoint is off")
+            raise error
+
+        except Exception as error:
             LOGGER.critical("Unkown error on DMCard Api proxy permanent unblock card endpoint")
-            raise ServerException from error   
-            
+            raise ServerException from error
+
     def get_details(self, card_id: str, tax_id: str) -> dict:
         """
             Exceptions:

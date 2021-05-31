@@ -214,12 +214,12 @@ class CardService:  # pylint: disable=R0904
                 - TokenSmsExpiredException: Raised when the information after ten minutes is no longer available
         """
         PayloadValidation().payload_unblock_permanent(data=payload)
-        
+
         card_list = self.get_customer_cards_by_tax_id(tax_id=tax_id)
         set_card_ids = {card.get('id') for card in card_list}
         if card_id not in set_card_ids:
             raise DoesNotBelongException
-        
+
         cache_connection = CacheConnection()
         unblock_values = cache_connection.get_unblock_permanent(card_id=card_id)
         if not unblock_values:
@@ -244,7 +244,6 @@ class CardService:  # pylint: disable=R0904
                 unblock_card = card
 
         return unblock_card
-        
 
     def get_details(self, card_id: str, tax_id: str) -> dict:
         card_list = self.get_customer_cards_by_tax_id(tax_id=tax_id)

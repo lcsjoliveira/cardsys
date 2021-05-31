@@ -87,7 +87,7 @@ class Router:
                 f'{BASE_PATH}/card/{{card_id}}/unblock_permanent',
                 CardAction().unblock_permanent,
                 methods=['POST']
-           ),
+            ),
             Route(
                 f'{BASE_PATH}/card/{{card_id}}/details',
                 CardAction().get_details,
