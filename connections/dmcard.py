@@ -398,7 +398,7 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
         try:
             LOGGER.debug('Getting details card')
             response = self.get(
-                url=f'{self.host}/associados/{tax_id}/cartoes/{card_id}/ecofatura'
+                url=f'{settings.DM_CARD_PROXY_API_3_URL}/associados/{tax_id}/cartoes/{card_id}/ecofatura'
             )
             if isinstance(response, dict) and response.keys() == GET_DETAILS_KEYS:
                 LOGGER.debug('Get details card at DMCard Api proxy successfully')
@@ -428,7 +428,7 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
             LOGGER.debug(f'Subscribing card {card_id} to ecoinvoice')
 
             self.put(
-                url=f'{self.host}/associados/{tax_id}/cartoes/{card_id}/aderirecofatura',
+                url=f'{settings.DM_CARD_PROXY_API_3_URL}/associados/{tax_id}/cartoes/{card_id}/aderirecofatura',
                 json=payload
             )
 
