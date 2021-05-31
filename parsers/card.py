@@ -30,6 +30,8 @@ LOGGER = logging.getLogger('sLogger')
 class CardParser:
 
     def cards_list(self, card_list: list) -> list:
+        LOGGER.debug('Cards list')
+
         cards_parsed = []
 
         for card in card_list:
@@ -59,6 +61,8 @@ class CardParser:
         Raises:
             InvalidCardStatusException - raise if status is not valid
         """
+        LOGGER.debug('Response to from card dmcard')
+
         status = self.__get_status(card)
 
         return {

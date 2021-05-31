@@ -29,6 +29,8 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
             utilslib.exceptions.server.RequestError: raise if request went wrong
             utilslib.exceptions.server.ServerException: raise if endpoint is off or not known error happened
         """
+        LOGGER.debug('Get cards')
+
         try:
             response = self.get(
                 url=f'{self.host}/associados/{tax_id}/cartoes'

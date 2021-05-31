@@ -32,6 +32,8 @@ class CardService:
         Raises:
             RetrieveCardFailedException: raise if external call fails or tax_id retrieved from token is invalid
         """
+        LOGGER.debug('Getting customer cards by tax_id')
+
         if not isinstance(tax_id, str) or not str.isdigit(tax_id):
             raise RetrieveCardFailedException
 
@@ -56,6 +58,7 @@ class CardService:
         Returns:
             list -- list of transactions
         """
+        LOGGER.debug('Trying to get customer card transactions')
 
         try:
             if (not card_id.isdigit()) or (len(card_id) != 4):
@@ -91,6 +94,8 @@ class CardService:
             - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
             - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
         """
+        LOGGER.debug('Updating the card password')
+
         parsed_payload = CardParser().change_password_card(
             payload=payload,
         )
@@ -138,6 +143,8 @@ class CardService:
                 - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
                 - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
         """
+        LOGGER.debug('Getting temporary password')
+
         PayloadValidation().payload_temporary_password(data=payload)
         parsed_payload = CardParser().card_temporary_password(
             payload=payload,
@@ -172,6 +179,8 @@ class CardService:
         return start_time <= check_time <= end_time
 
     def validate_password(self, payload: dict, card_id: str, tax_id: str, account_id: str) -> dict:
+        LOGGER.debug('Validating card password')
+
         PayloadValidation().payload_validate_password(data=payload)
         password = payload.get('password')
         card_list = self.get_customer_cards_by_tax_id(tax_id=tax_id)
@@ -200,6 +209,8 @@ class CardService:
         return INVALID_CARD_PASSWORD
 
     def verify_password(self, account_id: str, card_id: str) -> None:
+        LOGGER.debug('Verify password')
+
         card_id = card_id.replace('_', ':')
         cache_connection = CacheConnection()
         value = cache_connection.get_validate_card_password(account_id=account_id, card_id=card_id)
