@@ -4,8 +4,8 @@ import pytest
 
 from parsers.dmcard.dmcard_contact import DMCardContactParser
 from tests.fixtures.card_contact_fixture import (
-    DMCARD_ASSOCIATED_RESPONSE,
-    DMCARD_ASSOCIATED_RESPONSE_PARSED
+    DMCARD_CONTACT_RESPONSE,
+    DMCARD_CONTACT_RESPONSE_PARSED
 )
 
 
@@ -34,6 +34,6 @@ class DMCardContactParserTest(unittest.TestCase):
 
     def test_card_contact(self):
         result = DMCardContactParser().card_contact(
-            associated=DMCARD_ASSOCIATED_RESPONSE
+            data=DMCARD_CONTACT_RESPONSE
         )
-        assert result == DMCARD_ASSOCIATED_RESPONSE_PARSED
+        assert result == DMCARD_CONTACT_RESPONSE_PARSED

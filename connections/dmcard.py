@@ -1,11 +1,13 @@
 import logging
 from typing import List, Dict
+
 from utilslib.connections.base_request import Requests
 from utilslib.exceptions.server import (
     RequestError,
     ServerException
 )
 
+import settings
 from exceptions.dmcard import RecentlyChangedDueDate
 from parsers.dmcard.error import ErrorMessage
 
@@ -15,6 +17,7 @@ ALREADY = 'A contra-senha já foi enviada. \nCaso não tenha recebido, entre em 
 RESULT_DESCRIPTION_START = 'Parabéns! O aumento de limite do seu cartão foi aprovado e você recebeu um acréscimo de R$'
 EXPIRATION_DAY_DESCRIPTION = 'Seu vencimento já foi alterado recentemente. Você poderá alterar novamente a partir do ' \
                              'dia '
+GET_DETAILS_KEYS = {'always_bill_by_email', 'bill_by_email_active', 'blocked_password'}
 
 
 class DMCardConnection(Requests):  # pylint: disable=R0904
@@ -243,7 +246,7 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
             LOGGER.critical("Unkown error getting card transactions")
             raise ServerException from error
 
-    def get_card_contact(self, tax_id: str) -> dict:
+    def get_card_contact(self, card_id: str, tax_id: str) -> dict:
         """
         Exceptions:
             - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
@@ -251,8 +254,9 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
         """
         try:
             LOGGER.debug('Card contact at DMCard Api proxy')
-            response = self.get(url=f'{self.host}/associados/{tax_id}')
-            if response.get('contact'):
+            #response = self.get(url=f'{self.host}/associados/{tax_id}/cartoes/{card_id}/contato')
+            response = self.get(url=f'{settings.DM_CARD_PROXY_API_2_URL}/associados/{tax_id}/cartoes/{card_id}/contato')
+            if 'phone' in response.keys() and 'email' in response.keys():
                 LOGGER.debug('Card contact successfully')
                 return response
             LOGGER.error(f'Error at DMCard Api proxy card contact: {response}')
@@ -404,13 +408,68 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
             LOGGER.debug('Unexpected response from DMCard Api proxy permanent unblock card')
             raise RequestError(code=200, body=response)
 
+            except RequestError as error:
+                raise error
+
+            except ServerException as error:
+                LOGGER.debug("DMCard Api proxy permanent unblock card endpoint is off")
+                raise error
+                
+            except Exception as error:
+            LOGGER.critical("Unkown error on DMCard Api proxy permanent unblock card endpoint")
+            raise ServerException from error   
+            
+    def get_details(self, card_id: str, tax_id: str) -> dict:
+        """
+            Exceptions:
+                - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
+                - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
+        """
+        try:
+            LOGGER.debug('Getting details card')
+            response = self.get(
+                url=f'{settings.DM_CARD_PROXY_API_3_URL}/associados/{tax_id}/cartoes/{card_id}/ecofatura'
+            )
+            if isinstance(response, dict) and response.keys() == GET_DETAILS_KEYS:
+                LOGGER.debug('Get details card at DMCard Api proxy successfully')
+                return response
+
+            LOGGER.debug('Unexpected response from DMCard Api proxy to get details card')
+            raise RequestError(code=200, body=response)
+
         except RequestError as error:
             raise error
 
         except ServerException as error:
-            LOGGER.debug("DMCard Api proxy permanent unblock card endpoint is off")
+            LOGGER.debug("DMCard Api proxy get details card endpoint is off")
             raise error
 
         except Exception as error:
-            LOGGER.critical("Unkown error on DMCard Api proxy permanent unblock card endpoint")
+            LOGGER.critical("Unkown error on DMCard Api proxy get details card endpoint")
+            raise ServerException from error
+
+    def subscribe_ecoinvoice(self, tax_id: str, card_id: str, payload: dict) -> bool:
+        """
+        Exceptions:
+            - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
+            - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
+        """
+        try:
+            LOGGER.debug(f'Subscribing card {card_id} to ecoinvoice')
+
+            self.put(
+                url=f'{settings.DM_CARD_PROXY_API_3_URL}/associados/{tax_id}/cartoes/{card_id}/aderirecofatura',
+                json=payload
+            )
+
+            return True
+        except RequestError as error:
+            raise error
+
+        except ServerException as error:
+            LOGGER.debug("DMCard Api proxy to subscribe ecoinvoice endpoint is off")
+            raise error
+
+        except Exception as error:
+            LOGGER.critical("Unkown error on DMCard Api proxy subscribe ecoinvoice endpoint")
             raise ServerException from error
