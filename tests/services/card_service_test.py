@@ -5,6 +5,7 @@ from utilslib.exceptions.server import (
     RequestError
 )
 
+import settings
 from exceptions.card import DoesNotBelongException
 from exceptions.dmcard import RecentlyChangedDueDate
 from tests.fixtures.card_service_fixture import CARD_LIST, DETAILS_EXPECTED
@@ -26,6 +27,9 @@ from utils.system_messages import (
 
 class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
     mocker = None
+
+    def setUp(self):
+        self.mocker.patch.object(settings, "DM_CARD_PROXY_API_3_URL", 'https://anyserver.com')
 
     @pytest.fixture(autouse=True)
     def __inject_fixtures(self, mocker):

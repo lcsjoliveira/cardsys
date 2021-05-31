@@ -15,6 +15,7 @@ class DmCardConnectionTest(unittest.TestCase):
 
     def setUp(self):
         self.mocker.patch.object(settings, "DM_CARD_PROXY_API_URL", 'https://anyserver.com')
+        self.mocker.patch.object(settings, "DM_CARD_PROXY_API_3_URL", 'https://anyserver.com')
 
     @pytest.fixture(autouse=True)
     def __inject_fixture(self, mocker):
