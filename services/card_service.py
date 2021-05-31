@@ -208,6 +208,15 @@ class CardService:
         return unblock_card
 
     def unblock_token(self, payload: dict, card_id: str, tax_id: str) -> dict:
+        """
+            Exceptions:
+                - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
+                - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
+                - utilslib.exceptions.validations.RequiredFieldsError: Raises when some field is missing
+                - utilslib.exceptions.validations.InvalidFieldValueError: Raises when some field value is invalid
+                - utilslib.exceptions.database.RedisConnectionError: Raises when unable to connect on redis
+                - DoesNotBelongException: Raised when card does not belong to the user
+        """
         PayloadValidation().payload_unblock_token(data=payload)
 
         card_list = self.get_customer_cards_by_tax_id(tax_id=tax_id)
