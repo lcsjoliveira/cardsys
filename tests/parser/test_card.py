@@ -15,7 +15,8 @@ from tests.fixtures.card_service_fixture import (
     CARD_LIST_CLIENT_J,
     CARD_LIST_OTHER_CLIENTS,
     CARD_LIST_CLIENT_Q,
-    CARD_LIST_CLIENT_C
+    CARD_LIST_CLIENT_C,
+    DETAILS_EXPECTED
 )
 
 
@@ -152,3 +153,19 @@ class CardParserTest(unittest.TestCase):  # pylint: disable=R0904
 
         assert cards[0]["invoice_expiration_date"] == "11/06"
         assert cards[0]["closing_invoice_date"] == "27/05"
+
+    def test_get_details(self):
+        card_parser = CardParser()
+        details = card_parser.get_details(
+            response={
+                'always_bill_by_email': False,
+                'bill_by_email_active': True,
+                'blocked_password': False
+            },
+            contact={
+                'phone': '2799*****97',
+                'email': 'and************@gm***.com'
+            }
+        )
+
+        assert details == DETAILS_EXPECTED

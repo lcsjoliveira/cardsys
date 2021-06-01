@@ -101,3 +101,7 @@ UNBLOCK_TOKEN_TOO_MANY_ATTEMPTS = {
     'message': 'You have exceeded the number of attempts, please contact our customer service'
 }
 TOKEN_SMS_SENT = {'code': 'I035', 'message': 'SMS token sent successfully to {cellphone}'}
+INVOICE_ACQUIRED = {
+    'code': 'I034',
+    'message': 'Ecoinvoice acquired!'
+}
