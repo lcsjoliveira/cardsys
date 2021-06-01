@@ -54,7 +54,6 @@ class DMCardInvoicesParser:
         }
 
     def transactions_parser(self, transactions: List[Dict]) -> List[Dict]:
-        LOGGER.debug('Getting transactions parser')
         return [self.__transaction_parser(transaction) for transaction in transactions]
 
     def __transaction_parser(self, transaction: dict) -> dict:
