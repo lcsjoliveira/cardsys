@@ -418,7 +418,7 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
         except Exception as error:
             LOGGER.critical("Unkown error on DMCard Api proxy permanent unblock card endpoint")
             raise ServerException from error
-            
+
     def unblock_token(self, payload: dict, card_id: str, tax_id: str) -> dict:
         """
             Exceptions:
@@ -448,7 +448,7 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
         except Exception as error:
             LOGGER.critical("Unkown error on DMCard Api proxy unblock token card endpoint")
             raise ServerException from error
-            
+
     def get_details(self, card_id: str, tax_id: str) -> dict:
         """
             Exceptions:
@@ -493,7 +493,7 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
             )
 
             return True
-          
+
         except RequestError as error:
             raise error
 

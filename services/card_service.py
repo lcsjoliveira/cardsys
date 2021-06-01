@@ -279,13 +279,13 @@ class CardService:  # pylint: disable=R0904
         data = DMCardParser().extract_cellphone(response=response)
 
         return data
-      
+
     def get_details(self, card_id: str, tax_id: str) -> dict:
         card_list = self.get_customer_cards_by_tax_id(tax_id=tax_id)
         set_card_ids = {card.get('id') for card in card_list}
         if card_id not in set_card_ids:
             raise DoesNotBelongException
-            
+
         contact = DMCardContactService().get_card_contact(card_id=card_id, tax_id=tax_id)
 
         card_id = DMParser().card_id_to_dmcard(card_id=card_id)
