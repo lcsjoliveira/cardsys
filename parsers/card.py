@@ -1,6 +1,7 @@
 import logging
 import re
 from datetime import datetime
+from operator import itemgetter
 
 from exceptions.card import InvalidCardStatusException
 from utils.system_messages import (
@@ -41,6 +42,25 @@ class CardParser:
                     cards_parsed.append(card_parsed)
             except InvalidCardStatusException:
                 LOGGER.debug("Card discarded")
+
+        if len(cards_parsed) > 1:
+            status_active_used_limit = sorted(
+                [c for c in cards_parsed if c.get('status') == ACTIVE and c.get('used_limit') != 0],
+                key=lambda k: (k['card_type'], -k['used_limit'])
+            )
+            status_active_not_used_limit = sorted(
+                [c for c in cards_parsed if c.get('status') == ACTIVE and c.get('used_limit') == 0],
+                key=itemgetter('card_type')
+            )
+            status_blocked = sorted(
+                [c for c in cards_parsed if c.get('status') == BLOCKED],
+                key=itemgetter('card_type')
+            )
+            not_active = sorted(
+                [c for c in cards_parsed if c.get('status') not in {ACTIVE, BLOCKED}],
+                key=itemgetter('used_limit'), reverse=True
+            )
+            return status_active_used_limit + status_active_not_used_limit + status_blocked + not_active
 
         return cards_parsed
 

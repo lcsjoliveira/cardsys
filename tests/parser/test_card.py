@@ -5,6 +5,7 @@ from parsers.card import (
     LEGAL_CARD_STATUS,
     AUDITION_CARD_STATUS
 )
+from tests.fixtures.card_parser_fixture import CARD_LIST, ORDERED_RESULT
 from tests.fixtures.card_service_fixture import (
     CARD_LIST_CLIENT_Q_100,
     CARD_LIST_CLIENT_Q_102,
@@ -112,6 +113,16 @@ class CardParserTest(unittest.TestCase):  # pylint: disable=R0904
         )
 
         assert cards[0]["status"] == 'blocked_client'
+
+    def test_cards_list_order(self):
+        card_parser = CardParser()
+
+        cards = card_parser.cards_list(
+            card_list=CARD_LIST
+
+        )
+
+        assert cards == ORDERED_RESULT
 
     def test_temporary_password_sms(self):
         payload = {'card_end': '6520', 'type': 'sms'}
