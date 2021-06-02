@@ -22,7 +22,8 @@ from utils.system_messages import (
     MUST_RENEW_PASSWORD_REGISTRATION,
     UNBLOCK_PERMANENT_TOO_MANY_ATTEMPTS,
     UNBLOCK_PERMANENT_ONE_ATTEMPT,
-    UNBLOCK_PERMANENT_TWO_ATTEMPTS
+    UNBLOCK_PERMANENT_TWO_ATTEMPTS,
+    UNBLOCK_TOKEN_TOO_MANY_ATTEMPTS
 )
 
 LOGGER = logging.getLogger("sLogger")
@@ -305,5 +306,16 @@ class ErrorMessage:  # pylint: disable=R0904
             if re.match(regex, message.get("message")):
                 LOGGER.debug("Unblock permanent invalid, two attempts left")
                 return UNBLOCK_PERMANENT_TWO_ATTEMPTS, {}
+
+        return None, None
+
+    def unblock_token_invalid_too_many_attempts(self, message: dict) -> (dict, dict):
+        LOGGER.debug("Checking if the error is unblock token invalid too many attempts")
+        if message.get("message"):
+            regex = re.compile(
+                r"Você excedeu o número de tentativas, favor entrar em contato com nosso SAC.")
+            if re.match(regex, message.get("message")):
+                LOGGER.debug("Unblock token invalid due to too many attempts")
+                return UNBLOCK_TOKEN_TOO_MANY_ATTEMPTS, {}
 
         return None, None

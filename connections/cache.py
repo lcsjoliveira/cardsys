@@ -62,9 +62,7 @@ class CacheConnection:
             LOGGER.critical("Error connecting on redis database")
             raise RedisConnectionError from error
 
-    def save_unblock_permanent(
-            self, card_id: str, unblock_permanent: dict, expires_in=600
-    ) -> None:
+    def save_unblock_permanent(self, card_id: str, unblock_permanent: dict, expires_in=600) -> None:
         """
         Exceptions:
             - utilslib.exceptions.database.RedisConnectionError: Raises when unable to connect on redis

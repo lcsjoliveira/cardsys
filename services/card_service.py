@@ -245,6 +245,41 @@ class CardService:  # pylint: disable=R0904
 
         return unblock_card
 
+    def unblock_token(self, payload: dict, card_id: str, tax_id: str) -> dict:
+        """
+            Exceptions:
+                - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
+                - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
+                - utilslib.exceptions.validations.RequiredFieldsError: Raises when some field is missing
+                - utilslib.exceptions.validations.InvalidFieldValueError: Raises when some field value is invalid
+                - utilslib.exceptions.database.RedisConnectionError: Raises when unable to connect on redis
+                - DoesNotBelongException: Raised when card does not belong to the user
+        """
+        PayloadValidation().payload_unblock_token(data=payload)
+
+        card_list = self.get_customer_cards_by_tax_id(tax_id=tax_id)
+        set_card_ids = {card.get('id') for card in card_list}
+        if card_id not in set_card_ids:
+            raise DoesNotBelongException
+
+        unblock_token_payload = DMCardParser().unblock_token_payload(payload=payload)
+        dmcard_connection = DMCardConnection(settings.DM_CARD_PROXY_API_URL)
+        response = dmcard_connection.unblock_token(
+            payload=unblock_token_payload,
+            card_id=DMParser().card_id_to_dmcard(card_id=card_id),
+            tax_id=tax_id
+        )
+
+        unblock_permanent_cache_payload = DMCardParser().unblock_permanent_cache_payload(
+            payload=payload,
+            response=response
+        )
+        CacheConnection().save_unblock_permanent(card_id=card_id, unblock_permanent=unblock_permanent_cache_payload)
+
+        data = DMCardParser().extract_cellphone(response=response)
+
+        return data
+
     def get_details(self, card_id: str, tax_id: str) -> dict:
         card_list = self.get_customer_cards_by_tax_id(tax_id=tax_id)
         set_card_ids = {card.get('id') for card in card_list}
