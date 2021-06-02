@@ -92,6 +92,15 @@ PASSWORD_VALIDATION_IS_REQUIRED = {
     'code': 'E261',
     'message': 'Operation denied, a password validation is required'
 }
+UNBLOCK_PERMANENT_TOO_MANY_ATTEMPTS = {'code': 'E277', 'message': 'Unblock card exceeded number of attempts'}
+UNBLOCK_PERMANENT_TWO_ATTEMPTS = {'code': 'E278', 'message': 'Invalid data, two attempts remaining'}
+UNBLOCK_PERMANENT_ONE_ATTEMPT = {'code': 'E279', 'message': 'Invalid data, one attempt remaining'}
+TOKEN_SMS_EXPIRED = {'code': 'E280', 'message': 'Token sms has been expired'}
+UNBLOCK_TOKEN_TOO_MANY_ATTEMPTS = {
+    'code': 'E281',
+    'message': 'You have exceeded the number of attempts, please contact our customer service'
+}
+TOKEN_SMS_SENT = {'code': 'I035', 'message': 'SMS token sent successfully to {cellphone}'}
 INVOICE_ACQUIRED = {
     'code': 'I034',
     'message': 'Ecoinvoice acquired!'

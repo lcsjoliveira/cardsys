@@ -46,3 +46,43 @@ class PayloadValidation:
             raise InvalidFieldValueError(invalid_fields)
 
         return True
+
+    def payload_unblock_permanent(self, data: dict) -> bool:
+        """
+            Exceptions:
+                - utilslib.exceptions.validations.RequiredFieldsError: Raises when some field is missing
+                - utilslib.exceptions.validations.InvalidFieldValueError: Raises when some field value is invalid
+        """
+        invalid_fields = []
+        self.base_validator.required_fields(['token'], data)
+        token = data.get('token')
+
+        if not isinstance(token, str) or not token.isdigit() or len(token) != 4:
+            invalid_fields.append('token')
+
+        if invalid_fields:
+            raise InvalidFieldValueError(invalid_fields)
+
+        return True
+
+    def payload_unblock_token(self, data: dict) -> bool:
+        """
+            Exceptions:
+                - utilslib.exceptions.validations.RequiredFieldsError: Raises when some field is missing
+                - utilslib.exceptions.validations.InvalidFieldValueError: Raises when some field value is invalid
+        """
+        invalid_fields = []
+        self.base_validator.required_fields(['card_end', 'expiration_date'], data)
+        card_end = data.get('card_end')
+        expiration_date = data.get('expiration_date')
+
+        if not isinstance(card_end, str) or not card_end.isdigit() or len(card_end) != 4:
+            invalid_fields.append('card_end')
+
+        if not isinstance(expiration_date, str) or len(expiration_date) != 5 or expiration_date.index('/') != 2:
+            invalid_fields.append('expiration_date')
+
+        if invalid_fields:
+            raise InvalidFieldValueError(invalid_fields)
+
+        return True
