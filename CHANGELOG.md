@@ -3,41 +3,46 @@ All notable changes to CardSys project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Release [0.16.3] - 2021-05-31
+
+## Release [0.18.2] - 2021-05-31
 ### Added
 - DMCard Proxy API URL 3 [Leonardo Said](https://github.com/leonardosaid)
 
-## Release [0.16.2] - 2021-05-28
+## Release [0.18.1] - 2021-05-28
 ### Added
 - DMCard Proxy API URL 2 [Leonardo Said](https://github.com/leonardosaid)
 
-## Release [0.16.1] - 2021-05-24
+## Release [0.18.0] - 2021-05-27
 ### Added
-- Add contact data on the cardsys route [Lucas Oliveira](https://github.com/lcsjoliveira)
+- Added unblock permanent endpoint [Ramiro Alvaro](https://github.com/ramiroalvaro)
 
-## Release [0.16.0] - 2021-05-20
-### Added
-- Added details endpoint [Ramiro Alvaro](https://github.com/ramiroalvaro)
-
-## Release [0.15.7] - 2021-05-27
+## Release [0.17.3] - 2021-05-27
 ### Added
 - Add check if the card belongs to the user in change password [Ramiro Alvaro](https://github.com/ramiroalvaro)
 
-## Release [0.15.6] - 2021-05-24
+## Release [0.17.2] - 2021-05-24
+### Added
+- Add contact data on the cardsys route [Lucas Oliveira](https://github.com/lcsjoliveira)
+
+## Release [0.17.1] - 2021-05-24
 ### Fixed
 - Adding password field created in the card listing [Lucas Oliveira](https://github.com/lcsjoliveira)
 
-## Release [0.15.5] - 2021-05-20
+## Release [0.17.0] - 2021-05-20
+### Added
+- Added details endpoint [Ramiro Alvaro](https://github.com/ramiroalvaro)
+
+## Release [0.16.1] - 2021-05-20
 ### Fixed
 - Error message handle [Allan Santos](https://github.com/allsou)
-
-## Release [0.15.5] - 2021-05-18
-### Added
-- Add revolved status to invoices [Ramiro Alvaro](https://github.com/ramiroalvaro)
 
 ## Release [0.16.0] - 2021-05-20
 ### Added
 - Route to subscribe to Ecoinvoice [Mateus Souza](https://github.com/mateusmsouza)
+
+## Release [0.15.6] - 2021-05-18
+### Added
+- Add revolved status to invoices [Ramiro Alvaro](https://github.com/ramiroalvaro)
 
 ## Release [0.15.5] - 2021-05-18
 ### Changed
