@@ -159,6 +159,162 @@ DMCARD_INVOICES_RESPONSE = [
 
 DMCARD_INVOICES_RESPONSE_PARSED = [
     {
+        "total": 0.0,
+        "paid": 0.0,
+        "minimum": 0.0,
+        "amount_due": 0.0,
+        "status": "closed",
+        "digitable": "",
+        "due_date": "01/09/2019",
+        "closing_invoice_date": "",
+        "invoice_code": "",
+        "pdf_url": None,
+        "transactions": []
+    },
+    {
+        "total": 0.0,
+        "paid": 0.0,
+        "minimum": 0.0,
+        "amount_due": 0.0,
+        "status": "closed",
+        "digitable": "",
+        "due_date": "01/10/2019",
+        "closing_invoice_date": "",
+        "invoice_code": "",
+        "pdf_url": None,
+        "transactions": []
+    },
+    {
+        "total": 0.0,
+        "paid": 0.0,
+        "minimum": 0.0,
+        "amount_due": 0.0,
+        "status": "closed",
+        "digitable": "",
+        "due_date": "01/11/2019",
+        "closing_invoice_date": "",
+        "invoice_code": "",
+        "pdf_url": None,
+        "transactions": []
+    },
+    {
+        "total": 0.0,
+        "paid": 0.0,
+        "minimum": 0.0,
+        "amount_due": 0.0,
+        "status": "closed",
+        "digitable": "",
+        "due_date": "01/12/2019",
+        "closing_invoice_date": "",
+        "invoice_code": "",
+        "pdf_url": None,
+        "transactions": []
+    },
+    {
+        "total": 0.0,
+        "paid": 0.0,
+        "minimum": 0.0,
+        "amount_due": 0.0,
+        "status": "closed",
+        "digitable": "",
+        "due_date": "01/01/2020",
+        "closing_invoice_date": "",
+        "invoice_code": "",
+        "pdf_url": None,
+        "transactions": []
+    },
+    {
+        "total": 0.0,
+        "paid": 0.0,
+        "minimum": 0.0,
+        "amount_due": 0.0,
+        "status": "closed",
+        "digitable": "",
+        "due_date": "01/02/2020",
+        "closing_invoice_date": "",
+        "invoice_code": "",
+        "pdf_url": None,
+        "transactions": []
+    },
+    {
+        "total": 0.0,
+        "paid": 0.0,
+        "minimum": 0.0,
+        "amount_due": 0.0,
+        "status": "closed",
+        "digitable": "",
+        "due_date": "01/03/2020",
+        "closing_invoice_date": "",
+        "invoice_code": "",
+        "pdf_url": None,
+        "transactions": []
+    },
+    {
+        "total": 0.0,
+        "paid": 0.0,
+        "minimum": 0.0,
+        "amount_due": 0.0,
+        "status": "closed",
+        "digitable": "",
+        "due_date": "01/04/2020",
+        "closing_invoice_date": "",
+        "invoice_code": "",
+        "pdf_url": None,
+        "transactions": []
+    },
+    {
+        "total": 0.0,
+        "paid": 0.0,
+        "minimum": 0.0,
+        "amount_due": 0.0,
+        "status": "closed",
+        "digitable": "",
+        "due_date": "01/05/2020",
+        "closing_invoice_date": "",
+        "invoice_code": "",
+        "pdf_url": None,
+        "transactions": []
+    },
+    {
+        "total": 0.0,
+        "paid": 0.0,
+        "minimum": 0.0,
+        "amount_due": 0.0,
+        "status": "closed",
+        "digitable": "",
+        "due_date": "01/06/2020",
+        "closing_invoice_date": "",
+        "invoice_code": "",
+        "pdf_url": None,
+        "transactions": []
+    },
+    {
+        "total": 0.0,
+        "paid": 0.0,
+        "minimum": 0.0,
+        "amount_due": 0.0,
+        "status": "closed",
+        "digitable": "",
+        "due_date": "01/07/2020",
+        "closing_invoice_date": "",
+        "invoice_code": "",
+        "pdf_url": None,
+        "transactions": []
+    },
+    {
+        "total": 0.0,
+        "paid": 0.0,
+        "minimum": 0.0,
+        "amount_due": 0.0,
+        "status": "closed",
+        "digitable": "",
+        "due_date": "01/08/2020",
+        "closing_invoice_date": "",
+        "invoice_code": "",
+        "pdf_url": None,
+        "transactions": []
+    },
+    {
         "total": 82.55,
         "paid": 82.55,
         "minimum": 24.76,
@@ -169,7 +325,7 @@ DMCARD_INVOICES_RESPONSE_PARSED = [
         "closing_invoice_date": "01/09/2020",
         "invoice_code": "57670687",
         "pdf_url": "https://www.dmcardweb.com.br/siscred/Faturas/FaturaEmPDF.ashx?p"
-                   "=MTQ7MTszNjQwNjU2OzU3NjcwNjg3OzgzMzIwO1M7MTM7TjswNS8wNC8yMDIxIDAwOjAwOjAw",
+                    "=MTQ7MTszNjQwNjU2OzU3NjcwNjg3OzgzMzIwO1M7MTM7TjswNS8wNC8yMDIxIDAwOjAwOjAw",
         "transactions": [
             {
                 "type": "d",
@@ -195,7 +351,7 @@ DMCARD_INVOICES_RESPONSE_PARSED = [
             {
                 "type": "d",
                 "description": "ANUIDADE REDUZIDA (ECOFATURA)",
-                "value": 8.90,
+                "value": 8.9,
                 "invoice_code": "57670687",
                 "date": "01/09/2020"
             },
@@ -459,7 +615,150 @@ DMCARD_INVOICES_RESPONSE_REVOLVED = [
     }
 ]
 
-EXPECTED_RESULT = [
+EXPECTED_INVOICES_REVOLVED_RESULT = [
+    {
+        "total": 0.0,
+        "paid": 0.0,
+        "minimum": 0.0,
+        "amount_due": 0.0,
+        "status": "closed",
+        "digitable": "",
+        "due_date": "01/01/2020",
+        "closing_invoice_date": "",
+        "invoice_code": "",
+        "pdf_url": None,
+        "transactions": []
+    },
+    {
+        "total": 0.0,
+        "paid": 0.0,
+        "minimum": 0.0,
+        "amount_due": 0.0,
+        "status": "closed",
+        "digitable": "",
+        "due_date": "01/02/2020",
+        "closing_invoice_date": "",
+        "invoice_code": "",
+        "pdf_url": None,
+        "transactions": []
+    },
+    {
+        "total": 0.0,
+        "paid": 0.0,
+        "minimum": 0.0,
+        "amount_due": 0.0,
+        "status": "closed",
+        "digitable": "",
+        "due_date": "01/03/2020",
+        "closing_invoice_date": "",
+        "invoice_code": "",
+        "pdf_url": None,
+        "transactions": []
+    },
+    {
+        "total": 0.0,
+        "paid": 0.0,
+        "minimum": 0.0,
+        "amount_due": 0.0,
+        "status": "closed",
+        "digitable": "",
+        "due_date": "01/04/2020",
+        "closing_invoice_date": "",
+        "invoice_code": "",
+        "pdf_url": None,
+        "transactions": []
+    },
+    {
+        "total": 0.0,
+        "paid": 0.0,
+        "minimum": 0.0,
+        "amount_due": 0.0,
+        "status": "closed",
+        "digitable": "",
+        "due_date": "01/05/2020",
+        "closing_invoice_date": "",
+        "invoice_code": "",
+        "pdf_url": None,
+        "transactions": []
+    },
+    {
+        "total": 0.0,
+        "paid": 0.0,
+        "minimum": 0.0,
+        "amount_due": 0.0,
+        "status": "closed",
+        "digitable": "",
+        "due_date": "01/06/2020",
+        "closing_invoice_date": "",
+        "invoice_code": "",
+        "pdf_url": None,
+        "transactions": []
+    },
+    {
+        "total": 0.0,
+        "paid": 0.0,
+        "minimum": 0.0,
+        "amount_due": 0.0,
+        "status": "closed",
+        "digitable": "",
+        "due_date": "01/07/2020",
+        "closing_invoice_date": "",
+        "invoice_code": "",
+        "pdf_url": None,
+        "transactions": []
+    },
+    {
+        "total": 0.0,
+        "paid": 0.0,
+        "minimum": 0.0,
+        "amount_due": 0.0,
+        "status": "closed",
+        "digitable": "",
+        "due_date": "01/08/2020",
+        "closing_invoice_date": "",
+        "invoice_code": "",
+        "pdf_url": None,
+        "transactions": []
+    },
+    {
+        "total": 0.0,
+        "paid": 0.0,
+        "minimum": 0.0,
+        "amount_due": 0.0,
+        "status": "closed",
+        "digitable": "",
+        "due_date": "01/09/2020",
+        "closing_invoice_date": "",
+        "invoice_code": "",
+        "pdf_url": None,
+        "transactions": []
+    },
+    {
+        "total": 0.0,
+        "paid": 0.0,
+        "minimum": 0.0,
+        "amount_due": 0.0,
+        "status": "closed",
+        "digitable": "",
+        "due_date": "01/10/2020",
+        "closing_invoice_date": "",
+        "invoice_code": "",
+        "pdf_url": None,
+        "transactions": []
+    },
+    {
+        "total": 0.0,
+        "paid": 0.0,
+        "minimum": 0.0,
+        "amount_due": 0.0,
+        "status": "closed",
+        "digitable": "",
+        "due_date": "01/11/2020",
+        "closing_invoice_date": "",
+        "invoice_code": "",
+        "pdf_url": None,
+        "transactions": []
+    },
     {
         "total": 693.52,
         "paid": 0.0,
@@ -664,3 +963,17 @@ EXPECTED_RESULT = [
         ]
     }
 ]
+
+FAKE_INVOICE = {
+    "total": 0.0,
+    "paid": 0.0,
+    "minimum": 0.0,
+    "amount_due": 0.0,
+    "status": "closed",
+    "digitable": "",
+    "due_date": "01/05/2017",
+    "closing_invoice_date": "",
+    "invoice_code": "",
+    "pdf_url": None,
+    "transactions": []
+}
