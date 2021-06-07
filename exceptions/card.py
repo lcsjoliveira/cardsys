@@ -11,4 +11,8 @@ class InvalidCardStatusException(Exception):
 
 
 class DoesNotBelongException(Exception):
-    """ Raised when card does not belong to the user """
+    """Raised when card does not belong to the user"""
+
+
+class TokenSmsExpiredException(Exception):
+    """Raised when the information after ten minutes is no longer available"""

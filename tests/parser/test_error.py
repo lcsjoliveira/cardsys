@@ -20,7 +20,14 @@ from utils.system_messages import (
     PASSWORD_CANNOT_BE_BIRTH_DATE,
     PASSWORD_CANNOT_BE_THE_SAME,
     NEW_PASSWORD_IS_INVALID,
-    ESTABLISHMENT_DOES_NOT_ALLOW_LIMIT_INCREASE, INVALID_CARD, CANCELED_CARD, MUST_RENEW_PASSWORD_REGISTRATION
+    ESTABLISHMENT_DOES_NOT_ALLOW_LIMIT_INCREASE,
+    INVALID_CARD,
+    CANCELED_CARD,
+    MUST_RENEW_PASSWORD_REGISTRATION,
+    UNBLOCK_PERMANENT_TOO_MANY_ATTEMPTS,
+    UNBLOCK_PERMANENT_ONE_ATTEMPT,
+    UNBLOCK_PERMANENT_TWO_ATTEMPTS,
+    UNBLOCK_TOKEN_TOO_MANY_ATTEMPTS
 )
 
 
@@ -231,6 +238,38 @@ class CardErrorMessageTest(unittest.TestCase):  # pylint: disable=R0904
         }
         msg, data = ErrorMessage().validate_password_renew_registration(message=message)
         assert msg == MUST_RENEW_PASSWORD_REGISTRATION
+        assert data == {}
+
+    def test_unblock_permanent_invalid_too_many_attempts(self):
+        message = {
+            'message': 'Cartão excedeu numero de tentativas.'
+        }
+        msg, data = ErrorMessage().unblock_permanent_invalid_too_many_attempts(message=message)
+        assert msg == UNBLOCK_PERMANENT_TOO_MANY_ATTEMPTS
+        assert data == {}
+
+    def test_unblock_permanent_invalid_one_attempt_left(self):
+        message = {
+            'message': 'Dados inválidos, 1 tentativas restantes'
+        }
+        msg, data = ErrorMessage().unblock_permanent_invalid_one_attempt_left(message=message)
+        assert msg == UNBLOCK_PERMANENT_ONE_ATTEMPT
+        assert data == {}
+
+    def test_unblock_permanent_invalid_two_attempts_left(self):
+        message = {
+            'message': 'Dados inválidos, 2 tentativas restantes'
+        }
+        msg, data = ErrorMessage().unblock_permanent_invalid_two_attempts_left(message=message)
+        assert msg == UNBLOCK_PERMANENT_TWO_ATTEMPTS
+        assert data == {}
+
+    def test_unblock_token_invalid_too_many_attempts(self):
+        message = {
+            'message': 'Você excedeu o número de tentativas, favor entrar em contato com nosso SAC.'
+        }
+        msg, data = ErrorMessage().unblock_token_invalid_too_many_attempts(message=message)
+        assert msg == UNBLOCK_TOKEN_TOO_MANY_ATTEMPTS
         assert data == {}
 
     def test_all_error_messages(self):
