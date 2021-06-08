@@ -5,6 +5,7 @@ from parsers.card import (
     LEGAL_CARD_STATUS,
     AUDITION_CARD_STATUS
 )
+from tests.fixtures.card_parser_fixture import CARD_LIST, ORDERED_RESULT
 from tests.fixtures.card_service_fixture import (
     CARD_LIST_CLIENT_Q_100,
     CARD_LIST_CLIENT_Q_102,
@@ -15,7 +16,8 @@ from tests.fixtures.card_service_fixture import (
     CARD_LIST_CLIENT_J,
     CARD_LIST_OTHER_CLIENTS,
     CARD_LIST_CLIENT_Q,
-    CARD_LIST_CLIENT_C
+    CARD_LIST_CLIENT_C,
+    DETAILS_EXPECTED
 )
 
 
@@ -112,6 +114,16 @@ class CardParserTest(unittest.TestCase):  # pylint: disable=R0904
 
         assert cards[0]["status"] == 'blocked_client'
 
+    def test_cards_list_order(self):
+        card_parser = CardParser()
+
+        cards = card_parser.cards_list(
+            card_list=CARD_LIST
+
+        )
+
+        assert cards == ORDERED_RESULT
+
     def test_temporary_password_sms(self):
         payload = {'card_end': '6520', 'type': 'sms'}
         result = CardParser().card_temporary_password(
@@ -152,3 +164,19 @@ class CardParserTest(unittest.TestCase):  # pylint: disable=R0904
 
         assert cards[0]["invoice_expiration_date"] == "11/06"
         assert cards[0]["closing_invoice_date"] == "27/05"
+
+    def test_get_details(self):
+        card_parser = CardParser()
+        details = card_parser.get_details(
+            response={
+                'always_bill_by_email': False,
+                'bill_by_email_active': True,
+                'blocked_password': False
+            },
+            contact={
+                'phone': '2799*****97',
+                'email': 'and************@gm***.com'
+            }
+        )
+
+        assert details == DETAILS_EXPECTED

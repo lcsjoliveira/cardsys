@@ -3,12 +3,14 @@ import unittest
 from utilslib.connections.base_request import Requests
 from utilslib.exceptions.server import RequestError
 
+from connections.dmcard import DMCardConnection
 from services.dmcard_contact import DMCardContactService
 from tests.fixtures.card_contact_fixture import (
-    DMCARD_ASSOCIATED_RESPONSE,
-    DMCARD_ASSOCIATED_RESPONSE_PARSED,
-    DMCARD_ASSOCIATED_RESPONSE_ERROR
+    DMCARD_CONTACT_RESPONSE,
+    DMCARD_CONTACT_RESPONSE_PARSED,
+    DMCARD_CONTACT_RESPONSE_ERROR
 )
+from tests.fixtures.card_service_fixture import CARD_LIST_CLIENT_L
 
 
 class TestDMCardContactService(unittest.TestCase):
@@ -20,16 +22,23 @@ class TestDMCardContactService(unittest.TestCase):
         self.mocker = mocker
 
     def test_card_contact_successfully(self):
-        self.mocker.patch.object(
+        contact_mock = self.mocker.patch.object(
             Requests,
             'get',
-            return_value=DMCARD_ASSOCIATED_RESPONSE
+            return_value=DMCARD_CONTACT_RESPONSE
         )
-        result = DMCardContactService.get_card_contact(tax_id='00000000191')
-        assert result == DMCARD_ASSOCIATED_RESPONSE_PARSED
+        card_list_mock = self.mocker.patch.object(
+            DMCardConnection,
+            'get_cards',
+            return_value=CARD_LIST_CLIENT_L
+        )
+        result = DMCardContactService.get_card_contact(card_id='2550567_4533765', tax_id='00000000191')
+        assert result == DMCARD_CONTACT_RESPONSE_PARSED
+        contact_mock.assert_called()
+        card_list_mock.assert_called()
 
     def test_card_contact_failure_request_error(self):
-        self.mocker.patch.object(
+        contact_mock = self.mocker.patch.object(
             Requests,
             'get',
             side_effect=RequestError(
@@ -37,14 +46,28 @@ class TestDMCardContactService(unittest.TestCase):
                 body=''
             )
         )
-        with self.assertRaises(RequestError):
-            DMCardContactService.get_card_contact(tax_id='00000000191')
-
-    def test_card_contact_failure_data_error(self):
-        self.mocker.patch.object(
-            Requests,
-            'get',
-            return_value=DMCARD_ASSOCIATED_RESPONSE_ERROR
+        card_list_mock = self.mocker.patch.object(
+            DMCardConnection,
+            'get_cards',
+            return_value=CARD_LIST_CLIENT_L
         )
         with self.assertRaises(RequestError):
-            DMCardContactService.get_card_contact(tax_id='00000000191')
+            DMCardContactService.get_card_contact(card_id='2550567_4533765', tax_id='00000000191')
+        contact_mock.assert_called()
+        card_list_mock.assert_called()
+
+    def test_card_contact_failure_data_error(self):
+        contact_mock = self.mocker.patch.object(
+            Requests,
+            'get',
+            return_value=DMCARD_CONTACT_RESPONSE_ERROR
+        )
+        card_list_mock = self.mocker.patch.object(
+            DMCardConnection,
+            'get_cards',
+            return_value=CARD_LIST_CLIENT_L
+        )
+        with self.assertRaises(RequestError):
+            DMCardContactService.get_card_contact(card_id='2550567_4533765', tax_id='00000000191')
+        contact_mock.assert_called()
+        card_list_mock.assert_called()

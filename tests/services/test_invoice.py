@@ -9,7 +9,7 @@ from tests.fixtures.card_service_fixture import INVOICE_CARDS
 from tests.fixtures.invoice_fixture import DMCARD_INVOICES_RESPONSE, DMCARD_INVOICES_RESPONSE_PARSED
 
 
-class TestInvoiceLegacyService(unittest.TestCase):
+class TestInvoiceService(unittest.TestCase):
     mocker = None
 
     @pytest.fixture(autouse=True)
@@ -17,7 +17,7 @@ class TestInvoiceLegacyService(unittest.TestCase):
         """ Injection of mock """
         self.mocker = mocker
 
-    def test_invoice_legacy_successfully(self):
+    def test_invoice_successfully(self):
         self.mocker.patch.object(DMCardConnection, 'get_invoices', return_value=DMCARD_INVOICES_RESPONSE)
         self.mocker.patch.object(DMCardConnection, 'get_cards', return_value=INVOICE_CARDS)
         result = InvoicesService().get_invoices(
@@ -26,7 +26,7 @@ class TestInvoiceLegacyService(unittest.TestCase):
         )
         assert result == DMCARD_INVOICES_RESPONSE_PARSED
 
-    def test_invoice_legacy_failure_request_error(self):
+    def test_invoice_failure_request_error(self):
         self.mocker.patch.object(
             Requests,
             'get',
@@ -41,7 +41,7 @@ class TestInvoiceLegacyService(unittest.TestCase):
                 tax_id='86847816007'
             )
 
-    def test_invoice_legacy_failure_data_error(self):
+    def test_invoice_failure_data_error(self):
         self.mocker.patch.object(
             DMCardConnection, 'get_cards', return_value=[{}], side_effect=RequestError(code=400, body=[])
         )

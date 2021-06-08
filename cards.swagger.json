@@ -243,7 +243,7 @@
         "x-throttling-tier": "Unlimited"
       }
     },
-    "/card_contact": {
+    "/card/{card_id}/contact": {
       "get": {
         "security": [
           {
@@ -259,6 +259,13 @@
             "in": "header",
             "required": true,
             "type": "string"
+          },
+          {
+            "in": "path",
+            "name": "card_id",
+            "type": "string",
+            "required": true,
+            "description": "Card ID"
           }
         ],
         "produces": [
@@ -757,6 +764,539 @@
         "x-throttling-tier": "Unlimited"
       }
     },
+    "/card/{card_id}/unblock_permanent": {
+      "post": {
+        "security": [
+          {
+            "Bearer": []
+          }
+        ],
+        "tags": [
+          "block and unblock card"
+        ],
+        "parameters": [
+          {
+            "name": "X-Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "path",
+            "name": "card_id",
+            "type": "string",
+            "required": true,
+            "description": "Card ID"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "properties": {
+                "token": {
+                  "example": "1234",
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            }
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "properties": {
+                "data": {
+                  "$ref": "#/definitions/card"
+                },
+                "message": {
+                  "example": []
+                },
+                "notice": {
+                  "example": []
+                },
+                "token": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing required field",
+            "schema": {
+              "properties": {
+                "data": {
+                  "type": "object"
+                },
+                "message": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "example": [
+                    {
+                      "code": "E019",
+                      "message": "Missing required field",
+                      "field": [
+                        "token"
+                      ]
+                    }
+                  ]
+                },
+                "notice": {
+                  "example": []
+                },
+                "token": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Card not found",
+            "schema": {
+              "properties": {
+                "data": {
+                  "type": "object"
+                },
+                "message": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "example": [
+                    {
+                      "code": "E235",
+                      "message": "Card not found"
+                    }
+                  ]
+                },
+                "notice": {
+                  "example": []
+                },
+                "token": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid value to key",
+            "schema": {
+              "properties": {
+                "data": {
+                  "type": "object"
+                },
+                "message": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "example": [
+                    {
+                      "code": "E153",
+                      "message": "Invalid value to key",
+                      "field": [
+                        "token"
+                      ]
+                    }
+                  ]
+                },
+                "notice": {
+                  "example": []
+                },
+                "token": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error on processing request",
+            "schema": {
+              "properties": {
+                "data": {
+                  "type": "object"
+                },
+                "message": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "example": [
+                    {
+                      "code": "C000",
+                      "message": "Unknown error"
+                    }
+                  ]
+                },
+                "notice": {
+                  "example": []
+                },
+                "token": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
+            "schema": {
+              "properties": {
+                "data": {
+                  "type": "object"
+                },
+                "message": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "example": [
+                    {
+                      "code": "C002",
+                      "message": "Service unavailable"
+                    }
+                  ]
+                },
+                "notice": {
+                  "example": []
+                },
+                "token": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "x-auth-type": "Application & Application User",
+        "x-throttling-tier": "Unlimited"
+      }
+    },
+    "/card/{card_id}/unblock_token": {
+      "post": {
+        "security": [
+          {
+            "Bearer": []
+          }
+        ],
+        "tags": [
+          "block and unblock card"
+        ],
+        "parameters": [
+          {
+            "name": "X-Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "path",
+            "name": "card_id",
+            "type": "string",
+            "required": true,
+            "description": "Card ID"
+          },
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "properties": {
+                "card_end": {
+                  "example": "1234",
+                  "type": "string"
+                },
+                "expiration_date": {
+                  "example": "17/03",
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            }
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "properties": {
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "cellphone": {
+                      "type": "string",
+                      "example": "***45900"
+                    }
+                  }
+                },
+                "message": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "example": [
+                    {
+                      "code": "I035",
+                      "message": "SMS token sent successfully to {cellphone}"
+                    }
+                  ]
+                },
+                "notice": {
+                  "example": []
+                },
+                "token": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing required field",
+            "schema": {
+              "properties": {
+                "data": {
+                  "type": "object"
+                },
+                "message": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "example": [
+                    {
+                      "code": "E019",
+                      "message": "Missing required field",
+                      "field": [
+                        "card_end"
+                      ]
+                    }
+                  ]
+                },
+                "notice": {
+                  "example": []
+                },
+                "token": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Card not found",
+            "schema": {
+              "properties": {
+                "data": {
+                  "type": "object"
+                },
+                "message": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "example": [
+                    {
+                      "code": "E235",
+                      "message": "Card not found"
+                    }
+                  ]
+                },
+                "notice": {
+                  "example": []
+                },
+                "token": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid value to key",
+            "schema": {
+              "properties": {
+                "data": {
+                  "type": "object"
+                },
+                "message": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "example": [
+                    {
+                      "code": "E153",
+                      "message": "Invalid value to key",
+                      "field": [
+                        "card_end"
+                      ]
+                    }
+                  ]
+                },
+                "notice": {
+                  "example": []
+                },
+                "token": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error on processing request",
+            "schema": {
+              "properties": {
+                "data": {
+                  "type": "object"
+                },
+                "message": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "example": [
+                    {
+                      "code": "C000",
+                      "message": "Unknown error"
+                    }
+                  ]
+                },
+                "notice": {
+                  "example": []
+                },
+                "token": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
+            "schema": {
+              "properties": {
+                "data": {
+                  "type": "object"
+                },
+                "message": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "example": [
+                    {
+                      "code": "C002",
+                      "message": "Service unavailable"
+                    }
+                  ]
+                },
+                "notice": {
+                  "example": []
+                },
+                "token": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "x-auth-type": "Application & Application User",
+        "x-throttling-tier": "Unlimited"
+      }
+    },
     "/card/{card_id}/cvc": {
       "get": {
         "security": [
@@ -812,6 +1352,167 @@
                       "message": "CVC successfully obtained"
                     }
                   ]
+                },
+                "notice": {
+                  "example": []
+                },
+                "token": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Card not found",
+            "schema": {
+              "properties": {
+                "data": {
+                  "type": "object"
+                },
+                "message": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "example": [
+                    {
+                      "code": "E235",
+                      "message": "Card not found"
+                    }
+                  ]
+                },
+                "notice": {
+                  "example": []
+                },
+                "token": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error on processing request",
+            "schema": {
+              "properties": {
+                "data": {
+                  "type": "object"
+                },
+                "message": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "example": [
+                    {
+                      "code": "C000",
+                      "message": "Unknown error"
+                    }
+                  ]
+                },
+                "notice": {
+                  "example": []
+                },
+                "token": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
+            "schema": {
+              "properties": {
+                "data": {
+                  "type": "object"
+                },
+                "message": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "example": [
+                    {
+                      "code": "C002",
+                      "message": "Service unavailable"
+                    }
+                  ]
+                },
+                "notice": {
+                  "example": []
+                },
+                "token": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "x-auth-type": "Application & Application User",
+        "x-throttling-tier": "Unlimited"
+      }
+    },
+    "/card/{card_id}/details": {
+      "get": {
+        "security": [
+          {
+            "Bearer": []
+          }
+        ],
+        "tags": [
+          "search customer cards"
+        ],
+        "parameters": [
+          {
+            "name": "X-Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "path",
+            "name": "card_id",
+            "type": "string",
+            "required": true,
+            "description": "Card ID"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "properties": {
+                "data": {
+                  "$ref": "#/definitions/details"
+                },
+                "message": {
+                  "example": []
                 },
                 "notice": {
                   "example": []
@@ -1279,6 +1980,148 @@
         "x-throttling-tier": "Unlimited"
       }
     },
+    "/card/{card_id}/ecoinvoice": {
+      "post": {
+        "security": [
+          {
+            "Bearer": []
+          }
+        ],
+        "tags": [
+          "Subscribe ecoinvoice"
+        ],
+        "parameters": [
+          {
+            "name": "X-Authorization",
+            "in": "header",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "path",
+            "name": "card_id",
+            "type": "string",
+            "required": true,
+            "description": "Card ID"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "properties": {
+                "data": {
+                  "type": "object"
+                },
+                "message": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "example": [
+                    {
+                      "code": "I034",
+                      "message": "Ecoinvoice acquired!"
+                    }
+                  ]
+                },
+                "notice": {
+                  "example": []
+                },
+                "token": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Error on processing request",
+            "schema": {
+              "properties": {
+                "data": {
+                  "type": "object"
+                },
+                "message": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "example": [
+                    {
+                      "code": "C000",
+                      "message": "Unknown error"
+                    }
+                  ]
+                },
+                "notice": {
+                  "example": []
+                },
+                "token": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
+            "schema": {
+              "properties": {
+                "data": {
+                  "type": "object"
+                },
+                "message": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "example": [
+                    {
+                      "code": "C002",
+                      "message": "Service unavailable"
+                    }
+                  ]
+                },
+                "notice": {
+                  "example": []
+                },
+                "token": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "x-auth-type": "Application & Application User",
+        "x-throttling-tier": "Unlimited"
+      }
+    },
     "/card/{card_id}/validate_password/verify": {
       "get": {
         "security": [
@@ -1504,15 +2347,8 @@
                 "current_password": {
                   "example": "576212",
                   "type": "string"
-                },
-                "card_end": {
-                  "example": "1234",
-                  "type": "string"
                 }
               },
-              "required": [
-                "invoice_expiration"
-              ],
               "type": "object"
             }
           }
@@ -1523,7 +2359,7 @@
             "schema": {
               "properties": {
                 "data": {
-                  "type": "object"
+                  "$ref": "#/definitions/card"
                 },
                 "message": {
                   "items": {
@@ -2439,6 +3275,32 @@
         }
       }
     },
+    "details": {
+      "type": "object",
+      "properties": {
+        "blocked_password": {
+          "description": "blocked password",
+          "type": "boolean",
+          "example": false
+        },
+        "ecoinvoice": {
+          "description": "eco invoice",
+          "type": "object",
+          "example": {
+            "digital_company": false,
+            "active": true
+          }
+        },
+        "contact": {
+          "description": "contact",
+          "type": "object",
+          "example": {
+            "phone": "2799*****97",
+            "email": "and************@gm***.com"
+          }
+        }
+      }
+    },
     "cards": {
       "type": "array",
       "items": {
@@ -2516,6 +3378,83 @@
             "type": "string",
             "example": "17/03"
           }
+        }
+      }
+    },
+    "card": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "description": "card id",
+          "type": "string"
+        },
+        "card": {
+          "description": "card number",
+          "type": "string"
+        },
+        "better_shop_day": {
+          "description": "best day to buy",
+          "type": "number",
+          "example": 3
+        },
+        "total_limit": {
+          "description": "card total limit",
+          "type": "number"
+        },
+        "used_limit": {
+          "description": "card limit already used",
+          "type": "number"
+        },
+        "company_id": {
+          "description": "company id that the belongs to",
+          "type": "number"
+        },
+        "company_name": {
+          "description": "company name that the belongs to",
+          "type": "string"
+        },
+        "status": {
+          "description": "status B means blocked and status L means that the card is not blocked",
+          "type": "string"
+        },
+        "password_created": {
+          "description": "card password created",
+          "type": "boolean"
+        },
+        "created_at": {
+          "description": "card creation date",
+          "type": "string"
+        },
+        "card_type": {
+          "description": "card type",
+          "type": "string"
+        },
+        "provisional_card_link": {
+          "description": "provisional card url",
+          "type": "string"
+        },
+        "is_provisional": {
+          "description": "is provisional card",
+          "type": "boolean"
+        },
+        "is_expired": {
+          "description": "is expired provisional card",
+          "type": "boolean"
+        },
+        "closing_invoice_date": {
+          "description": "closing invoice date",
+          "type": "string",
+          "example": "02/04"
+        },
+        "expiration_date": {
+          "description": "expiration date",
+          "type": "string",
+          "example": "17/03"
+        },
+        "invoice_expiration_date": {
+          "description": "invoice expiration date",
+          "type": "string",
+          "example": "17/03"
         }
       }
     }

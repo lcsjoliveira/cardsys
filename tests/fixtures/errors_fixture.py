@@ -20,7 +20,11 @@ from utils.system_messages import (
     COMUNICATION_ERROR,
     INVALID_CARD,
     CANCELED_CARD,
-    MUST_RENEW_PASSWORD_REGISTRATION
+    MUST_RENEW_PASSWORD_REGISTRATION,
+    UNBLOCK_PERMANENT_TOO_MANY_ATTEMPTS,
+    UNBLOCK_PERMANENT_ONE_ATTEMPT,
+    UNBLOCK_PERMANENT_TWO_ATTEMPTS,
+    UNBLOCK_TOKEN_TOO_MANY_ATTEMPTS
 )
 
 ENABLE_DAY = (datetime.now().date() + timedelta(days=40)).strftime('%d/%m/%Y')
@@ -46,6 +50,10 @@ ERRORS_RESULT = [
     (INVALID_CARD, {}),
     (CANCELED_CARD, {}),
     (MUST_RENEW_PASSWORD_REGISTRATION, {}),
+    (UNBLOCK_PERMANENT_TWO_ATTEMPTS, {}),
+    (UNBLOCK_PERMANENT_ONE_ATTEMPT, {}),
+    (UNBLOCK_PERMANENT_TOO_MANY_ATTEMPTS, {}),
+    (UNBLOCK_TOKEN_TOO_MANY_ATTEMPTS, {}),
     (COMUNICATION_ERROR, {})
 ]
 
@@ -142,6 +150,18 @@ MESSAGES = [
     {
         "Message": "Prezado cliente, é necessário dirigir-se a loja para realizar (re)cadastramento de sua senha. "
                    "Qualquer dúvida em contato com o SAC."
+    },
+    {
+        "message": "Dados inválidos, 2 tentativas restantes"
+    },
+    {
+        "message": "Dados inválidos, 1 tentativas restantes"
+    },
+    {
+        "message": "Cartão excedeu numero de tentativas."
+    },
+    {
+        "message": "Você excedeu o número de tentativas, favor entrar em contato com nosso SAC."
     },
     {
         'Not': 'mapping'

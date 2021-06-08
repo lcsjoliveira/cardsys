@@ -19,7 +19,11 @@ from utils.system_messages import (
     ESTABLISHMENT_DOES_NOT_ALLOW_LIMIT_INCREASE,
     INVALID_CARD,
     CANCELED_CARD,
-    MUST_RENEW_PASSWORD_REGISTRATION
+    MUST_RENEW_PASSWORD_REGISTRATION,
+    UNBLOCK_PERMANENT_TOO_MANY_ATTEMPTS,
+    UNBLOCK_PERMANENT_ONE_ATTEMPT,
+    UNBLOCK_PERMANENT_TWO_ATTEMPTS,
+    UNBLOCK_TOKEN_TOO_MANY_ATTEMPTS
 )
 
 LOGGER = logging.getLogger("sLogger")
@@ -269,5 +273,49 @@ class ErrorMessage:  # pylint: disable=R0904
             if re.match(regex, message.get("Message")):
                 LOGGER.debug("It is necessary to re-register your password")
                 return MUST_RENEW_PASSWORD_REGISTRATION, {}
+
+        return None, None
+
+    def unblock_permanent_invalid_too_many_attempts(self, message: dict) -> (dict, dict):
+        LOGGER.debug("Checking if the error is unblock permanent invalid too many attempts")
+        if message.get("message"):
+            regex = re.compile(
+                r"Cartão excedeu numero de tentativas.")
+            if re.match(regex, message.get("message")):
+                LOGGER.debug("Unblock permanent invalid due to too many attempts")
+                return UNBLOCK_PERMANENT_TOO_MANY_ATTEMPTS, {}
+
+        return None, None
+
+    def unblock_permanent_invalid_one_attempt_left(self, message: dict) -> (dict, dict):
+        LOGGER.debug("Checking if the error is unblock permanent invalid with one attempt left")
+        if message.get("message"):
+            regex = re.compile(
+                r"Dados inválidos, 1 tentativas restantes")
+            if re.match(regex, message.get("message")):
+                LOGGER.debug("Unblock permanent invalid, one attempt left")
+                return UNBLOCK_PERMANENT_ONE_ATTEMPT, {}
+
+        return None, None
+
+    def unblock_permanent_invalid_two_attempts_left(self, message: dict) -> (dict, dict):
+        LOGGER.debug("Checking if the error is unblock permanent invalid with two attempts left")
+        if message.get("message"):
+            regex = re.compile(
+                r"Dados inválidos, 2 tentativas restantes")
+            if re.match(regex, message.get("message")):
+                LOGGER.debug("Unblock permanent invalid, two attempts left")
+                return UNBLOCK_PERMANENT_TWO_ATTEMPTS, {}
+
+        return None, None
+
+    def unblock_token_invalid_too_many_attempts(self, message: dict) -> (dict, dict):
+        LOGGER.debug("Checking if the error is unblock token invalid too many attempts")
+        if message.get("message"):
+            regex = re.compile(
+                r"Você excedeu o número de tentativas, favor entrar em contato com nosso SAC.")
+            if re.match(regex, message.get("message")):
+                LOGGER.debug("Unblock token invalid due to too many attempts")
+                return UNBLOCK_TOKEN_TOO_MANY_ATTEMPTS, {}
 
         return None, None
