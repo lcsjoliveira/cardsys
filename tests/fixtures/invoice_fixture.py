@@ -167,7 +167,7 @@ DMCARD_INVOICES_RESPONSE_PARSED = [
         "digitable": "",
         "due_date": "01/09/2019",
         "closing_invoice_date": "",
-        "invoice_code": "",
+        "invoice_code": "-1",
         "pdf_url": None,
         "transactions": []
     },
@@ -180,7 +180,7 @@ DMCARD_INVOICES_RESPONSE_PARSED = [
         "digitable": "",
         "due_date": "01/10/2019",
         "closing_invoice_date": "",
-        "invoice_code": "",
+        "invoice_code": "-1",
         "pdf_url": None,
         "transactions": []
     },
@@ -193,7 +193,7 @@ DMCARD_INVOICES_RESPONSE_PARSED = [
         "digitable": "",
         "due_date": "01/11/2019",
         "closing_invoice_date": "",
-        "invoice_code": "",
+        "invoice_code": "-1",
         "pdf_url": None,
         "transactions": []
     },
@@ -206,7 +206,7 @@ DMCARD_INVOICES_RESPONSE_PARSED = [
         "digitable": "",
         "due_date": "01/12/2019",
         "closing_invoice_date": "",
-        "invoice_code": "",
+        "invoice_code": "-1",
         "pdf_url": None,
         "transactions": []
     },
@@ -219,7 +219,7 @@ DMCARD_INVOICES_RESPONSE_PARSED = [
         "digitable": "",
         "due_date": "01/01/2020",
         "closing_invoice_date": "",
-        "invoice_code": "",
+        "invoice_code": "-1",
         "pdf_url": None,
         "transactions": []
     },
@@ -232,7 +232,7 @@ DMCARD_INVOICES_RESPONSE_PARSED = [
         "digitable": "",
         "due_date": "01/02/2020",
         "closing_invoice_date": "",
-        "invoice_code": "",
+        "invoice_code": "-1",
         "pdf_url": None,
         "transactions": []
     },
@@ -245,7 +245,7 @@ DMCARD_INVOICES_RESPONSE_PARSED = [
         "digitable": "",
         "due_date": "01/03/2020",
         "closing_invoice_date": "",
-        "invoice_code": "",
+        "invoice_code": "-1",
         "pdf_url": None,
         "transactions": []
     },
@@ -258,7 +258,7 @@ DMCARD_INVOICES_RESPONSE_PARSED = [
         "digitable": "",
         "due_date": "01/04/2020",
         "closing_invoice_date": "",
-        "invoice_code": "",
+        "invoice_code": "-1",
         "pdf_url": None,
         "transactions": []
     },
@@ -271,7 +271,7 @@ DMCARD_INVOICES_RESPONSE_PARSED = [
         "digitable": "",
         "due_date": "01/05/2020",
         "closing_invoice_date": "",
-        "invoice_code": "",
+        "invoice_code": "-1",
         "pdf_url": None,
         "transactions": []
     },
@@ -284,7 +284,7 @@ DMCARD_INVOICES_RESPONSE_PARSED = [
         "digitable": "",
         "due_date": "01/06/2020",
         "closing_invoice_date": "",
-        "invoice_code": "",
+        "invoice_code": "-1",
         "pdf_url": None,
         "transactions": []
     },
@@ -297,7 +297,7 @@ DMCARD_INVOICES_RESPONSE_PARSED = [
         "digitable": "",
         "due_date": "01/07/2020",
         "closing_invoice_date": "",
-        "invoice_code": "",
+        "invoice_code": "-1",
         "pdf_url": None,
         "transactions": []
     },
@@ -310,7 +310,7 @@ DMCARD_INVOICES_RESPONSE_PARSED = [
         "digitable": "",
         "due_date": "01/08/2020",
         "closing_invoice_date": "",
-        "invoice_code": "",
+        "invoice_code": "-1",
         "pdf_url": None,
         "transactions": []
     },
@@ -625,7 +625,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
         "digitable": "",
         "due_date": "01/01/2020",
         "closing_invoice_date": "",
-        "invoice_code": "",
+        "invoice_code": "-1",
         "pdf_url": None,
         "transactions": []
     },
@@ -638,7 +638,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
         "digitable": "",
         "due_date": "01/02/2020",
         "closing_invoice_date": "",
-        "invoice_code": "",
+        "invoice_code": "-1",
         "pdf_url": None,
         "transactions": []
     },
@@ -651,7 +651,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
         "digitable": "",
         "due_date": "01/03/2020",
         "closing_invoice_date": "",
-        "invoice_code": "",
+        "invoice_code": "-1",
         "pdf_url": None,
         "transactions": []
     },
@@ -664,7 +664,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
         "digitable": "",
         "due_date": "01/04/2020",
         "closing_invoice_date": "",
-        "invoice_code": "",
+        "invoice_code": "-1",
         "pdf_url": None,
         "transactions": []
     },
@@ -677,7 +677,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
         "digitable": "",
         "due_date": "01/05/2020",
         "closing_invoice_date": "",
-        "invoice_code": "",
+        "invoice_code": "-1",
         "pdf_url": None,
         "transactions": []
     },
@@ -690,7 +690,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
         "digitable": "",
         "due_date": "01/06/2020",
         "closing_invoice_date": "",
-        "invoice_code": "",
+        "invoice_code": "-1",
         "pdf_url": None,
         "transactions": []
     },
@@ -703,7 +703,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
         "digitable": "",
         "due_date": "01/07/2020",
         "closing_invoice_date": "",
-        "invoice_code": "",
+        "invoice_code": "-1",
         "pdf_url": None,
         "transactions": []
     },
@@ -716,7 +716,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
         "digitable": "",
         "due_date": "01/08/2020",
         "closing_invoice_date": "",
-        "invoice_code": "",
+        "invoice_code": "-1",
         "pdf_url": None,
         "transactions": []
     },
@@ -729,7 +729,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
         "digitable": "",
         "due_date": "01/09/2020",
         "closing_invoice_date": "",
-        "invoice_code": "",
+        "invoice_code": "-1",
         "pdf_url": None,
         "transactions": []
     },
@@ -742,7 +742,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
         "digitable": "",
         "due_date": "01/10/2020",
         "closing_invoice_date": "",
-        "invoice_code": "",
+        "invoice_code": "-1",
         "pdf_url": None,
         "transactions": []
     },
@@ -755,7 +755,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
         "digitable": "",
         "due_date": "01/11/2020",
         "closing_invoice_date": "",
-        "invoice_code": "",
+        "invoice_code": "-1",
         "pdf_url": None,
         "transactions": []
     },
@@ -973,7 +973,7 @@ FAKE_INVOICE = {
     "digitable": "",
     "due_date": "01/05/2017",
     "closing_invoice_date": "",
-    "invoice_code": "",
+    "invoice_code": "-1",
     "pdf_url": None,
     "transactions": []
 }
