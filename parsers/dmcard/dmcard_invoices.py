@@ -31,7 +31,7 @@ class DMCardInvoicesParser:
             "digitable": "",
             "due_date": datetime.strptime(date, '%m/%Y').strftime('%d/%m/%Y'),
             "closing_invoice_date": "",
-            "invoice_code": "",
+            "invoice_code": "-1",
             "pdf_url": None,
             "transactions": []
         }
