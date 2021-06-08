@@ -3,6 +3,11 @@ All notable changes to CardSys project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+
+## Release [0.19.3] - 2021-06-08
+### Added
+- Ordered cards list [Ramiro Alvaro](https://github.com/ramiroalvaro)
+
 ## Release [0.19.2] - 2021-06-08
 ### Fixed
 - Fake invoice code set to -1 [Leonardo Said](https://github.com/leonardosaid)
