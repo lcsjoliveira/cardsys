@@ -68,7 +68,7 @@ class DMCardInvoicesParser:
                 else:
                     result.extend(invoice_found)
 
-        return result
+        return result[::-1]
 
     def __invoice_parser(self, invoice: dict) -> dict:
         return {

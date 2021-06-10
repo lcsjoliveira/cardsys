@@ -159,223 +159,246 @@ DMCARD_INVOICES_RESPONSE = [
 
 DMCARD_INVOICES_RESPONSE_PARSED = [
     {
-        "total": 0.0,
-        "paid": 0.0,
-        "minimum": 0.0,
-        "amount_due": 0.0,
-        "status": "closed",
-        "digitable": "",
-        "due_date": "01/09/2019",
-        "closing_invoice_date": "",
-        "invoice_code": "-1",
-        "pdf_url": None,
-        "transactions": []
-    },
-    {
-        "total": 0.0,
-        "paid": 0.0,
-        "minimum": 0.0,
-        "amount_due": 0.0,
-        "status": "closed",
-        "digitable": "",
-        "due_date": "01/10/2019",
-        "closing_invoice_date": "",
-        "invoice_code": "-1",
-        "pdf_url": None,
-        "transactions": []
-    },
-    {
-        "total": 0.0,
-        "paid": 0.0,
-        "minimum": 0.0,
-        "amount_due": 0.0,
-        "status": "closed",
-        "digitable": "",
-        "due_date": "01/11/2019",
-        "closing_invoice_date": "",
-        "invoice_code": "-1",
-        "pdf_url": None,
-        "transactions": []
-    },
-    {
-        "total": 0.0,
-        "paid": 0.0,
-        "minimum": 0.0,
-        "amount_due": 0.0,
-        "status": "closed",
-        "digitable": "",
-        "due_date": "01/12/2019",
-        "closing_invoice_date": "",
-        "invoice_code": "-1",
-        "pdf_url": None,
-        "transactions": []
-    },
-    {
-        "total": 0.0,
-        "paid": 0.0,
-        "minimum": 0.0,
-        "amount_due": 0.0,
-        "status": "closed",
-        "digitable": "",
-        "due_date": "01/01/2020",
-        "closing_invoice_date": "",
-        "invoice_code": "-1",
-        "pdf_url": None,
-        "transactions": []
-    },
-    {
-        "total": 0.0,
-        "paid": 0.0,
-        "minimum": 0.0,
-        "amount_due": 0.0,
-        "status": "closed",
-        "digitable": "",
-        "due_date": "01/02/2020",
-        "closing_invoice_date": "",
-        "invoice_code": "-1",
-        "pdf_url": None,
-        "transactions": []
-    },
-    {
-        "total": 0.0,
-        "paid": 0.0,
-        "minimum": 0.0,
-        "amount_due": 0.0,
-        "status": "closed",
-        "digitable": "",
-        "due_date": "01/03/2020",
-        "closing_invoice_date": "",
-        "invoice_code": "-1",
-        "pdf_url": None,
-        "transactions": []
-    },
-    {
-        "total": 0.0,
-        "paid": 0.0,
-        "minimum": 0.0,
-        "amount_due": 0.0,
-        "status": "closed",
-        "digitable": "",
-        "due_date": "01/04/2020",
-        "closing_invoice_date": "",
-        "invoice_code": "-1",
-        "pdf_url": None,
-        "transactions": []
-    },
-    {
-        "total": 0.0,
-        "paid": 0.0,
-        "minimum": 0.0,
-        "amount_due": 0.0,
-        "status": "closed",
-        "digitable": "",
-        "due_date": "01/05/2020",
-        "closing_invoice_date": "",
-        "invoice_code": "-1",
-        "pdf_url": None,
-        "transactions": []
-    },
-    {
-        "total": 0.0,
-        "paid": 0.0,
-        "minimum": 0.0,
-        "amount_due": 0.0,
-        "status": "closed",
-        "digitable": "",
-        "due_date": "01/06/2020",
-        "closing_invoice_date": "",
-        "invoice_code": "-1",
-        "pdf_url": None,
-        "transactions": []
-    },
-    {
-        "total": 0.0,
-        "paid": 0.0,
-        "minimum": 0.0,
-        "amount_due": 0.0,
-        "status": "closed",
-        "digitable": "",
-        "due_date": "01/07/2020",
-        "closing_invoice_date": "",
-        "invoice_code": "-1",
-        "pdf_url": None,
-        "transactions": []
-    },
-    {
-        "total": 0.0,
-        "paid": 0.0,
-        "minimum": 0.0,
-        "amount_due": 0.0,
-        "status": "closed",
-        "digitable": "",
-        "due_date": "01/08/2020",
-        "closing_invoice_date": "",
-        "invoice_code": "-1",
-        "pdf_url": None,
-        "transactions": []
-    },
-    {
-        "total": 82.55,
-        "paid": 82.55,
-        "minimum": 24.76,
-        "amount_due": 0.0,
-        "status": "paid",
-        "digitable": "23792373044001219246064000852406100000000000000",
-        "due_date": "16/09/2020",
-        "closing_invoice_date": "01/09/2020",
-        "invoice_code": "57670687",
-        "pdf_url": "https://www.dmcardweb.com.br/siscred/Faturas/FaturaEmPDF.ashx?p"
-                    "=MTQ7MTszNjQwNjU2OzU3NjcwNjg3OzgzMzIwO1M7MTM7TjswNS8wNC8yMDIxIDAwOjAwOjAw",
-        "transactions": [
+        'total': 82.55,
+        'paid': 82.55,
+        'minimum': 24.76,
+        'amount_due': 0.0,
+        'status': 'paid',
+        'digitable': '23792373044001219246064000852406100000000000000',
+        'due_date': '16/09/2020',
+        'closing_invoice_date': '01/09/2020',
+        'invoice_code': '57670687',
+        'pdf_url': 'https://www.dmcardweb.com.br/siscred/Faturas/FaturaEmPDF.ashx?p=MTQ7MTszNjQwNjU2OzU3NjcwNjg3OzgzMzIwO1M7MTM7TjswNS8wNC8yMDIxIDAwOjAwOjAw',
+        'transactions': [
             {
-                "type": "d",
-                "description": "FATURA ANTERIOR",
-                "value": 71.11,
-                "invoice_code": "57670687",
-                "date": "16/08/2020"
+                'type': 'd',
+                'description': 'FATURA ANTERIOR',
+                'value': 71.11,
+                'invoice_code': '57670687',
+                'date': '16/08/2020'
             },
             {
-                "type": "d",
-                "description": "COMPRA NO PARCELADO (1/2)",
-                "value": 70.48,
-                "invoice_code": "57670687",
-                "date": "20/08/2020"
+                'type': 'd',
+                'description': 'COMPRA NO PARCELADO (1/2)',
+                'value': 70.48,
+                'invoice_code': '57670687',
+                'date': '20/08/2020'
             },
             {
-                "type": "c",
-                "description": "PAGAMENTOS EFETUADOS",
-                "value": 71.11,
-                "invoice_code": "57670687",
-                "date": "20/08/2020"
+                'type': 'c',
+                'description': 'PAGAMENTOS EFETUADOS',
+                'value': 71.11,
+                'invoice_code': '57670687',
+                'date': '20/08/2020'
             },
             {
-                "type": "d",
-                "description": "ANUIDADE REDUZIDA (ECOFATURA)",
-                "value": 8.9,
-                "invoice_code": "57670687",
-                "date": "01/09/2020"
+                'type': 'd',
+                'description': 'ANUIDADE REDUZIDA (ECOFATURA)',
+                'value': 8.9,
+                'invoice_code': '57670687',
+                'date': '01/09/2020'
             },
             {
-                "type": "d",
-                "description": "ENCARGOS DE ROTATIVO",
-                "value": 1.66,
-                "invoice_code": "57670687",
-                "date": "01/09/2020"
+                'type': 'd',
+                'description': 'ENCARGOS DE ROTATIVO',
+                'value': 1.66,
+                'invoice_code': '57670687',
+                'date': '01/09/2020'
             },
             {
-                "type": "d",
-                "description": "JUROS DE MORA",
-                "value": 0.09,
-                "invoice_code": "57670687",
-                "date": "01/09/2020"
+                'type': 'd',
+                'description': 'JUROS DE MORA',
+                'value': 0.09,
+                'invoice_code': '57670687',
+                'date': '01/09/2020'
             },
             {
-                "type": "d",
-                "description": "MULTA DE MORA",
-                "value": 1.42,
-                "invoice_code": "57670687",
-                "date": "01/09/2020"
+                'type': 'd',
+                'description': 'MULTA DE MORA',
+                'value': 1.42,
+                'invoice_code': '57670687',
+                'date': '01/09/2020'
             }
+        ]
+    },
+    {
+        'total': 0.0,
+        'paid': 0.0,
+        'minimum': 0.0,
+        'amount_due': 0.0,
+        'status': 'closed',
+        'digitable': '',
+        'due_date': '01/08/2020',
+        'closing_invoice_date': '',
+        'invoice_code': '-1',
+        'pdf_url': None,
+        'transactions': [
+
+        ]
+    },
+    {
+        'total': 0.0,
+        'paid': 0.0,
+        'minimum': 0.0,
+        'amount_due': 0.0,
+        'status': 'closed',
+        'digitable': '',
+        'due_date': '01/07/2020',
+        'closing_invoice_date': '',
+        'invoice_code': '-1',
+        'pdf_url': None,
+        'transactions': [
+
+        ]
+    },
+    {
+        'total': 0.0,
+        'paid': 0.0,
+        'minimum': 0.0,
+        'amount_due': 0.0,
+        'status': 'closed',
+        'digitable': '',
+        'due_date': '01/06/2020',
+        'closing_invoice_date': '',
+        'invoice_code': '-1',
+        'pdf_url': None,
+        'transactions': [
+
+        ]
+    },
+    {
+        'total': 0.0,
+        'paid': 0.0,
+        'minimum': 0.0,
+        'amount_due': 0.0,
+        'status': 'closed',
+        'digitable': '',
+        'due_date': '01/05/2020',
+        'closing_invoice_date': '',
+        'invoice_code': '-1',
+        'pdf_url': None,
+        'transactions': [
+
+        ]
+    },
+    {
+        'total': 0.0,
+        'paid': 0.0,
+        'minimum': 0.0,
+        'amount_due': 0.0,
+        'status': 'closed',
+        'digitable': '',
+        'due_date': '01/04/2020',
+        'closing_invoice_date': '',
+        'invoice_code': '-1',
+        'pdf_url': None,
+        'transactions': [
+
+        ]
+    },
+    {
+        'total': 0.0,
+        'paid': 0.0,
+        'minimum': 0.0,
+        'amount_due': 0.0,
+        'status': 'closed',
+        'digitable': '',
+        'due_date': '01/03/2020',
+        'closing_invoice_date': '',
+        'invoice_code': '-1',
+        'pdf_url': None,
+        'transactions': [
+
+        ]
+    },
+    {
+        'total': 0.0,
+        'paid': 0.0,
+        'minimum': 0.0,
+        'amount_due': 0.0,
+        'status': 'closed',
+        'digitable': '',
+        'due_date': '01/02/2020',
+        'closing_invoice_date': '',
+        'invoice_code': '-1',
+        'pdf_url': None,
+        'transactions': [
+
+        ]
+    },
+    {
+        'total': 0.0,
+        'paid': 0.0,
+        'minimum': 0.0,
+        'amount_due': 0.0,
+        'status': 'closed',
+        'digitable': '',
+        'due_date': '01/01/2020',
+        'closing_invoice_date': '',
+        'invoice_code': '-1',
+        'pdf_url': None,
+        'transactions': [
+
+        ]
+    },
+    {
+        'total': 0.0,
+        'paid': 0.0,
+        'minimum': 0.0,
+        'amount_due': 0.0,
+        'status': 'closed',
+        'digitable': '',
+        'due_date': '01/12/2019',
+        'closing_invoice_date': '',
+        'invoice_code': '-1',
+        'pdf_url': None,
+        'transactions': [
+
+        ]
+    },
+    {
+        'total': 0.0,
+        'paid': 0.0,
+        'minimum': 0.0,
+        'amount_due': 0.0,
+        'status': 'closed',
+        'digitable': '',
+        'due_date': '01/11/2019',
+        'closing_invoice_date': '',
+        'invoice_code': '-1',
+        'pdf_url': None,
+        'transactions': [
+
+        ]
+    },
+    {
+        'total': 0.0,
+        'paid': 0.0,
+        'minimum': 0.0,
+        'amount_due': 0.0,
+        'status': 'closed',
+        'digitable': '',
+        'due_date': '01/10/2019',
+        'closing_invoice_date': '',
+        'invoice_code': '-1',
+        'pdf_url': None,
+        'transactions': [
+
+        ]
+    },
+    {
+        'total': 0.0,
+        'paid': 0.0,
+        'minimum': 0.0,
+        'amount_due': 0.0,
+        'status': 'closed',
+        'digitable': '',
+        'due_date': '01/09/2019',
+        'closing_invoice_date': '',
+        'invoice_code': '-1',
+        'pdf_url': None,
+        'transactions': [
+
         ]
     }
 ]
@@ -617,349 +640,371 @@ DMCARD_INVOICES_RESPONSE_REVOLVED = [
 
 EXPECTED_INVOICES_REVOLVED_RESULT = [
     {
-        "total": 0.0,
-        "paid": 0.0,
-        "minimum": 0.0,
-        "amount_due": 0.0,
-        "status": "closed",
-        "digitable": "",
-        "due_date": "01/01/2020",
-        "closing_invoice_date": "",
-        "invoice_code": "-1",
-        "pdf_url": None,
-        "transactions": []
-    },
-    {
-        "total": 0.0,
-        "paid": 0.0,
-        "minimum": 0.0,
-        "amount_due": 0.0,
-        "status": "closed",
-        "digitable": "",
-        "due_date": "01/02/2020",
-        "closing_invoice_date": "",
-        "invoice_code": "-1",
-        "pdf_url": None,
-        "transactions": []
-    },
-    {
-        "total": 0.0,
-        "paid": 0.0,
-        "minimum": 0.0,
-        "amount_due": 0.0,
-        "status": "closed",
-        "digitable": "",
-        "due_date": "01/03/2020",
-        "closing_invoice_date": "",
-        "invoice_code": "-1",
-        "pdf_url": None,
-        "transactions": []
-    },
-    {
-        "total": 0.0,
-        "paid": 0.0,
-        "minimum": 0.0,
-        "amount_due": 0.0,
-        "status": "closed",
-        "digitable": "",
-        "due_date": "01/04/2020",
-        "closing_invoice_date": "",
-        "invoice_code": "-1",
-        "pdf_url": None,
-        "transactions": []
-    },
-    {
-        "total": 0.0,
-        "paid": 0.0,
-        "minimum": 0.0,
-        "amount_due": 0.0,
-        "status": "closed",
-        "digitable": "",
-        "due_date": "01/05/2020",
-        "closing_invoice_date": "",
-        "invoice_code": "-1",
-        "pdf_url": None,
-        "transactions": []
-    },
-    {
-        "total": 0.0,
-        "paid": 0.0,
-        "minimum": 0.0,
-        "amount_due": 0.0,
-        "status": "closed",
-        "digitable": "",
-        "due_date": "01/06/2020",
-        "closing_invoice_date": "",
-        "invoice_code": "-1",
-        "pdf_url": None,
-        "transactions": []
-    },
-    {
-        "total": 0.0,
-        "paid": 0.0,
-        "minimum": 0.0,
-        "amount_due": 0.0,
-        "status": "closed",
-        "digitable": "",
-        "due_date": "01/07/2020",
-        "closing_invoice_date": "",
-        "invoice_code": "-1",
-        "pdf_url": None,
-        "transactions": []
-    },
-    {
-        "total": 0.0,
-        "paid": 0.0,
-        "minimum": 0.0,
-        "amount_due": 0.0,
-        "status": "closed",
-        "digitable": "",
-        "due_date": "01/08/2020",
-        "closing_invoice_date": "",
-        "invoice_code": "-1",
-        "pdf_url": None,
-        "transactions": []
-    },
-    {
-        "total": 0.0,
-        "paid": 0.0,
-        "minimum": 0.0,
-        "amount_due": 0.0,
-        "status": "closed",
-        "digitable": "",
-        "due_date": "01/09/2020",
-        "closing_invoice_date": "",
-        "invoice_code": "-1",
-        "pdf_url": None,
-        "transactions": []
-    },
-    {
-        "total": 0.0,
-        "paid": 0.0,
-        "minimum": 0.0,
-        "amount_due": 0.0,
-        "status": "closed",
-        "digitable": "",
-        "due_date": "01/10/2020",
-        "closing_invoice_date": "",
-        "invoice_code": "-1",
-        "pdf_url": None,
-        "transactions": []
-    },
-    {
-        "total": 0.0,
-        "paid": 0.0,
-        "minimum": 0.0,
-        "amount_due": 0.0,
-        "status": "closed",
-        "digitable": "",
-        "due_date": "01/11/2020",
-        "closing_invoice_date": "",
-        "invoice_code": "-1",
-        "pdf_url": None,
-        "transactions": []
-    },
-    {
-        "total": 693.52,
-        "paid": 0.0,
-        "minimum": 208.06,
-        "amount_due": 693.52,
-        "status": "revolved",
-        "digitable": "12345678902010000009884981501012200000000000000",
-        "due_date": "08/12/2020",
-        "closing_invoice_date": "23/11/2020",
-        "invoice_code": "12345678",
-        "pdf_url": "",
-        "transactions": [
+        'total': 1673.19,
+        'paid': 1673.19,
+        'minimum': 501.96,
+        'amount_due': 0.0,
+        'status': 'paid',
+        'digitable': '12345678902010000010604493001012100000000000000',
+        'due_date': '08/01/2021',
+        'closing_invoice_date': '24/12/2020',
+        'invoice_code': '12345678',
+        'pdf_url': '',
+        'transactions': [
             {
-                "type": "d",
-                "description": "FATURA ANTERIOR",
-                "value": 3459.97,
-                "invoice_code": "12345678",
-                "date": "08/11/2020"
+                'type': 'd',
+                'description': 'FATURA ANTERIOR',
+                'value': 693.52,
+                'invoice_code': '12345678',
+                'date': '08/12/2020'
             },
             {
-                "type": "d",
-                "description": "Amazon.com.br         ",
-                "value": 75.23,
-                "invoice_code": "12345678",
-                "date": "09/08/2020"
+                'type': 'd',
+                'description': 'Amazon.com.br         ',
+                'value': 75.23,
+                'invoice_code': '12345678',
+                'date': '09/08/2020'
             },
             {
-                "type": "d",
-                "description": "LJ 1722 PANAMBY       ",
-                "value": 100.79,
-                "invoice_code": "12345678",
-                "date": "30/10/2020"
+                'type': 'd',
+                'description': 'AmazonPrimeBR         ',
+                'value': 9.9,
+                'invoice_code': '12345678',
+                'date': '23/11/2020'
             },
             {
-                "type": "d",
-                "description": "Amazon.com.br Digital ",
-                "value": 16.9,
-                "invoice_code": "12345678",
-                "date": "31/10/2020"
+                'type': 'd',
+                'description': 'LJ 1722 PANAMBY       ',
+                'value': 59.94,
+                'invoice_code': '12345678',
+                'date': '27/11/2020'
             },
             {
-                "type": "d",
-                "description": "LJ 1722 PANAMBY       ",
-                "value": 141.65,
-                "invoice_code": "12345678",
-                "date": "03/11/2020"
+                'type': 'd',
+                'description': 'DOAÇÃO',
+                'value': 15.0,
+                'invoice_code': '12345678',
+                'date': '27/11/2020'
             },
             {
-                "type": "c",
-                "description": "PAGAMENTOS EFETUADOS",
-                "value": 3459.97,
-                "invoice_code": "12345678",
-                "date": "09/11/2020"
+                'type': 'd',
+                'description': 'Amazon.com.br Digital ',
+                'value': 16.9,
+                'invoice_code': '12345678',
+                'date': '30/11/2020'
             },
             {
-                "type": "d",
-                "description": "Amazon.com.br Digital ",
-                "value": 14.9,
-                "invoice_code": "12345678",
-                "date": "11/11/2020"
+                'type': 'd',
+                'description': 'LJ 1722 PANAMBY       ',
+                'value': 91.1,
+                'invoice_code': '12345678',
+                'date': '01/12/2020'
             },
             {
-                "type": "d",
-                "description": "LJ 1722 PANAMBY       ",
-                "value": 140.64,
-                "invoice_code": "12345678",
-                "date": "16/11/2020"
+                'type': 'd',
+                'description': 'CARNES PANAMBY LTDA   ',
+                'value': 116.7,
+                'invoice_code': '12345678',
+                'date': '03/12/2020'
             },
             {
-                "type": "d",
-                "description": "LJ 1722 PANAMBY       ",
-                "value": 203.41,
-                "invoice_code": "12345678",
-                "date": "20/11/2020"
+                'type': 'd',
+                'description': 'LJ 1722 PANAMBY       ',
+                'value': 229.12,
+                'invoice_code': '12345678',
+                'date': '04/12/2020'
+            },
+            {
+                'type': 'd',
+                'description': 'Amazon.com.br Digital ',
+                'value': 14.9,
+                'invoice_code': '12345678',
+                'date': '11/12/2020'
+            },
+            {
+                'type': 'd',
+                'description': 'Amazon-Marketplace    ',
+                'value': 55.2,
+                'invoice_code': '12345678',
+                'date': '13/12/2020'
+            },
+            {
+                'type': 'd',
+                'description': 'DROGASIL 2540         ',
+                'value': 133.8,
+                'invoice_code': '12345678',
+                'date': '17/12/2020'
+            },
+            {
+                'type': 'd',
+                'description': 'ENCARGOS DE ROTATIVO',
+                'value': 135.85,
+                'invoice_code': '12345678',
+                'date': '24/12/2020'
+            },
+            {
+                'type': 'd',
+                'description': 'JUROS DE MORA',
+                'value': 7.17,
+                'invoice_code': '12345678',
+                'date': '24/12/2020'
+            },
+            {
+                'type': 'd',
+                'description': 'MULTA DE MORA',
+                'value': 13.87,
+                'invoice_code': '12345678',
+                'date': '24/12/2020'
+            },
+            {
+                'type': 'd',
+                'description': 'TARIFA DE ACIONAMENTO',
+                'value': 4.99,
+                'invoice_code': '12345678',
+                'date': '24/12/2020'
             }
         ]
     },
     {
-        "total": 1673.19,
-        "paid": 1673.19,
-        "minimum": 501.96,
-        "amount_due": 0.0,
-        "status": "paid",
-        "digitable": "12345678902010000010604493001012100000000000000",
-        "due_date": "08/01/2021",
-        "closing_invoice_date": "24/12/2020",
-        "invoice_code": "12345678",
-        "pdf_url": "",
-        "transactions": [
+        'total': 693.52,
+        'paid': 0.0,
+        'minimum': 208.06,
+        'amount_due': 693.52,
+        'status': 'revolved',
+        'digitable': '12345678902010000009884981501012200000000000000',
+        'due_date': '08/12/2020',
+        'closing_invoice_date': '23/11/2020',
+        'invoice_code': '12345678',
+        'pdf_url': '',
+        'transactions': [
             {
-                "type": "d",
-                "description": "FATURA ANTERIOR",
-                "value": 693.52,
-                "invoice_code": "12345678",
-                "date": "08/12/2020"
+                'type': 'd',
+                'description': 'FATURA ANTERIOR',
+                'value': 3459.97,
+                'invoice_code': '12345678',
+                'date': '08/11/2020'
             },
             {
-                "type": "d",
-                "description": "Amazon.com.br         ",
-                "value": 75.23,
-                "invoice_code": "12345678",
-                "date": "09/08/2020"
+                'type': 'd',
+                'description': 'Amazon.com.br         ',
+                'value': 75.23,
+                'invoice_code': '12345678',
+                'date': '09/08/2020'
             },
             {
-                "type": "d",
-                "description": "AmazonPrimeBR         ",
-                "value": 9.9,
-                "invoice_code": "12345678",
-                "date": "23/11/2020"
+                'type': 'd',
+                'description': 'LJ 1722 PANAMBY       ',
+                'value': 100.79,
+                'invoice_code': '12345678',
+                'date': '30/10/2020'
             },
             {
-                "type": "d",
-                "description": "LJ 1722 PANAMBY       ",
-                "value": 59.94,
-                "invoice_code": "12345678",
-                "date": "27/11/2020"
+                'type': 'd',
+                'description': 'Amazon.com.br Digital ',
+                'value': 16.9,
+                'invoice_code': '12345678',
+                'date': '31/10/2020'
             },
             {
-                "type": "d",
-                "description": "DOAÇÃO",
-                "value": 15.0,
-                "invoice_code": "12345678",
-                "date": "27/11/2020"
+                'type': 'd',
+                'description': 'LJ 1722 PANAMBY       ',
+                'value': 141.65,
+                'invoice_code': '12345678',
+                'date': '03/11/2020'
             },
             {
-                "type": "d",
-                "description": "Amazon.com.br Digital ",
-                "value": 16.9,
-                "invoice_code": "12345678",
-                "date": "30/11/2020"
+                'type': 'c',
+                'description': 'PAGAMENTOS EFETUADOS',
+                'value': 3459.97,
+                'invoice_code': '12345678',
+                'date': '09/11/2020'
             },
             {
-                "type": "d",
-                "description": "LJ 1722 PANAMBY       ",
-                "value": 91.1,
-                "invoice_code": "12345678",
-                "date": "01/12/2020"
+                'type': 'd',
+                'description': 'Amazon.com.br Digital ',
+                'value': 14.9,
+                'invoice_code': '12345678',
+                'date': '11/11/2020'
             },
             {
-                "type": "d",
-                "description": "CARNES PANAMBY LTDA   ",
-                "value": 116.7,
-                "invoice_code": "12345678",
-                "date": "03/12/2020"
+                'type': 'd',
+                'description': 'LJ 1722 PANAMBY       ',
+                'value': 140.64,
+                'invoice_code': '12345678',
+                'date': '16/11/2020'
             },
             {
-                "type": "d",
-                "description": "LJ 1722 PANAMBY       ",
-                "value": 229.12,
-                "invoice_code": "12345678",
-                "date": "04/12/2020"
-            },
-            {
-                "type": "d",
-                "description": "Amazon.com.br Digital ",
-                "value": 14.9,
-                "invoice_code": "12345678",
-                "date": "11/12/2020"
-            },
-            {
-                "type": "d",
-                "description": "Amazon-Marketplace    ",
-                "value": 55.2,
-                "invoice_code": "12345678",
-                "date": "13/12/2020"
-            },
-            {
-                "type": "d",
-                "description": "DROGASIL 2540         ",
-                "value": 133.8,
-                "invoice_code": "12345678",
-                "date": "17/12/2020"
-            },
-            {
-                "type": "d",
-                "description": "ENCARGOS DE ROTATIVO",
-                "value": 135.85,
-                "invoice_code": "12345678",
-                "date": "24/12/2020"
-            },
-            {
-                "type": "d",
-                "description": "JUROS DE MORA",
-                "value": 7.17,
-                "invoice_code": "12345678",
-                "date": "24/12/2020"
-            },
-            {
-                "type": "d",
-                "description": "MULTA DE MORA",
-                "value": 13.87,
-                "invoice_code": "12345678",
-                "date": "24/12/2020"
-            },
-            {
-                "type": "d",
-                "description": "TARIFA DE ACIONAMENTO",
-                "value": 4.99,
-                "invoice_code": "12345678",
-                "date": "24/12/2020"
+                'type': 'd',
+                'description': 'LJ 1722 PANAMBY       ',
+                'value': 203.41,
+                'invoice_code': '12345678',
+                'date': '20/11/2020'
             }
+        ]
+    },
+    {
+        'total': 0.0,
+        'paid': 0.0,
+        'minimum': 0.0,
+        'amount_due': 0.0,
+        'status': 'closed',
+        'digitable': '',
+        'due_date': '01/11/2020',
+        'closing_invoice_date': '',
+        'invoice_code': '-1',
+        'pdf_url': None,
+        'transactions': [
+
+        ]
+    },
+    {
+        'total': 0.0,
+        'paid': 0.0,
+        'minimum': 0.0,
+        'amount_due': 0.0,
+        'status': 'closed',
+        'digitable': '',
+        'due_date': '01/10/2020',
+        'closing_invoice_date': '',
+        'invoice_code': '-1',
+        'pdf_url': None,
+        'transactions': [
+
+        ]
+    },
+    {
+        'total': 0.0,
+        'paid': 0.0,
+        'minimum': 0.0,
+        'amount_due': 0.0,
+        'status': 'closed',
+        'digitable': '',
+        'due_date': '01/09/2020',
+        'closing_invoice_date': '',
+        'invoice_code': '-1',
+        'pdf_url': None,
+        'transactions': [
+
+        ]
+    },
+    {
+        'total': 0.0,
+        'paid': 0.0,
+        'minimum': 0.0,
+        'amount_due': 0.0,
+        'status': 'closed',
+        'digitable': '',
+        'due_date': '01/08/2020',
+        'closing_invoice_date': '',
+        'invoice_code': '-1',
+        'pdf_url': None,
+        'transactions': [
+
+        ]
+    },
+    {
+        'total': 0.0,
+        'paid': 0.0,
+        'minimum': 0.0,
+        'amount_due': 0.0,
+        'status': 'closed',
+        'digitable': '',
+        'due_date': '01/07/2020',
+        'closing_invoice_date': '',
+        'invoice_code': '-1',
+        'pdf_url': None,
+        'transactions': [
+
+        ]
+    },
+    {
+        'total': 0.0,
+        'paid': 0.0,
+        'minimum': 0.0,
+        'amount_due': 0.0,
+        'status': 'closed',
+        'digitable': '',
+        'due_date': '01/06/2020',
+        'closing_invoice_date': '',
+        'invoice_code': '-1',
+        'pdf_url': None,
+        'transactions': [
+
+        ]
+    },
+    {
+        'total': 0.0,
+        'paid': 0.0,
+        'minimum': 0.0,
+        'amount_due': 0.0,
+        'status': 'closed',
+        'digitable': '',
+        'due_date': '01/05/2020',
+        'closing_invoice_date': '',
+        'invoice_code': '-1',
+        'pdf_url': None,
+        'transactions': [
+
+        ]
+    },
+    {
+        'total': 0.0,
+        'paid': 0.0,
+        'minimum': 0.0,
+        'amount_due': 0.0,
+        'status': 'closed',
+        'digitable': '',
+        'due_date': '01/04/2020',
+        'closing_invoice_date': '',
+        'invoice_code': '-1',
+        'pdf_url': None,
+        'transactions': [
+
+        ]
+    },
+    {
+        'total': 0.0,
+        'paid': 0.0,
+        'minimum': 0.0,
+        'amount_due': 0.0,
+        'status': 'closed',
+        'digitable': '',
+        'due_date': '01/03/2020',
+        'closing_invoice_date': '',
+        'invoice_code': '-1',
+        'pdf_url': None,
+        'transactions': [
+
+        ]
+    },
+    {
+        'total': 0.0,
+        'paid': 0.0,
+        'minimum': 0.0,
+        'amount_due': 0.0,
+        'status': 'closed',
+        'digitable': '',
+        'due_date': '01/02/2020',
+        'closing_invoice_date': '',
+        'invoice_code': '-1',
+        'pdf_url': None,
+        'transactions': [
+
+        ]
+    },
+    {
+        'total': 0.0,
+        'paid': 0.0,
+        'minimum': 0.0,
+        'amount_due': 0.0,
+        'status': 'closed',
+        'digitable': '',
+        'due_date': '01/01/2020',
+        'closing_invoice_date': '',
+        'invoice_code': '-1',
+        'pdf_url': None,
+        'transactions': [
+
         ]
     }
 ]
