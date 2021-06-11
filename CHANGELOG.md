@@ -7,9 +7,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Added
 - card number at transactions [Allan Santos](https://github.com/allsou)
 
-## Release [0.19.5] - 2021-06-10
+## Release [0.19.5] - 2021-06-11
 ### Fixed
-- Invoice parse reverse order [Leonardo Said](https://github.com/leonardosaid)
+- Fake invoice code set to empty string [Leonardo Said](https://github.com/leonardosaid)
 
 ## Release [0.19.4] - 2021-06-08
 ### Fixed
