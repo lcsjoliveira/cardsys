@@ -3197,7 +3197,7 @@
           "invoice_code": {
             "description": "code invoice",
             "type": "string",
-            "example": 61955557
+            "example": "61955557"
           },
           "pdf_url": {
             "description": "pdf url invoice",
