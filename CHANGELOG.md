@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ## Release [0.19.5] - 2021-06-11
 ### Fixed
 - Fake invoice code set to empty string [Leonardo Said](https://github.com/leonardosaid)
-- Fake invoice status set to empty string [Leonardo Said](https://github.com/leonardosaid)
+- Fake invoice status set to None [Leonardo Said](https://github.com/leonardosaid)
 
 ## Release [0.19.4] - 2021-06-08
 ### Fixed

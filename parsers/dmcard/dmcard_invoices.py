@@ -27,7 +27,7 @@ class DMCardInvoicesParser:
             "paid": 0.0,
             "minimum": 0.0,
             "amount_due": 0.0,
-            "status": "",
+            "status": None,
             "digitable": "",
             "due_date": datetime.strptime(date, '%m/%Y').strftime('%d/%m/%Y'),
             "closing_invoice_date": "",
