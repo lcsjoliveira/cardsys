@@ -31,7 +31,7 @@ class DMCardInvoicesParser:
             "digitable": "",
             "due_date": datetime.strptime(date, '%m/%Y').strftime('%d/%m/%Y'),
             "closing_invoice_date": "",
-            "invoice_code": "-1",
+            "invoice_code": "",
             "pdf_url": None,
             "transactions": []
         }
@@ -68,7 +68,7 @@ class DMCardInvoicesParser:
                 else:
                     result.extend(invoice_found)
 
-        return result[::-1]
+        return result
 
     def __invoice_parser(self, invoice: dict) -> dict:
         return {

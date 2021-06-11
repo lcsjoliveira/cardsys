@@ -115,7 +115,7 @@ class DMCardInvoiceParserTest(unittest.TestCase):  # pylint: disable=R0904
             date='09/2020',
             invoices_parsed=DMCARD_INVOICES_RESPONSE_PARSED
         )
-        assert data == [DMCARD_INVOICES_RESPONSE_PARSED[0]]
+        assert data == [DMCARD_INVOICES_RESPONSE_PARSED[-1]]
 
     def test_find_invoice_parsed_not_found(self):
         data = DMCardInvoicesParser().find_invoice_parsed(
