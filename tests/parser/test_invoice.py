@@ -9,7 +9,8 @@ from tests.fixtures.invoice_fixture import (
     DMCARD_INVOICES_RESPONSE_REVOLVED,
     EXPECTED_INVOICES_REVOLVED_RESULT,
     FAKE_INVOICE,
-    DMCARD_INVOICES_RESPONSE_PARSED
+    DMCARD_INVOICES_RESPONSE_PARSED,
+    CARD
 )
 
 
@@ -22,7 +23,7 @@ class DMCardInvoiceParserTest(unittest.TestCase):  # pylint: disable=R0904
 
     def test_transactions_parser(self):
         transactions = DMCardInvoicesParser().transactions_parser(
-            transactions=DMCARD_TRANSACTIONS
+            transactions=DMCARD_TRANSACTIONS, card_number=CARD.get('card')
         )
 
         assert transactions == DMCARD_TRANSACTIONS_PARSED
@@ -94,13 +95,14 @@ class DMCardInvoiceParserTest(unittest.TestCase):  # pylint: disable=R0904
 
     def test_invoices_parser_with_revolved_invoice(self):
         data = DMCardInvoicesParser().invoices_parser(
-            invoices=DMCARD_INVOICES_RESPONSE_REVOLVED
+            invoices=DMCARD_INVOICES_RESPONSE_REVOLVED, card=CARD
         )
+
         assert data == EXPECTED_INVOICES_REVOLVED_RESULT
 
     def test_invoices_parser_with_no_invoices(self):
         data = DMCardInvoicesParser().invoices_parser(
-            invoices=[]
+            invoices=[], card=CARD
         )
         assert data == []
 

@@ -36,7 +36,7 @@ class DMCardInvoicesParser:
             "transactions": []
         }
 
-    def invoices_parser(self, invoices: List[Dict]) -> List[Dict]:
+    def invoices_parser(self, invoices: List[Dict], card: dict) -> List[Dict]:
         LOGGER.debug('Parsing invoices from Proxy API response')
         invoices_parsed = []
         has_closed_invoice = False
@@ -48,7 +48,7 @@ class DMCardInvoicesParser:
             if invoice.get('fechado') == PROXY_API_STATUS_CLOSED:
                 has_closed_invoice = True
 
-            invoice_parsed = self.__invoice_parser(invoice)
+            invoice_parsed = self.__invoice_parser(invoice=invoice, card_number=card.get('card'))
             if invoice_parsed.get('status') == OVERDUE and has_closed_invoice:
                 invoice_parsed['status'] = REVOLVED
 
@@ -70,7 +70,7 @@ class DMCardInvoicesParser:
 
         return result[::-1]
 
-    def __invoice_parser(self, invoice: dict) -> dict:
+    def __invoice_parser(self, invoice: dict, card_number: str) -> dict:
         return {
             'total': float(invoice.get('totalPagar')),
             'paid': float(invoice.get('totalJaPago')),
@@ -90,14 +90,17 @@ class DMCardInvoicesParser:
             ),
             'invoice_code': str(invoice.get('cod_Fatura')),
             'pdf_url': invoice.get('linkPagamento'),
-            'transactions': self.transactions_parser(transactions=invoice.get('lancamentos'))
+            'transactions': self.transactions_parser(transactions=invoice.get('lancamentos'), card_number=card_number)
         }
 
-    def transactions_parser(self, transactions: List[Dict]) -> List[Dict]:
-        return [self.__transaction_parser(transaction) for transaction in transactions]
+    def transactions_parser(self, transactions: List[Dict], card_number: str) -> List[Dict]:
+        return [
+            self.__transaction_parser(transaction=transaction, card_number=card_number) for transaction in transactions
+        ]
 
-    def __transaction_parser(self, transaction: dict) -> dict:
+    def __transaction_parser(self, transaction: dict, card_number: str) -> dict:
         return {
+            'card': card_number,
             'type': transaction.get('tipoLancamento').lower(),
             'description': transaction.get('descricao'),
             'value': float(transaction.get('valor')),
