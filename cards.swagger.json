@@ -3210,7 +3210,7 @@
             "items": {
               "type": "object",
               "example": {
-                "card": "6669 **** **** 9666",
+                "card": "9666",
                 "type": "c",
                 "description": "FATURA ANTERIOR",
                 "value": 134.89,
