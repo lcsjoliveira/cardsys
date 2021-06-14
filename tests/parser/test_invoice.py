@@ -9,8 +9,7 @@ from tests.fixtures.invoice_fixture import (
     DMCARD_INVOICES_RESPONSE_REVOLVED,
     EXPECTED_INVOICES_REVOLVED_RESULT,
     FAKE_INVOICE,
-    DMCARD_INVOICES_RESPONSE_PARSED,
-    CARD
+    DMCARD_INVOICES_RESPONSE_PARSED
 )
 
 
@@ -22,9 +21,7 @@ class DMCardInvoiceParserTest(unittest.TestCase):  # pylint: disable=R0904
         self.mocker = mocker
 
     def test_transactions_parser(self):
-        transactions = DMCardInvoicesParser().transactions_parser(
-            transactions=DMCARD_TRANSACTIONS, card_number=CARD.get('card')
-        )
+        transactions = DMCardInvoicesParser().transactions_parser(transactions=DMCARD_TRANSACTIONS)
 
         assert transactions == DMCARD_TRANSACTIONS_PARSED
 
@@ -94,16 +91,12 @@ class DMCardInvoiceParserTest(unittest.TestCase):  # pylint: disable=R0904
         assert result == '03/03/2021'
 
     def test_invoices_parser_with_revolved_invoice(self):
-        data = DMCardInvoicesParser().invoices_parser(
-            invoices=DMCARD_INVOICES_RESPONSE_REVOLVED, card=CARD
-        )
+        data = DMCardInvoicesParser().invoices_parser(invoices=DMCARD_INVOICES_RESPONSE_REVOLVED)
 
         assert data == EXPECTED_INVOICES_REVOLVED_RESULT
 
     def test_invoices_parser_with_no_invoices(self):
-        data = DMCardInvoicesParser().invoices_parser(
-            invoices=[], card=CARD
-        )
+        data = DMCardInvoicesParser().invoices_parser(invoices=[])
         assert data == []
 
     def test_get_fake_invoice(self):
