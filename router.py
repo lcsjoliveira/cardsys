@@ -24,32 +24,32 @@ class Router:
                 methods=['GET']
             ),
             Route(
-                f'{BASE_PATH}/card/' + '{card_id}' + '/invoices',
+                f'{BASE_PATH}/card/{{card_id}}/invoices',
                 CardAction().get_card_invoices,
                 methods=['GET']
             ),
             Route(
-                f'{BASE_PATH}/card/' + '{card_id}' + '/block',
+                f'{BASE_PATH}/card/{{card_id}}/block',
                 BlockUnblockCardAction().block_card,
                 methods=['POST']
             ),
             Route(
-                f'{BASE_PATH}/card/' + '{card_id}' + '/unblock',
+                f'{BASE_PATH}/card/{{card_id}}/unblock',
                 BlockUnblockCardAction().unblock_card,
                 methods=['POST']
             ),
             Route(
-                f'{BASE_PATH}/card/' + '{card_id}' + '/cvc',
+                f'{BASE_PATH}/card/{{card_id}}/cvc',
                 CardAction().get_cvc,
                 methods=['GET']
             ),
             Route(
-                f'{BASE_PATH}/card/' + '{card_id}' + '/invoice_expiration',
+                f'{BASE_PATH}/card/{{card_id}}/invoice_expiration',
                 CardAction().get_invoice_expirations,
                 methods=['GET']
             ),
             Route(
-                f"{BASE_PATH}/cards/{{card_id}}/change_password",
+                f"{BASE_PATH}/card/{{card_id}}/change_password",
                 CardAction().change_card_password,
                 methods=['POST']
             ),
@@ -64,7 +64,7 @@ class Router:
                 methods=['POST']
             ),
             Route(
-                f'{BASE_PATH}/card_contact',
+                f'{BASE_PATH}/card/{{card_id}}/contact',
                 CardAction().get_card_contact,
                 methods=['GET']
             ),
@@ -74,8 +74,33 @@ class Router:
                 methods=['POST']
             ),
             Route(
+                f'{BASE_PATH}/card/{{card_id}}/validate_password',
+                CardAction().validate_password,
+                methods=['POST']
+            ),
+            Route(
                 f'{BASE_PATH}/card/{{card_id}}/validate_password/verify',
                 CardAction().verify_password,
                 methods=['GET']
+            ),
+            Route(
+                f'{BASE_PATH}/card/{{card_id}}/unblock_permanent',
+                CardAction().unblock_permanent,
+                methods=['POST']
+            ),
+            Route(
+                f'{BASE_PATH}/card/{{card_id}}/unblock_token',
+                CardAction().unblock_token,
+                methods=['POST']
+            ),
+            Route(
+                f'{BASE_PATH}/card/{{card_id}}/details',
+                CardAction().get_details,
+                methods=['GET']
+            ),
+            Route(
+                f'{BASE_PATH}/card/{{card_id}}/ecoinvoice',
+                CardAction().subscribe_ecoinvoice,
+                methods=['POST']
             )
         ]

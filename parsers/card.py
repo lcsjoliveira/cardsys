@@ -1,6 +1,8 @@
 import logging
 import re
 from datetime import datetime
+from operator import itemgetter
+from typing import List, Dict
 
 from exceptions.card import InvalidCardStatusException
 from utils.system_messages import (
@@ -29,7 +31,7 @@ LOGGER = logging.getLogger('sLogger')
 
 class CardParser:
 
-    def cards_list(self, card_list: list) -> list:
+    def cards_list(self, card_list: List[Dict]) -> List[Dict]:
         cards_parsed = []
 
         for card in card_list:
@@ -42,13 +44,35 @@ class CardParser:
             except InvalidCardStatusException:
                 LOGGER.debug("Card discarded")
 
+        if len(cards_parsed) > 1:
+            return self.__ordered_cards(cards_parsed)
+
         return cards_parsed
 
-    def change_password_card(self, payload: dict) -> dict:
+    def __ordered_cards(self, cards_parsed: List[Dict]) -> List[Dict]:
+        status_active_used_limit = sorted(
+            [c for c in cards_parsed if c.get('status') == ACTIVE and c.get('used_limit') != 0],
+            key=lambda k: (k['card_type'], -k['used_limit'])
+        )
+        status_active_not_used_limit = sorted(
+            [c for c in cards_parsed if c.get('status') == ACTIVE and c.get('used_limit') == 0],
+            key=itemgetter('card_type')
+        )
+        status_blocked = sorted(
+            [c for c in cards_parsed if c.get('status') == BLOCKED],
+            key=itemgetter('card_type')
+        )
+        not_active = sorted(
+            [c for c in cards_parsed if c.get('status') not in {ACTIVE, BLOCKED}],
+            key=itemgetter('used_limit'), reverse=True
+        )
+        return status_active_used_limit + status_active_not_used_limit + status_blocked + not_active
+
+    def change_password_card(self, payload: dict, card_end: str) -> dict:
         return {
             'newPassword': payload.get('new_password'),
             'password': payload.get('current_password'),
-            'cardEnd': payload.get('card_end')
+            'cardEnd': card_end
         }
 
     def card_id_to_response(self, card_id: str) -> str:
@@ -59,11 +83,14 @@ class CardParser:
         Raises:
             InvalidCardStatusException - raise if status is not valid
         """
+        LOGGER.debug('Response to from card dmcard')
+
         status = self.__get_status(card)
 
         return {
             "id": self.card_id_to_response(card.get("id")),
             "card": card.get("card"),
+            "password_created": card.get("password_created"),
             "created_at": card.get("created_at"),
             "better_shop_day": card.get("better_shop_day"),
             "total_limit": card.get("total_limit"),
@@ -159,3 +186,13 @@ class CardParser:
         message = response.get('ResultDescription')
         value = re.findall(r'\d+', message)
         return {'value': float('.'.join(value))}
+
+    def get_details(self, response: dict, contact: dict) -> dict:
+        return {
+            'ecoinvoice': {
+                'digital_company': response.get('always_bill_by_email'),
+                'active': response.get('bill_by_email_active')
+            },
+            'blocked_password': response.get('blocked_password'),
+            'contact': contact
+        }

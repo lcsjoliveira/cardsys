@@ -61,3 +61,48 @@ class CacheConnection:
             LOGGER.debug(traceback.format_exc())
             LOGGER.critical("Error connecting on redis database")
             raise RedisConnectionError from error
+
+    def save_unblock_permanent(self, card_id: str, unblock_permanent: dict, expires_in=600) -> None:
+        """
+        Exceptions:
+            - utilslib.exceptions.database.RedisConnectionError: Raises when unable to connect on redis
+        """
+        LOGGER.debug('Saving unblock permanent info on redis')
+        try:
+            self.redis.set_item(
+                key=f'unblock_permanent:{card_id}',
+                value=json.dumps(unblock_permanent),
+                time_to_expire=expires_in
+            )
+        except Exception as error:
+            LOGGER.debug(traceback.format_exc())
+            LOGGER.critical("Error connecting on redis database")
+            raise RedisConnectionError from error
+
+    def get_unblock_permanent(self, card_id: str) -> dict:
+        """
+        Exceptions:
+            - utilslib.exceptions.database.RedisConnectionError: Raises when unable to connect on redis
+        """
+        LOGGER.debug('Getting unblock permanent info on redis')
+        try:
+            unblock_values = self.redis.get_item(f'unblock_permanent:{card_id}')
+            if unblock_values:
+                return json.loads(unblock_values)
+        except Exception as error:
+            LOGGER.debug(traceback.format_exc())
+            LOGGER.critical("Error connecting on redis database")
+            raise RedisConnectionError from error
+
+    def delete_unblock_permanent(self, card_id: str):
+        """
+        Exceptions:
+            - utilslib.exceptions.database.RedisConnectionError: Raises when unable to connect on redis
+        """
+        LOGGER.debug('Delete unblock permanent info on redis')
+        try:
+            return self.redis.delete_item(f'unblock_permanent:{card_id}')
+        except Exception as error:
+            LOGGER.debug(traceback.format_exc())
+            LOGGER.critical("Error connecting on redis database")
+            raise RedisConnectionError from error

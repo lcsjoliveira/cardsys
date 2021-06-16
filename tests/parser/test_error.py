@@ -13,12 +13,21 @@ from utils.system_messages import (
     PASSWORD_BLOCKED_TOO_MANY_ATTEMPTS,
     INVALID_PASSWORD_TWO_ATTEMPTS,
     INVALID_PASSWORD_ONE_ATTEMPT,
+    INVALID_PASSWORD_THREE_ATTEMPT,
     INVALID_CURRENT_PASSWORD_TWO_ATTEMPTS,
     INVALID_CURRENT_PASSWORD_ONE_ATTEMPT,
+    INVALID_CURRENT_PASSWORD_THREE_ATTEMPT,
     PASSWORD_CANNOT_BE_BIRTH_DATE,
     PASSWORD_CANNOT_BE_THE_SAME,
     NEW_PASSWORD_IS_INVALID,
-    ESTABLISHMENT_DOES_NOT_ALLOW_LIMIT_INCREASE
+    ESTABLISHMENT_DOES_NOT_ALLOW_LIMIT_INCREASE,
+    INVALID_CARD,
+    CANCELED_CARD,
+    MUST_RENEW_PASSWORD_REGISTRATION,
+    UNBLOCK_PERMANENT_TOO_MANY_ATTEMPTS,
+    UNBLOCK_PERMANENT_ONE_ATTEMPT,
+    UNBLOCK_PERMANENT_TWO_ATTEMPTS,
+    UNBLOCK_TOKEN_TOO_MANY_ATTEMPTS
 )
 
 
@@ -113,17 +122,25 @@ class CardErrorMessageTest(unittest.TestCase):  # pylint: disable=R0904
     def test_change_password_invalid_password_too_many_attempts(self):
         message = {
             'Message': 'Senha bloqueada por excesso de tentativas de acesso erradas! Entre em contato com o '
-            'SAC.'
+                       'SAC.'
         }
         msg, data = ErrorMessage().change_password_invalid_password_too_many_attempts(message=message)
         assert msg == PASSWORD_BLOCKED_TOO_MANY_ATTEMPTS
         assert data == {}
 
+    def test_change_password_invalid_password_three_attempts_left(self):
+        message = {
+            'Message': 'Contra-senha inválida! 3 tentativas restantes.'
+        }
+        msg, data = ErrorMessage().change_password_invalid_password_attempts_left(message=message)
+        self.assertEqual(msg, INVALID_PASSWORD_THREE_ATTEMPT)
+        self.assertEqual(data, {})
+
     def test_change_password_invalid_password_two_attempts_left(self):
         message = {
             'Message': 'Contra-senha inválida! 2 tentativas restantes.'
         }
-        msg, data = ErrorMessage().change_password_invalid_password_two_attempts_left(message=message)
+        msg, data = ErrorMessage().change_password_invalid_password_attempts_left(message=message)
         assert msg == INVALID_PASSWORD_TWO_ATTEMPTS
         assert data == {}
 
@@ -131,15 +148,23 @@ class CardErrorMessageTest(unittest.TestCase):  # pylint: disable=R0904
         message = {
             'Message': 'Contra-senha inválida!<br/>1 tentativa restante, a senha será bloqueada caso falhe!'
         }
-        msg, data = ErrorMessage().change_password_invalid_password_one_attempt_left(message=message)
+        msg, data = ErrorMessage().change_password_invalid_password_attempts_left(message=message)
         assert msg == INVALID_PASSWORD_ONE_ATTEMPT
         assert data == {}
+
+    def test_change_password_invalid_current_password_three_attempts_left(self):
+        message = {
+            'Message': 'Senha atual inválida!<br/>3 tentativas restantes.'
+        }
+        msg, data = ErrorMessage().change_password_invalid_current_password_attempts_left(message=message)
+        self.assertEqual(msg, INVALID_CURRENT_PASSWORD_THREE_ATTEMPT)
+        self.assertEqual(data, {})
 
     def test_change_password_invalid_current_password_two_attempts_left(self):
         message = {
             'Message': 'Senha atual inválida!<br/>2 tentativas restantes.'
         }
-        msg, data = ErrorMessage().change_password_invalid_current_password_two_attempts_left(message=message)
+        msg, data = ErrorMessage().change_password_invalid_current_password_attempts_left(message=message)
         assert msg == INVALID_CURRENT_PASSWORD_TWO_ATTEMPTS
         assert data == {}
 
@@ -147,7 +172,7 @@ class CardErrorMessageTest(unittest.TestCase):  # pylint: disable=R0904
         message = {
             'Message': 'Senha atual inválida! 1 tentativa restante, a senha será bloqueada caso falhe!'
         }
-        msg, data = ErrorMessage().change_password_invalid_current_password_one_attempt_left(message=message)
+        msg, data = ErrorMessage().change_password_invalid_current_password_attempts_left(message=message)
         assert msg == INVALID_CURRENT_PASSWORD_ONE_ATTEMPT
         assert data == {}
 
@@ -189,6 +214,63 @@ class CardErrorMessageTest(unittest.TestCase):  # pylint: disable=R0904
         assert data == {
             "name": "MERCADINHO PIRATININGA"
         }
+
+    def test_validate_password_invalid_card(self):
+        message = {
+            'Message': 'Cartão inválido! Entre em contato com o SAC.'
+        }
+        msg, data = ErrorMessage().validate_password_invalid_card(message=message)
+        assert msg == INVALID_CARD
+        assert data == {}
+
+    def test_validate_password_card_canceled(self):
+        message = {
+            'Message': 'Cartão cancelado! Entre em contato com o SAC.'
+        }
+        msg, data = ErrorMessage().validate_password_card_canceled(message=message)
+        assert msg == CANCELED_CARD
+        assert data == {}
+
+    def test_validate_password_renew_registration(self):
+        message = {
+            'Message': 'Prezado cliente, é necessário dirigir-se a loja para realizar (re)cadastramento de sua senha. '
+                       'Qualquer dúvida em contato com o SAC.'
+        }
+        msg, data = ErrorMessage().validate_password_renew_registration(message=message)
+        assert msg == MUST_RENEW_PASSWORD_REGISTRATION
+        assert data == {}
+
+    def test_unblock_permanent_invalid_too_many_attempts(self):
+        message = {
+            'message': 'Cartão excedeu numero de tentativas.'
+        }
+        msg, data = ErrorMessage().unblock_permanent_invalid_too_many_attempts(message=message)
+        assert msg == UNBLOCK_PERMANENT_TOO_MANY_ATTEMPTS
+        assert data == {}
+
+    def test_unblock_permanent_invalid_one_attempt_left(self):
+        message = {
+            'message': 'Dados inválidos, 1 tentativas restantes'
+        }
+        msg, data = ErrorMessage().unblock_permanent_invalid_one_attempt_left(message=message)
+        assert msg == UNBLOCK_PERMANENT_ONE_ATTEMPT
+        assert data == {}
+
+    def test_unblock_permanent_invalid_two_attempts_left(self):
+        message = {
+            'message': 'Dados inválidos, 2 tentativas restantes'
+        }
+        msg, data = ErrorMessage().unblock_permanent_invalid_two_attempts_left(message=message)
+        assert msg == UNBLOCK_PERMANENT_TWO_ATTEMPTS
+        assert data == {}
+
+    def test_unblock_token_invalid_too_many_attempts(self):
+        message = {
+            'message': 'Você excedeu o número de tentativas, favor entrar em contato com nosso SAC.'
+        }
+        msg, data = ErrorMessage().unblock_token_invalid_too_many_attempts(message=message)
+        assert msg == UNBLOCK_TOKEN_TOO_MANY_ATTEMPTS
+        assert data == {}
 
     def test_all_error_messages(self):
         result = [DMCardParser.error_message(message=message) for message in MESSAGES]

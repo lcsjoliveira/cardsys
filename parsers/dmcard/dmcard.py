@@ -1,6 +1,8 @@
 import logging
 from typing import List
 
+import re
+
 from parsers.dmcard.error import ErrorMessage
 from utils.system_messages import COMUNICATION_ERROR
 
@@ -66,3 +68,36 @@ class DMCardParser:
         return {
             "invoice_expiration": invoice_expiration
         }
+
+    def validate_password_payload(self, password: str, card_end: str) -> dict:
+        return {
+            'Password': password,
+            'CardEnd': card_end
+        }
+
+    def unblock_permanent_payload(self, payload: dict, unblock_values: dict) -> dict:
+        return {
+            'numerocartao': unblock_values.get('card_number'),
+            'validade': unblock_values.get('expiration_date'),
+            'token': payload.get('token')
+        }
+
+    def unblock_token_payload(self, payload: dict) -> dict:
+        return {
+            'ultimosDigitos': payload.get('card_end'),
+            'validade': payload.get('expiration_date').replace('/', '')
+        }
+
+    def unblock_permanent_cache_payload(self, payload: dict, response: dict) -> dict:
+        return {
+            'card_number': response.get('NumeroCartao'),
+            'expiration_date': payload.get('expiration_date').replace('/', '')
+        }
+
+    def extract_cellphone(self, response: dict) -> dict:
+        try:
+            message = response.get('Mensagem')
+            value_match = re.search(r'\*+[0-9]+', message)
+            return {'cellphone': value_match.group(0)}
+        except (AttributeError, TypeError):
+            return {'cellphone': ''}
