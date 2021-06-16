@@ -3,6 +3,10 @@ All notable changes to CardSys project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Release [0.20.0] - 2021-06-11
+### Added
+- card number at transactions [Allan Santos](https://github.com/allsou)
+
 ## Release [0.19.5] - 2021-06-11
 ### Fixed
 - Fake invoice code set to empty string [Leonardo Said](https://github.com/leonardosaid)
