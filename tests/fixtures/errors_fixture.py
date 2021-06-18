@@ -152,16 +152,16 @@ MESSAGES = [
                    "Qualquer dúvida em contato com o SAC."
     },
     {
-        "message": "Dados inválidos, 2 tentativas restantes"
+        "Message": "Dados inválidos, 2 tentativas restantes"
     },
     {
-        "message": "Dados inválidos, 1 tentativas restantes"
+        "Message": "Dados inválidos, 1 tentativa restante"
     },
     {
-        "message": "Cartão excedeu numero de tentativas."
+        "Message": "Cartão excedeu numero de tentativas."
     },
     {
-        "message": "Você excedeu o número de tentativas, favor entrar em contato com nosso SAC."
+        "Message": "Você excedeu o número de tentativas, favor entrar em contato com nosso SAC."
     },
     {
         'Not': 'mapping'

@@ -242,7 +242,7 @@ class CardErrorMessageTest(unittest.TestCase):  # pylint: disable=R0904
 
     def test_unblock_permanent_invalid_too_many_attempts(self):
         message = {
-            'message': 'Cartão excedeu numero de tentativas.'
+            'Message': 'Cartão excedeu numero de tentativas.'
         }
         msg, data = ErrorMessage().unblock_permanent_invalid_too_many_attempts(message=message)
         assert msg == UNBLOCK_PERMANENT_TOO_MANY_ATTEMPTS
@@ -250,7 +250,7 @@ class CardErrorMessageTest(unittest.TestCase):  # pylint: disable=R0904
 
     def test_unblock_permanent_invalid_one_attempt_left(self):
         message = {
-            'message': 'Dados inválidos, 1 tentativas restantes'
+            'Message': 'Dados inválidos, 1 tentativa restante'
         }
         msg, data = ErrorMessage().unblock_permanent_invalid_one_attempt_left(message=message)
         assert msg == UNBLOCK_PERMANENT_ONE_ATTEMPT
@@ -258,7 +258,7 @@ class CardErrorMessageTest(unittest.TestCase):  # pylint: disable=R0904
 
     def test_unblock_permanent_invalid_two_attempts_left(self):
         message = {
-            'message': 'Dados inválidos, 2 tentativas restantes'
+            'Message': 'Dados inválidos, 2 tentativas restantes'
         }
         msg, data = ErrorMessage().unblock_permanent_invalid_two_attempts_left(message=message)
         assert msg == UNBLOCK_PERMANENT_TWO_ATTEMPTS
@@ -266,7 +266,7 @@ class CardErrorMessageTest(unittest.TestCase):  # pylint: disable=R0904
 
     def test_unblock_token_invalid_too_many_attempts(self):
         message = {
-            'message': 'Você excedeu o número de tentativas, favor entrar em contato com nosso SAC.'
+            'Message': 'Você excedeu o número de tentativas, favor entrar em contato com nosso SAC.'
         }
         msg, data = ErrorMessage().unblock_token_invalid_too_many_attempts(message=message)
         assert msg == UNBLOCK_TOKEN_TOO_MANY_ATTEMPTS
