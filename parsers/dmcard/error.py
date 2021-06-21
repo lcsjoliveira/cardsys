@@ -316,3 +316,13 @@ class ErrorMessage:  # pylint: disable=R0904
                 return UNBLOCK_TOKEN_TOO_MANY_ATTEMPTS, {}
 
         return None, None
+
+    def unlock_not_performed(self, message: dict) -> (dict, dict):
+        LOGGER.debug("Necessary to contact the SAC to unlock the card")
+        if message.get("Message"):
+            regex = re.compile(r"Para realizar desbloqueio deste cartão é necessário que o cliente entre em contato com o nosso serviço de atendimento ao cliente (SAC).")
+            if re.match(regex, message.get("Message")):
+                LOGGER.debug("Unblocking not performed, it is necessary to contact the SAC")
+                return UNBLOCK_PERMANENT_TOO_MANY_ATTEMPTS, {}
+
+        return None, None
