@@ -281,7 +281,10 @@ class ErrorMessage:  # pylint: disable=R0904
         if message.get("Message"):
             regex_1 = re.compile(r"Cartão excedeu numero de tentativas.")
             regex_2 = re.compile(r"Dados inválidos, 0 tentativas restantes.")
-            if re.match(regex_1, message.get("Message")) or re.match(regex_2, message.get("Message")):
+            regex_3 = re.compile(
+                r"Para realizar desbloqueio deste cartão é necessário que o cliente entre em contato com o nosso serviço de atendimento ao cliente (SAC).")
+            if re.match(regex_1, message.get("Message")) or re.match(regex_2, message.get("Message")) \
+                    or re.match(regex_3, message.get("Message")):
                 LOGGER.debug("Unblock permanent invalid due to too many attempts")
                 return UNBLOCK_PERMANENT_TOO_MANY_ATTEMPTS, {}
 
@@ -314,15 +317,5 @@ class ErrorMessage:  # pylint: disable=R0904
             if re.match(regex, message.get("Message")):
                 LOGGER.debug("Unblock token invalid due to too many attempts")
                 return UNBLOCK_TOKEN_TOO_MANY_ATTEMPTS, {}
-
-        return None, None
-
-    def unlock_not_performed(self, message: dict) -> (dict, dict):
-        LOGGER.debug("Necessary to contact the SAC to unlock the card")
-        if message.get("Message"):
-            regex = re.compile(r"Para realizar desbloqueio deste cartão é necessário que o cliente entre em contato com o nosso serviço de atendimento ao cliente (SAC).")
-            if re.match(regex, message.get("Message")):
-                LOGGER.debug("Unblocking not performed, it is necessary to contact the SAC")
-                return UNBLOCK_PERMANENT_TOO_MANY_ATTEMPTS, {}
 
         return None, None
