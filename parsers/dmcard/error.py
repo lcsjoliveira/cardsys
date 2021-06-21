@@ -282,7 +282,7 @@ class ErrorMessage:  # pylint: disable=R0904
             regex_1 = re.compile(r"Cartão excedeu numero de tentativas.")
             regex_2 = re.compile(r"Dados inválidos, 0 tentativas restantes.")
             regex_3 = re.compile(r"Para realizar desbloqueio deste cartão "
-               "é necessário que o cliente entre em contato com o nosso serviço de atendimento ao cliente (SAC).")
+                                 "é necessário que o cliente entre em contato com o nosso serviço de atendimento ao cliente (SAC).")
             if re.match(regex_1, message.get("Message")) or re.match(regex_2, message.get("Message")) \
                     or re.match(regex_3, message.get("Message")):
                 LOGGER.debug("Unblock permanent invalid due to too many attempts")
