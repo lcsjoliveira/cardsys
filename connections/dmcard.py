@@ -370,7 +370,7 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
         try:
             LOGGER.debug('Validate card password')
             response = self.get(
-                url=f'{self.host}/associados/{tax_id}/cartoes/{card_id}/validarsenha',
+                url=f'{settings.DM_CARD_PROXY_API_5_URL}/associados/{tax_id}/cartoes/{card_id}/validarsenha',
                 json=payload
             )
             if response.get('IsValid') is True or response.get('IsValid') is False:
