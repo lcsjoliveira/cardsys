@@ -43,6 +43,8 @@ class DMCardContactService:
         try:
             contact = dm_card_connection.get_card_contact(card_id=card_id, tax_id=tax_id)
         except (RequestError, ServerException):
+            LOGGER.debug('No data found for this card')
+
             contact = {
                 'phone': None,
                 'email': None
