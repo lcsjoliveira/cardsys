@@ -1,6 +1,10 @@
 import logging
 import settings
 
+from utilslib.exceptions.server import (
+    RequestError,
+    ServerException
+)
 from connections.dmcard import DMCardConnection
 from exceptions.card import DoesNotBelongException, RetrieveCardFailedException
 from parsers.dm_parser import DMCardParser
@@ -35,5 +39,13 @@ class DMCardContactService:
 
         card_id = DMCardParser().card_id_to_dmcard(card_id=card_id)
         dm_card_connection = DMCardConnection(host=settings.DM_CARD_PROXY_API_URL)
-        contact = dm_card_connection.get_card_contact(card_id=card_id, tax_id=tax_id)
+
+        try:
+            contact = dm_card_connection.get_card_contact(card_id=card_id, tax_id=tax_id)
+        except (RequestError, ServerException):
+            contact = {
+                'phone': None,
+                'email': None
+            }
+
         return DMCardContactParser().card_contact(data=contact)
