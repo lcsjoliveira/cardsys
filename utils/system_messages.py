@@ -95,6 +95,7 @@ PASSWORD_VALIDATION_IS_REQUIRED = {
 UNBLOCK_PERMANENT_TOO_MANY_ATTEMPTS = {'code': 'E277', 'message': 'Unblock card exceeded number of attempts'}
 UNBLOCK_PERMANENT_TWO_ATTEMPTS = {'code': 'E278', 'message': 'Invalid data, two attempts remaining'}
 UNBLOCK_PERMANENT_ONE_ATTEMPT = {'code': 'E279', 'message': 'Invalid data, one attempt remaining'}
+UNBLOCK_INVALID_DATA_CARD = {'code': 'E285', 'message': 'Invalid card number or expiration date'}
 TOKEN_SMS_EXPIRED = {'code': 'E280', 'message': 'Token sms has been expired'}
 UNBLOCK_TOKEN_TOO_MANY_ATTEMPTS = {
     'code': 'E281',

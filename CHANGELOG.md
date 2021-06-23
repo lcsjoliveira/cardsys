@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ## Release [0.20.3] - 2021-06-22
 ### Changed
 - Validate password url to 5th one [Leonardo Said](https://github.com/leonardosaid)
+### Fixed
+- Unblock invalid card data [Mateus Souza](https://github.com/mateusmsouza)
 
 ## Release [0.20.2] - 2021-06-21
 ### Added
