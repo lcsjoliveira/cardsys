@@ -23,7 +23,8 @@ from utils.system_messages import (
     UNBLOCK_PERMANENT_TOO_MANY_ATTEMPTS,
     UNBLOCK_PERMANENT_ONE_ATTEMPT,
     UNBLOCK_PERMANENT_TWO_ATTEMPTS,
-    UNBLOCK_TOKEN_TOO_MANY_ATTEMPTS
+    UNBLOCK_TOKEN_TOO_MANY_ATTEMPTS,
+    UNBLOCK_INVALID_DATA_CARD
 )
 
 LOGGER = logging.getLogger("sLogger")
@@ -281,7 +282,10 @@ class ErrorMessage:  # pylint: disable=R0904
         if message.get("Message"):
             regex_1 = re.compile(r"Cartão excedeu numero de tentativas.")
             regex_2 = re.compile(r"Dados inválidos, 0 tentativas restantes.")
-            if re.match(regex_1, message.get("Message")) or re.match(regex_2, message.get("Message")):
+            regex_3 = re.compile(r"Para realizar desbloqueio deste cartão é necessário "
+                                 "que o cliente entre em contato com o nosso serviço de atendimento ao cliente (SAC).")
+            if re.match(regex_1, message.get("Message")) or re.match(regex_2, message.get("Message")) \
+                    or re.match(regex_3, message.get("Message")):
                 LOGGER.debug("Unblock permanent invalid due to too many attempts")
                 return UNBLOCK_PERMANENT_TOO_MANY_ATTEMPTS, {}
 
@@ -314,5 +318,15 @@ class ErrorMessage:  # pylint: disable=R0904
             if re.match(regex, message.get("Message")):
                 LOGGER.debug("Unblock token invalid due to too many attempts")
                 return UNBLOCK_TOKEN_TOO_MANY_ATTEMPTS, {}
+
+        return None, None
+
+    def unblock_token_invalid_card_data(self, message: dict) -> (dict, dict):
+        LOGGER.debug("Checking if the error is unblock token invalid card data")
+        if message.get("Message"):
+            regex = re.compile(r"Dados do cartão não encontrado")
+            if re.match(regex, message.get("Message")):
+                LOGGER.debug("Unblock token invalid card data")
+                return UNBLOCK_INVALID_DATA_CARD, {}
 
         return None, None
