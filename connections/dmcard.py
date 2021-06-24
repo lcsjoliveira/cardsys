@@ -262,11 +262,8 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
                 LOGGER.debug('Card contact successfully')
                 return response
 
-            LOGGER.info('Error trying to get contact information for the card')
-            return {
-                'phone': response.get('phone'),
-                'email': response.get('email')
-            }
+            LOGGER.error(f'Error at DMCard Api proxy card contact: {response}')
+            raise RequestError(code=200, body=response)
 
         except RequestError as error:
             raise error
