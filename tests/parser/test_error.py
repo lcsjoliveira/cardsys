@@ -46,7 +46,7 @@ class CardErrorMessageTest(unittest.TestCase):  # pylint: disable=R0904
         }
         msg, data = ErrorMessage().unable_to_increase_limit_recent_request(message=message)
         assert msg == UNABLE_TO_INCREASE_LIMIT_RECENT_REQUEST
-        assert data == {'days': 40}
+        assert data == {'days': 39}
 
     def test_unable_to_increase_limit_recent_created_card(self):
         enable_day = datetime.now().date() + timedelta(days=42)
@@ -60,7 +60,7 @@ class CardErrorMessageTest(unittest.TestCase):  # pylint: disable=R0904
         }
         msg, data = ErrorMessage().unable_to_increase_limit_recent_created_card(message=message)
         assert msg == UNABLE_TO_INCREASE_LIMIT_RECENT_CREATED_CARD
-        assert data == {'days': 42}
+        assert data == {'days': 41}
 
     def test_unable_to_increase_limit_user_only_paid(self):
         message = {
