@@ -80,7 +80,7 @@ CARD_LIST = [
         "better_shop_day": 14,
         "total_limit": 550.00,
         "used_limit": 27.89,
-        "company_id": 24,
+        "company_id": 25,
         "company_name": "FARMACONDE",
         "status": "L",
         "client_status": "Q",
