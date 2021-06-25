@@ -19,7 +19,7 @@ AUDITION_CARD_STATUS = 'audit'
 BLOCKED_CLIENT = 'blocked_client'
 CANCELED_CARD_STATUS = 'canceled'
 
-CARD_STATUS_TO_HIDE = [CANCELED_CARD_STATUS]
+CARD_STATUS_TO_HIDE = [CANCELED_CARD_STATUS, BLOCKED]
 
 JUDICIAL_CLIENT_STATUS = 'J'
 BLOCKED_CLIENT_STATUS = 'Q'
@@ -33,7 +33,7 @@ class CardParser:
 
     def cards_list(self, card_list: List[Dict]) -> List[Dict]:
         cards_parsed = []
-
+        LOGGER.debug(card_list)
         for card in card_list:
             try:
                 card_parsed = self.__card_from_dmcard_to_response(card)
@@ -45,9 +45,20 @@ class CardParser:
                 LOGGER.debug("Card discarded")
 
         if len(cards_parsed) > 1:
-            return self.__ordered_cards(cards_parsed)
+            cards_parsed = self.__ordered_cards(cards_parsed)
+            cards_parsed = self.__drop_duplicated_cards(cards_parsed)
+            return cards_parsed
 
         return cards_parsed
+
+    def __drop_duplicated_cards(self, cards_parsed: List[Dict]) -> List[Dict]:
+        cards_to_remove_ids = []
+        for card in cards_parsed:
+            for card_to_compare in cards_parsed:
+                if card['company_id'] == card_to_compare['company_id'] and card['id'] != card_to_compare['id']:
+                    cards_to_remove_ids.append(card['id'] if not card['is_provisional'] else card_to_compare['id'])
+
+        return [card for card in cards_parsed if card['id'] not in cards_to_remove_ids]
 
     def __ordered_cards(self, cards_parsed: List[Dict]) -> List[Dict]:
         status_active_used_limit = sorted(
