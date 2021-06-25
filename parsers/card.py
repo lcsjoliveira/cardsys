@@ -19,7 +19,7 @@ AUDITION_CARD_STATUS = 'audit'
 BLOCKED_CLIENT = 'blocked_client'
 CANCELED_CARD_STATUS = 'canceled'
 
-CARD_STATUS_TO_HIDE = [CANCELED_CARD_STATUS, BLOCKED]
+CARD_STATUS_TO_HIDE = [CANCELED_CARD_STATUS]
 
 JUDICIAL_CLIENT_STATUS = 'J'
 BLOCKED_CLIENT_STATUS = 'Q'
@@ -33,7 +33,7 @@ class CardParser:
 
     def cards_list(self, card_list: List[Dict]) -> List[Dict]:
         cards_parsed = []
-        LOGGER.debug(card_list)
+
         for card in card_list:
             try:
                 card_parsed = self.__card_from_dmcard_to_response(card)
