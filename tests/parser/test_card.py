@@ -74,7 +74,6 @@ class CardParserTest(unittest.TestCase):  # pylint: disable=R0904
         cards = card_parser.cards_list(
             card_list=CARD_LIST_CLIENT_B
         )
-
         assert cards[0]["status"] == "blocked"
 
     def test_dmcard_parser_client_c_has_no_cards_listed(self):

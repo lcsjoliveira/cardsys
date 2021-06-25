@@ -60,7 +60,7 @@ class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
         assert customer_cards[1]["better_shop_day"] == 14, "get customer cards isn't working properly"
         assert customer_cards[1]["total_limit"] == 550.00, "get customer cards isn't working properly"
         assert customer_cards[1]["used_limit"] == 27.89, "get customer cards isn't working properly"
-        assert customer_cards[1]["company_id"] == 24, "get customer cards isn't working properly"
+        assert customer_cards[1]["company_id"] == 25, "get customer cards isn't working properly"
         assert customer_cards[1]["company_name"] == "FARMACONDE", "get customer cards isn't working properly"
         assert customer_cards[1]["status"] == "temporary_block", "get customer cards isn't working properly"
         card_mock.assert_called()
