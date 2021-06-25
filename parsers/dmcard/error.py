@@ -1,6 +1,6 @@
 import logging
 import re
-from datetime import datetime
+from datetime import datetime, timedelta, date
 
 from utils.system_messages import (
     INVALID_PASSWORD,
@@ -142,9 +142,9 @@ class ErrorMessage:  # pylint: disable=R0904
             value_match = re.match(regex, message.get('ResultDescription'))
             if value_match:
                 LOGGER.debug('Cannot increase limit now due to recent request')
-                today = datetime.now().date()
+                tomorrow = date.today() + timedelta(days=1)
                 enable_day = datetime.strptime(value_match.group(1), '%d/%m/%Y').date()
-                days = (enable_day - today).days
+                days = (enable_day - tomorrow).days
                 data = {
                     'days': days
                 }
@@ -161,9 +161,9 @@ class ErrorMessage:  # pylint: disable=R0904
             value_match = re.match(regex, message.get('ResultDescription'))
             if value_match:
                 LOGGER.debug('Cannot increase limit now due to recently created card')
-                today = datetime.now().date()
+                tomorrow = date.today() + timedelta(days=1)
                 enable_day = datetime.strptime(value_match.group(1), '%d/%m/%Y').date()
-                days = (enable_day - today).days
+                days = (enable_day - tomorrow).days
                 data = {
                     'days': days
                 }
