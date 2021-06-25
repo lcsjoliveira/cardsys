@@ -45,9 +45,20 @@ class CardParser:
                 LOGGER.debug("Card discarded")
 
         if len(cards_parsed) > 1:
-            return self.__ordered_cards(cards_parsed)
+            cards_parsed = self.__ordered_cards(cards_parsed)
+            cards_parsed = self.__drop_duplicated_cards(cards_parsed)
+            return cards_parsed
 
         return cards_parsed
+
+    def __drop_duplicated_cards(self, cards_parsed: List[Dict]) -> List[Dict]:
+        cards_to_remove_ids = []
+        for card in cards_parsed:
+            for card_to_compare in cards_parsed:
+                if card['company_id'] == card_to_compare['company_id'] and card['id'] != card_to_compare['id']:
+                    cards_to_remove_ids.append(card['id'] if not card['is_provisional'] else card_to_compare['id'])
+
+        return [card for card in cards_parsed if card['id'] not in cards_to_remove_ids]
 
     def __ordered_cards(self, cards_parsed: List[Dict]) -> List[Dict]:
         status_active_used_limit = sorted(
