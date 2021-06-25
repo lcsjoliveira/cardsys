@@ -141,7 +141,9 @@ class CardServiceUnblockPermanentTest(unittest.TestCase):  # pylint: disable=too
         card_list_mock = self.mocker.patch.object(
             CardService,
             'get_customer_cards_by_tax_id',
-            return_value=[{'id': '1290543_4533547', 'card': '6048 **** **** 5480'}]
+            return_value=[
+                {'id': '1290543_4533547', 'card': '6048 **** **** 5480'},
+                {'id': 'any_id', 'card': '2469 **** **** 5989'}]
         )
         card_cache_mock = self.mocker.patch.object(
             CacheConnection,
@@ -152,7 +154,7 @@ class CardServiceUnblockPermanentTest(unittest.TestCase):  # pylint: disable=too
         card_mock = self.mocker.patch.object(
             Requests,
             'post',
-            return_value={'Sucesso': True}
+            return_value={'Sucesso': True, 'NumeroCartao': '6048910432425989'}
         )
 
         result = CardService().unblock_permanent(
@@ -160,7 +162,7 @@ class CardServiceUnblockPermanentTest(unittest.TestCase):  # pylint: disable=too
             card_id='1290543_4533547',
             tax_id='92588517064'
         )
-        assert result == {'id': '1290543_4533547', 'card': '6048 **** **** 5480'}
+        assert result == {'id': 'any_id', 'card': '2469 **** **** 5989'}
         assert card_list_mock.call_count == 2
         card_cache_mock.assert_called()
         redis_mock.assert_called()
