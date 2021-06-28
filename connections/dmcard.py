@@ -256,8 +256,7 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
         """
         try:
             LOGGER.debug('Card contact at DMCard Api proxy')
-            #response = self.get(url=f'{self.host}/associados/{tax_id}/cartoes/{card_id}/contato')
-            response = self.get(url=f'{settings.DM_CARD_PROXY_API_2_URL}/associados/{tax_id}/cartoes/{card_id}/contato')
+            response = self.get(url=f'{self.host}/associados/{tax_id}/cartoes/{card_id}/contato')
             if 'phone' in response.keys() and 'email' in response.keys():
                 LOGGER.debug('Card contact successfully')
                 return response

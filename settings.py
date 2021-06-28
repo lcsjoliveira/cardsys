@@ -19,7 +19,6 @@ REDIS_DB_URL = os.environ.get('REDIS_DB_URL')
 # Dynamic vars
 AUTH_URL = None
 DM_CARD_PROXY_API_URL = None
-DM_CARD_PROXY_API_2_URL = None
 DM_CARD_PROXY_API_3_URL = None
 DM_CARD_PROXY_API_5_URL = None
 JWE_SECRET_KEY = None
@@ -28,7 +27,6 @@ LAMBDA_ARN = None
 VARIABLES_NAME = [
     f'{VAR_PATH}/AUTH_URL',
     f'{VAR_PATH}/DM_CARD_PROXY_API_URL',
-    f'{VAR_PATH}/DM_CARD_PROXY_API_2_URL',
     f'{VAR_PATH}/DM_CARD_PROXY_API_3_URL',
     f'{VAR_PATH}/DM_CARD_PROXY_API_5_URL',
     f'{VAR_PATH}/JWE_SECRET_KEY',
@@ -67,13 +65,11 @@ def load_from_dot_env_file():
     config = Config('.env')
     global AUTH_URL
     global DM_CARD_PROXY_API_URL
-    global DM_CARD_PROXY_API_2_URL
     global DM_CARD_PROXY_API_3_URL
     global DM_CARD_PROXY_API_5_URL
     global JWE_SECRET_KEY
     AUTH_URL = config('AUTH_URL', default='http://127.0.0.1:8000/auth/v1/auth_token')
     DM_CARD_PROXY_API_URL = config('DM_CARD_PROXY_API_URL', default='http://mock:9007')
-    DM_CARD_PROXY_API_2_URL = config('DM_CARD_PROXY_API_2_URL', default='http://mock:9007')
     DM_CARD_PROXY_API_3_URL = config('DM_CARD_PROXY_API_3_URL', default='http://mock:9007')
     DM_CARD_PROXY_API_5_URL = config('DM_CARD_PROXY_API_5_URL', default='http://mock:9007')
     JWE_SECRET_KEY = config('JWE_SECRET_KEY', default='jwe-key')
@@ -86,7 +82,6 @@ def load_from_ssm():
     LOGGER.info('Loading environment variables from SSM')
     global AUTH_URL
     global DM_CARD_PROXY_API_URL
-    global DM_CARD_PROXY_API_2_URL
     global DM_CARD_PROXY_API_3_URL
     global DM_CARD_PROXY_API_5_URL
     global JWE_SECRET_KEY
