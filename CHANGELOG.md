@@ -3,6 +3,43 @@ All notable changes to CardSys project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+
+## Release [0.20.8] - 2021-06-28
+### Changed
+- Revert API Proxy url 2 to normal one in get card contact [Leonardo Said](https://github.com/leonardosaid)
+
+## Release [0.20.7] - 2021-06-25
+### Fixed
+- Show temporary card and hide definitive card when it's available [Mateus Souza](https://github.com/mateusmsouza)
+
+## Release [0.20.6] - 2021-06-24
+### Fixed
+- Fix day to do calculation [Ramiro Alvaro](https://github.com/ramiroalvaro)
+
+## Release [0.20.5] - 2021-06-24
+### Fixed
+- Return permanent card instead temporary when permanently unblocking it [Mateus Souza](https://github.com/mateusmsouza)
+
+## Release [0.20.4] - 2021-06-23
+### Fixed
+- Detales route adjustment was returning error when card does not have contact data [Lucas Oliveira](https://github.com/lcsjoliveira)
+
+## Release [0.20.3] - 2021-06-22
+### Changed
+- Validate password url to 5th one [Leonardo Said](https://github.com/leonardosaid)
+
+## Release [0.20.2] - 2021-06-21
+### Added
+- Added proxy API error message [Lucas Oliveira](https://github.com/lcsjoliveira)
+
+## Release [0.20.1] - 2021-06-18
+### Fixed
+- Unblock permanent error messages [Leonardo Said](https://github.com/leonardosaid)
+
+## Release [0.20.0] - 2021-06-11
+### Added
+- card number at transactions [Allan Santos](https://github.com/allsou)
+
 ## Release [0.19.5] - 2021-06-11
 ### Fixed
 - Fake invoice code set to empty string [Leonardo Said](https://github.com/leonardosaid)

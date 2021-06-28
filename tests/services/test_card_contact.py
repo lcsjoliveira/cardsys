@@ -51,8 +51,9 @@ class TestDMCardContactService(unittest.TestCase):
             'get_cards',
             return_value=CARD_LIST_CLIENT_L
         )
-        with self.assertRaises(RequestError):
-            DMCardContactService.get_card_contact(card_id='2550567_4533765', tax_id='00000000191')
+        contact = DMCardContactService.get_card_contact(card_id='2550567_4533765', tax_id='00000000191')
+        assert contact == {'email': None, 'phone': None}
+
         contact_mock.assert_called()
         card_list_mock.assert_called()
 
@@ -67,7 +68,8 @@ class TestDMCardContactService(unittest.TestCase):
             'get_cards',
             return_value=CARD_LIST_CLIENT_L
         )
-        with self.assertRaises(RequestError):
-            DMCardContactService.get_card_contact(card_id='2550567_4533765', tax_id='00000000191')
+        contact = DMCardContactService.get_card_contact(card_id='2550567_4533765', tax_id='00000000191')
+        assert contact == {'email': None, 'phone': None}
+
         contact_mock.assert_called()
         card_list_mock.assert_called()

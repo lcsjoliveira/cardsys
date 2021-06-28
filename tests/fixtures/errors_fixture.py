@@ -40,8 +40,8 @@ ERRORS_RESULT = [
     (NEW_PASSWORD_IS_INVALID, {}),
     (UNABLE_TO_CHANGE_PASSWORD, {}),
     (CANNOT_CHANGE_CARD_INVOICE_EXPIRATION, {'expiration_date': '25/09/2021'}),
-    (UNABLE_TO_INCREASE_LIMIT_RECENT_REQUEST, {'days': 40}),
-    (UNABLE_TO_INCREASE_LIMIT_RECENT_CREATED_CARD, {'days': 40}),
+    (UNABLE_TO_INCREASE_LIMIT_RECENT_REQUEST, {'days': 39}),
+    (UNABLE_TO_INCREASE_LIMIT_RECENT_CREATED_CARD, {'days': 39}),
     (UNABLE_TO_INCREASE_LIMIT_USER_ONLY_PAID, {'invoices_paid': 2}),
     (UNABLE_TO_INCREASE_LIMIT_USER_ONLY_PAID, {'invoices_paid': 0}),
     (UNABLE_TO_INCREASE_LIMIT_NINETY_DAYS, {'days': 90}),
@@ -152,16 +152,16 @@ MESSAGES = [
                    "Qualquer dúvida em contato com o SAC."
     },
     {
-        "message": "Dados inválidos, 2 tentativas restantes"
+        "Message": "Dados inválidos, 2 tentativas restantes"
     },
     {
-        "message": "Dados inválidos, 1 tentativas restantes"
+        "Message": "Dados inválidos, 1 tentativa restante"
     },
     {
-        "message": "Cartão excedeu numero de tentativas."
+        "Message": "Cartão excedeu numero de tentativas."
     },
     {
-        "message": "Você excedeu o número de tentativas, favor entrar em contato com nosso SAC."
+        "Message": "Você excedeu o número de tentativas, favor entrar em contato com nosso SAC."
     },
     {
         'Not': 'mapping'

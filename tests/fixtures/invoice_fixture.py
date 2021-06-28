@@ -43,6 +43,7 @@ DMCARD_TRANSACTIONS = [
 
 DMCARD_TRANSACTIONS_PARSED = [
     {
+        "card": "",
         "type": "d",
         "description": "FATURA ANTERIOR",
         "value": 82.55,
@@ -50,6 +51,7 @@ DMCARD_TRANSACTIONS_PARSED = [
         "date": "16/09/2020",
     },
     {
+        "card": "7382",
         "type": "d",
         "description": "COMPRA NO PARCELADO (2/2)",
         "value": 70.48,
@@ -57,6 +59,7 @@ DMCARD_TRANSACTIONS_PARSED = [
         "date": "20/08/2020"
     },
     {
+        "card": "7382",
         "type": "c",
         "description": "PAGAMENTOS EFETUADOS",
         "value": 82.55,
@@ -64,6 +67,7 @@ DMCARD_TRANSACTIONS_PARSED = [
         "date": "02/09/2020"
     },
     {
+        "card": "7382",
         "type": "d",
         "description": "COMPRA",
         "value": 44.01,
@@ -71,6 +75,7 @@ DMCARD_TRANSACTIONS_PARSED = [
         "date": "02/09/2020"
     },
     {
+        "card": "7382",
         "type": "d",
         "description": "COMPRA",
         "value": 18.33,
@@ -328,6 +333,7 @@ DMCARD_INVOICES_RESPONSE_PARSED = [
                     "=MTQ7MTszNjQwNjU2OzU3NjcwNjg3OzgzMzIwO1M7MTM7TjswNS8wNC8yMDIxIDAwOjAwOjAw",
         "transactions": [
             {
+                "card": "",
                 "type": "d",
                 "description": "FATURA ANTERIOR",
                 "value": 71.11,
@@ -335,6 +341,7 @@ DMCARD_INVOICES_RESPONSE_PARSED = [
                 "date": "16/08/2020"
             },
             {
+                "card": "7382",
                 "type": "d",
                 "description": "COMPRA NO PARCELADO (1/2)",
                 "value": 70.48,
@@ -342,6 +349,7 @@ DMCARD_INVOICES_RESPONSE_PARSED = [
                 "date": "20/08/2020"
             },
             {
+                "card": "7382",
                 "type": "c",
                 "description": "PAGAMENTOS EFETUADOS",
                 "value": 71.11,
@@ -349,6 +357,7 @@ DMCARD_INVOICES_RESPONSE_PARSED = [
                 "date": "20/08/2020"
             },
             {
+                "card": "0000",
                 "type": "d",
                 "description": "ANUIDADE REDUZIDA (ECOFATURA)",
                 "value": 8.9,
@@ -356,6 +365,7 @@ DMCARD_INVOICES_RESPONSE_PARSED = [
                 "date": "01/09/2020"
             },
             {
+                "card": "0000",
                 "type": "d",
                 "description": "ENCARGOS DE ROTATIVO",
                 "value": 1.66,
@@ -363,6 +373,7 @@ DMCARD_INVOICES_RESPONSE_PARSED = [
                 "date": "01/09/2020"
             },
             {
+                "card": "0000",
                 "type": "d",
                 "description": "JUROS DE MORA",
                 "value": 0.09,
@@ -370,6 +381,7 @@ DMCARD_INVOICES_RESPONSE_PARSED = [
                 "date": "01/09/2020"
             },
             {
+                "card": "0000",
                 "type": "d",
                 "description": "MULTA DE MORA",
                 "value": 1.42,
@@ -772,6 +784,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
         "pdf_url": "",
         "transactions": [
             {
+                "card": "",
                 "type": "d",
                 "description": "FATURA ANTERIOR",
                 "value": 3459.97,
@@ -779,6 +792,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
                 "date": "08/11/2020"
             },
             {
+                "card": "1268",
                 "type": "d",
                 "description": "Amazon.com.br         ",
                 "value": 75.23,
@@ -786,6 +800,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
                 "date": "09/08/2020"
             },
             {
+                "card": "1268",
                 "type": "d",
                 "description": "LJ 1722 PANAMBY       ",
                 "value": 100.79,
@@ -793,6 +808,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
                 "date": "30/10/2020"
             },
             {
+                "card": "1268",
                 "type": "d",
                 "description": "Amazon.com.br Digital ",
                 "value": 16.9,
@@ -800,6 +816,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
                 "date": "31/10/2020"
             },
             {
+                "card": "1268",
                 "type": "d",
                 "description": "LJ 1722 PANAMBY       ",
                 "value": 141.65,
@@ -807,6 +824,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
                 "date": "03/11/2020"
             },
             {
+                "card": "1268",
                 "type": "c",
                 "description": "PAGAMENTOS EFETUADOS",
                 "value": 3459.97,
@@ -814,6 +832,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
                 "date": "09/11/2020"
             },
             {
+                "card": "1268",
                 "type": "d",
                 "description": "Amazon.com.br Digital ",
                 "value": 14.9,
@@ -821,6 +840,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
                 "date": "11/11/2020"
             },
             {
+                "card": "1268",
                 "type": "d",
                 "description": "LJ 1722 PANAMBY       ",
                 "value": 140.64,
@@ -828,6 +848,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
                 "date": "16/11/2020"
             },
             {
+                "card": "1268",
                 "type": "d",
                 "description": "LJ 1722 PANAMBY       ",
                 "value": 203.41,
@@ -849,6 +870,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
         "pdf_url": "",
         "transactions": [
             {
+                "card": "",
                 "type": "d",
                 "description": "FATURA ANTERIOR",
                 "value": 693.52,
@@ -856,6 +878,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
                 "date": "08/12/2020"
             },
             {
+                "card": "1268",
                 "type": "d",
                 "description": "Amazon.com.br         ",
                 "value": 75.23,
@@ -863,6 +886,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
                 "date": "09/08/2020"
             },
             {
+                "card": "1268",
                 "type": "d",
                 "description": "AmazonPrimeBR         ",
                 "value": 9.9,
@@ -870,6 +894,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
                 "date": "23/11/2020"
             },
             {
+                "card": "1268",
                 "type": "d",
                 "description": "LJ 1722 PANAMBY       ",
                 "value": 59.94,
@@ -877,6 +902,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
                 "date": "27/11/2020"
             },
             {
+                "card": "1268",
                 "type": "d",
                 "description": "DOAÇÃO",
                 "value": 15.0,
@@ -884,6 +910,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
                 "date": "27/11/2020"
             },
             {
+                "card": "1268",
                 "type": "d",
                 "description": "Amazon.com.br Digital ",
                 "value": 16.9,
@@ -891,6 +918,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
                 "date": "30/11/2020"
             },
             {
+                "card": "1268",
                 "type": "d",
                 "description": "LJ 1722 PANAMBY       ",
                 "value": 91.1,
@@ -898,6 +926,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
                 "date": "01/12/2020"
             },
             {
+                "card": "1268",
                 "type": "d",
                 "description": "CARNES PANAMBY LTDA   ",
                 "value": 116.7,
@@ -905,6 +934,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
                 "date": "03/12/2020"
             },
             {
+                "card": "1268",
                 "type": "d",
                 "description": "LJ 1722 PANAMBY       ",
                 "value": 229.12,
@@ -912,6 +942,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
                 "date": "04/12/2020"
             },
             {
+                "card": "1268",
                 "type": "d",
                 "description": "Amazon.com.br Digital ",
                 "value": 14.9,
@@ -919,6 +950,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
                 "date": "11/12/2020"
             },
             {
+                "card": "1268",
                 "type": "d",
                 "description": "Amazon-Marketplace    ",
                 "value": 55.2,
@@ -926,6 +958,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
                 "date": "13/12/2020"
             },
             {
+                "card": "1268",
                 "type": "d",
                 "description": "DROGASIL 2540         ",
                 "value": 133.8,
@@ -933,6 +966,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
                 "date": "17/12/2020"
             },
             {
+                "card": "0000",
                 "type": "d",
                 "description": "ENCARGOS DE ROTATIVO",
                 "value": 135.85,
@@ -940,6 +974,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
                 "date": "24/12/2020"
             },
             {
+                "card": "0000",
                 "type": "d",
                 "description": "JUROS DE MORA",
                 "value": 7.17,
@@ -947,6 +982,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
                 "date": "24/12/2020"
             },
             {
+                "card": "0000",
                 "type": "d",
                 "description": "MULTA DE MORA",
                 "value": 13.87,
@@ -954,6 +990,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
                 "date": "24/12/2020"
             },
             {
+                "card": "0000",
                 "type": "d",
                 "description": "TARIFA DE ACIONAMENTO",
                 "value": 4.99,

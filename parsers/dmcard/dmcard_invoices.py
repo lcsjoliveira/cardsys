@@ -48,7 +48,7 @@ class DMCardInvoicesParser:
             if invoice.get('fechado') == PROXY_API_STATUS_CLOSED:
                 has_closed_invoice = True
 
-            invoice_parsed = self.__invoice_parser(invoice)
+            invoice_parsed = self.__invoice_parser(invoice=invoice)
             if invoice_parsed.get('status') == OVERDUE and has_closed_invoice:
                 invoice_parsed['status'] = REVOLVED
 
@@ -94,10 +94,13 @@ class DMCardInvoicesParser:
         }
 
     def transactions_parser(self, transactions: List[Dict]) -> List[Dict]:
-        return [self.__transaction_parser(transaction) for transaction in transactions]
+        return [
+            self.__transaction_parser(transaction=transaction) for transaction in transactions
+        ]
 
     def __transaction_parser(self, transaction: dict) -> dict:
         return {
+            'card': transaction.get('cartao'),
             'type': transaction.get('tipoLancamento').lower(),
             'description': transaction.get('descricao'),
             'value': float(transaction.get('valor')),

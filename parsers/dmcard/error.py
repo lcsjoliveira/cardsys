@@ -1,6 +1,6 @@
 import logging
 import re
-from datetime import datetime
+from datetime import datetime, timedelta, date
 
 from utils.system_messages import (
     INVALID_PASSWORD,
@@ -23,7 +23,8 @@ from utils.system_messages import (
     UNBLOCK_PERMANENT_TOO_MANY_ATTEMPTS,
     UNBLOCK_PERMANENT_ONE_ATTEMPT,
     UNBLOCK_PERMANENT_TWO_ATTEMPTS,
-    UNBLOCK_TOKEN_TOO_MANY_ATTEMPTS
+    UNBLOCK_TOKEN_TOO_MANY_ATTEMPTS,
+    UNBLOCK_INVALID_DATA_CARD
 )
 
 LOGGER = logging.getLogger("sLogger")
@@ -141,9 +142,9 @@ class ErrorMessage:  # pylint: disable=R0904
             value_match = re.match(regex, message.get('ResultDescription'))
             if value_match:
                 LOGGER.debug('Cannot increase limit now due to recent request')
-                today = datetime.now().date()
+                tomorrow = date.today() + timedelta(days=1)
                 enable_day = datetime.strptime(value_match.group(1), '%d/%m/%Y').date()
-                days = (enable_day - today).days
+                days = (enable_day - tomorrow).days
                 data = {
                     'days': days
                 }
@@ -160,9 +161,9 @@ class ErrorMessage:  # pylint: disable=R0904
             value_match = re.match(regex, message.get('ResultDescription'))
             if value_match:
                 LOGGER.debug('Cannot increase limit now due to recently created card')
-                today = datetime.now().date()
+                tomorrow = date.today() + timedelta(days=1)
                 enable_day = datetime.strptime(value_match.group(1), '%d/%m/%Y').date()
-                days = (enable_day - today).days
+                days = (enable_day - tomorrow).days
                 data = {
                     'days': days
                 }
@@ -278,10 +279,13 @@ class ErrorMessage:  # pylint: disable=R0904
 
     def unblock_permanent_invalid_too_many_attempts(self, message: dict) -> (dict, dict):
         LOGGER.debug("Checking if the error is unblock permanent invalid too many attempts")
-        if message.get("message"):
-            regex = re.compile(
-                r"Cartão excedeu numero de tentativas.")
-            if re.match(regex, message.get("message")):
+        if message.get("Message"):
+            regex_1 = re.compile(r"Cartão excedeu numero de tentativas.")
+            regex_2 = re.compile(r"Dados inválidos, 0 tentativas restantes.")
+            regex_3 = re.compile(r"Para realizar desbloqueio deste cartão é necessário "
+                                 "que o cliente entre em contato com o nosso serviço de atendimento ao cliente (SAC).")
+            if re.match(regex_1, message.get("Message")) or re.match(regex_2, message.get("Message")) \
+                    or re.match(regex_3, message.get("Message")):
                 LOGGER.debug("Unblock permanent invalid due to too many attempts")
                 return UNBLOCK_PERMANENT_TOO_MANY_ATTEMPTS, {}
 
@@ -289,10 +293,9 @@ class ErrorMessage:  # pylint: disable=R0904
 
     def unblock_permanent_invalid_one_attempt_left(self, message: dict) -> (dict, dict):
         LOGGER.debug("Checking if the error is unblock permanent invalid with one attempt left")
-        if message.get("message"):
-            regex = re.compile(
-                r"Dados inválidos, 1 tentativas restantes")
-            if re.match(regex, message.get("message")):
+        if message.get("Message"):
+            regex = re.compile(r"Dados inválidos, 1 tentativa restante")
+            if re.match(regex, message.get("Message")):
                 LOGGER.debug("Unblock permanent invalid, one attempt left")
                 return UNBLOCK_PERMANENT_ONE_ATTEMPT, {}
 
@@ -300,10 +303,9 @@ class ErrorMessage:  # pylint: disable=R0904
 
     def unblock_permanent_invalid_two_attempts_left(self, message: dict) -> (dict, dict):
         LOGGER.debug("Checking if the error is unblock permanent invalid with two attempts left")
-        if message.get("message"):
-            regex = re.compile(
-                r"Dados inválidos, 2 tentativas restantes")
-            if re.match(regex, message.get("message")):
+        if message.get("Message"):
+            regex = re.compile(r"Dados inválidos, 2 tentativas restantes")
+            if re.match(regex, message.get("Message")):
                 LOGGER.debug("Unblock permanent invalid, two attempts left")
                 return UNBLOCK_PERMANENT_TWO_ATTEMPTS, {}
 
@@ -311,11 +313,20 @@ class ErrorMessage:  # pylint: disable=R0904
 
     def unblock_token_invalid_too_many_attempts(self, message: dict) -> (dict, dict):
         LOGGER.debug("Checking if the error is unblock token invalid too many attempts")
-        if message.get("message"):
-            regex = re.compile(
-                r"Você excedeu o número de tentativas, favor entrar em contato com nosso SAC.")
-            if re.match(regex, message.get("message")):
+        if message.get("Message"):
+            regex = re.compile(r"Você excedeu o número de tentativas, favor entrar em contato com nosso SAC.")
+            if re.match(regex, message.get("Message")):
                 LOGGER.debug("Unblock token invalid due to too many attempts")
                 return UNBLOCK_TOKEN_TOO_MANY_ATTEMPTS, {}
+
+        return None, None
+
+    def unblock_token_invalid_card_data(self, message: dict) -> (dict, dict):
+        LOGGER.debug("Checking if the error is unblock token invalid card data")
+        if message.get("Message"):
+            regex = re.compile(r"Dados do cartão não encontrado")
+            if re.match(regex, message.get("Message")):
+                LOGGER.debug("Unblock token invalid card data")
+                return UNBLOCK_INVALID_DATA_CARD, {}
 
         return None, None
