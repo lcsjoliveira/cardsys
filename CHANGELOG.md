@@ -4,6 +4,10 @@ All notable changes to CardSys project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## Release [0.20.9] - 2021-07-06
+### Fixed
+- Change to return empty string when receiving zero card on invoice [Lucas Oliveira](https://github.com/lcsjoliveira)
+
 ## Release [0.20.8] - 2021-06-28
 ### Changed
 - Revert API Proxy url 2 to normal one in get card contact [Leonardo Said](https://github.com/leonardosaid)
