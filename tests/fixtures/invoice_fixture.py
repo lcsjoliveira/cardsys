@@ -357,7 +357,7 @@ DMCARD_INVOICES_RESPONSE_PARSED = [
                 "date": "20/08/2020"
             },
             {
-                "card": "0000",
+                "card": "",
                 "type": "d",
                 "description": "ANUIDADE REDUZIDA (ECOFATURA)",
                 "value": 8.9,
@@ -365,7 +365,7 @@ DMCARD_INVOICES_RESPONSE_PARSED = [
                 "date": "01/09/2020"
             },
             {
-                "card": "0000",
+                "card": "",
                 "type": "d",
                 "description": "ENCARGOS DE ROTATIVO",
                 "value": 1.66,
@@ -373,7 +373,7 @@ DMCARD_INVOICES_RESPONSE_PARSED = [
                 "date": "01/09/2020"
             },
             {
-                "card": "0000",
+                "card": "",
                 "type": "d",
                 "description": "JUROS DE MORA",
                 "value": 0.09,
@@ -381,7 +381,7 @@ DMCARD_INVOICES_RESPONSE_PARSED = [
                 "date": "01/09/2020"
             },
             {
-                "card": "0000",
+                "card": "",
                 "type": "d",
                 "description": "MULTA DE MORA",
                 "value": 1.42,
@@ -966,7 +966,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
                 "date": "17/12/2020"
             },
             {
-                "card": "0000",
+                "card": "",
                 "type": "d",
                 "description": "ENCARGOS DE ROTATIVO",
                 "value": 135.85,
@@ -974,7 +974,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
                 "date": "24/12/2020"
             },
             {
-                "card": "0000",
+                "card": "",
                 "type": "d",
                 "description": "JUROS DE MORA",
                 "value": 7.17,
@@ -982,7 +982,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
                 "date": "24/12/2020"
             },
             {
-                "card": "0000",
+                "card": "",
                 "type": "d",
                 "description": "MULTA DE MORA",
                 "value": 13.87,
@@ -990,7 +990,7 @@ EXPECTED_INVOICES_REVOLVED_RESULT = [
                 "date": "24/12/2020"
             },
             {
-                "card": "0000",
+                "card": "",
                 "type": "d",
                 "description": "TARIFA DE ACIONAMENTO",
                 "value": 4.99,

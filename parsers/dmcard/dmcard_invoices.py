@@ -100,7 +100,7 @@ class DMCardInvoicesParser:
 
     def __transaction_parser(self, transaction: dict) -> dict:
         return {
-            'card': transaction.get('cartao'),
+            'card': transaction.get('cartao') if transaction.get('cartao') != '0000' else '',
             'type': transaction.get('tipoLancamento').lower(),
             'description': transaction.get('descricao'),
             'value': float(transaction.get('valor')),
