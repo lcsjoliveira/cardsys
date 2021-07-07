@@ -5,7 +5,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## Release [0.20.9] - 2021-07-06
 ### Changed
-- Update CHANGELOG.md [Mateus Souza](https://github.com/mateusmsouza)
+- Update swagger [Mateus Souza](https://github.com/mateusmsouza)
 
 ## Release [0.20.8] - 2021-06-28
 ### Changed
