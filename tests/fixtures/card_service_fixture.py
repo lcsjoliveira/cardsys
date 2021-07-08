@@ -392,10 +392,10 @@ CARD_LIST_CLIENT_Q = [
 ]
 
 DETAILS_EXPECTED = {
-    'ecoinvoice': {
-        'digital_company': False,
-        'active': True
-    },
+    # 'ecoinvoice': {
+    #     'digital_company': False,
+    #     'active': True
+    # },
     'blocked_password': False,
     'contact': {
         'phone': '2799*****97',
