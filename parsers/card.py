@@ -200,10 +200,10 @@ class CardParser:
 
     def get_details(self, response: dict, contact: dict) -> dict:
         return {
-            # 'ecoinvoice': {
-            #    'digital_company': response.get('always_bill_by_email'),
-            #    'active': response.get('bill_by_email_active')
-            # },
+            'ecoinvoice': {
+                'digital_company': response.get('always_bill_by_email'),
+                'active': response.get('bill_by_email_active')
+            },
             'blocked_password': response.get('blocked_password'),
             'contact': contact
         }

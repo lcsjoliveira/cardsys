@@ -298,4 +298,9 @@ class CardService:  # pylint: disable=R0904
         #    card_id=card_id,
         #    tax_id=tax_id
         # )
-        return CardParser().get_details(response={}, contact=contact)
+        response = {
+            'always_bill_by_email': True,
+            'bill_by_email_active': True,
+            'blocked_password': False
+        }
+        return CardParser().get_details(response=response, contact=contact)
