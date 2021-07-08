@@ -14,7 +14,7 @@ from services.card_service import (
     CardService,
     RetrieveCardFailedException
 )
-from services.dmcard_contact import DMCardContactService
+# from services.dmcard_contact import DMCardContactService
 from tests.fixtures.card_service_fixture import CARD_LIST, CARD_LIST_CLIENT_L
 from utils.system_messages import (
     TEMPORARY_PASSWORD_ALREADY_SENT,
@@ -329,7 +329,7 @@ class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
             )
         card_list_mock.assert_called()
 
-    def test_get_details_successfully(self):
+    #   def test_get_details_successfully(self):
         # details_mock = self.mocker.patch.object(
         #     Requests,
         #     'get',
@@ -339,18 +339,18 @@ class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
         #         'blocked_password': False
         #     }
         # )
-        card_list_mock = self.mocker.patch.object(
-            DMCardConnection,
-            'get_cards',
-            return_value=CARD_LIST_CLIENT_L
-        )
-        card_contact_mock = self.mocker.patch.object(
-            DMCardContactService,
-            'get_card_contact',
-            return_value={
-                'phone': '2799*****97',
-                'email': 'and************@gm***.com'
-            })
+        # card_list_mock = self.mocker.patch.object(
+        #     DMCardConnection,
+        #     'get_cards',
+        #     return_value=CARD_LIST_CLIENT_L
+        # )
+        # card_contact_mock = self.mocker.patch.object(
+        #     DMCardContactService,
+        #     'get_card_contact',
+        #     return_value={
+        #         'phone': '2799*****97',
+        #         'email': 'and************@gm***.com'
+        #     })
         # card_id = '2550567_4533765'
         # tax_id = '64085946030'
         # card_interface = CardService()
