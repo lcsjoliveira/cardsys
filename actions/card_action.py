@@ -931,3 +931,53 @@ class CardAction:
                 status_code=500,
                 token=account_data.get('token')
             )
+
+    @require_authentication
+    async def update_email(self, request, account_data):
+        try:
+            LOGGER.info('Start ecoinvoice email update')
+
+            tax_id = account_data["account"]["tax_id"]
+            card_id = request.path_params.get('card_id')
+
+            body = await request.json()
+
+            CardService().update_email(
+                tax_id=tax_id,
+                card_id=card_id,
+                email=body.get("email")
+            )
+
+            LOGGER.info('Card email has been updated')
+            return response_generator.generate(
+                status_code=200,
+                token=account_data.get('token')
+            )
+        except InvalidFieldValueError as error:
+            LOGGER.info("Invalid value to field email")
+            return response_generator.generate(
+                message=[INVALID_PAYLOAD],
+                status_code=422,
+                token=account_data.get('token')
+            )
+        except DoesNotBelongException:
+            LOGGER.debug('Card id does not belong to the user')
+            return response_generator.generate(
+                message=[CARD_NOT_FOUND],
+                status_code=404
+            )
+        except ServerException:
+            LOGGER.critical('The server card update email is currently unavailable')
+            return response_generator.generate(
+                message=[SERVICE_UNAVAILABLE],
+                status_code=503,
+                token=account_data.get('token')
+            )
+        except Exception:
+            LOGGER.debug(traceback.format_exc())
+            LOGGER.critical('Unknow error on card update email')
+            return response_generator.generate(
+                message=[CRITICAL_ERROR],
+                status_code=500,
+                token=account_data.get('token')
+            )
