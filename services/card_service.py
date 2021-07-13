@@ -307,7 +307,7 @@ class CardService:  # pylint: disable=R0904
         if card_id not in card_ids:
             raise DoesNotBelongException
 
-        DMParser().card_id_to_dmcard(card_id=card_id)
+        card_id = DMParser().card_id_to_dmcard(card_id=card_id)
 
         dmcard_connection = DMCardConnection(settings.DM_CARD_PROXY_API_URL)
 
