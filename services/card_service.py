@@ -301,8 +301,8 @@ class CardService:  # pylint: disable=R0904
         return CardParser().get_details(response=response, contact=contact)
 
     def update_email(self, card_id: str, tax_id: str, email: str) -> dict:
-        card_list = self.get_customer_cards_by_tax_id(tax_id=tax_id)
         PayloadValidation.check_email(email=str(email))
+        card_list = self.get_customer_cards_by_tax_id(tax_id=tax_id)
         card_ids = {card.get('id') for card in card_list}
         if card_id not in card_ids:
             raise DoesNotBelongException
