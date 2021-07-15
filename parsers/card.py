@@ -11,7 +11,6 @@ from utils.system_messages import (
 )
 
 TEMPORARY_BLOCK = "temporary_block"
-INACTIVE = "inactive"
 BLOCKED = "blocked"
 ACTIVE = "active"
 LEGAL_CARD_STATUS = 'legal'
