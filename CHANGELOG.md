@@ -4,6 +4,10 @@ All notable changes to CardSys project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## Release [0.20.10] - 2021-07-15
+### Fixed
+- Change log level in increase limit endpoint [Carlos Oliveira](https://github.com/CarlosEDSO)
+
 ## Release [0.20.9] - 2021-07-06
 ### Fixed
 - Change to return empty string when receiving zero card on invoice [Lucas Oliveira](https://github.com/lcsjoliveira)
