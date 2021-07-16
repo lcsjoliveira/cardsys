@@ -62,7 +62,7 @@ class CardServiceValidatePasswordTest(unittest.TestCase):  # pylint: disable=too
     def test_validate_password_invalid_password(self):
         card_mock = self.mocker.patch.object(
             Requests,
-            'get',
+            'post',
             return_value={'IsValid': False}
 
         )
@@ -85,7 +85,7 @@ class CardServiceValidatePasswordTest(unittest.TestCase):  # pylint: disable=too
     def test_validate_password_valid_password(self):
         card_mock = self.mocker.patch.object(
             Requests,
-            'get',
+            'post',
             return_value={'IsValid': True}
 
         )
@@ -114,7 +114,7 @@ class CardServiceValidatePasswordTest(unittest.TestCase):  # pylint: disable=too
         )
         card_mock = self.mocker.patch.object(
             Requests,
-            'get',
+            'post',
             side_effect=RequestError(
                 code='400',
                 body=''
@@ -139,7 +139,7 @@ class CardServiceValidatePasswordTest(unittest.TestCase):  # pylint: disable=too
         )
         card_mock = self.mocker.patch.object(
             Requests,
-            'get',
+            'post',
             return_value={'Message': 'Cartão inválido! Entre em contato com o SAC.'}
         )
 
