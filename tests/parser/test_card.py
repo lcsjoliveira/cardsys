@@ -41,15 +41,6 @@ class CardParserTest(unittest.TestCase):  # pylint: disable=R0904
 
         assert cards[0]["status"] == "temporary_block"
 
-    def test_dmcard_parser_client_q_103_has_status_inactive(self):
-        card_parser = CardParser()
-
-        cards = card_parser.cards_list(
-            card_list=CARD_LIST_CLIENT_Q_103
-        )
-
-        assert cards[0]["status"] == "inactive"
-
     def test_dmcard_parser_client_u_has_status_audit(self):
         card_parser = CardParser()
 

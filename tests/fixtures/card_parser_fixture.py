@@ -392,7 +392,7 @@ ORDERED_RESULT = [
         "used_limit": 0,
         "company_id": 282,
         "company_name": "SUPERMERCADO PORECATU",
-        "status": "inactive",
+        "status": "blocked_client",
         "card_type": "PL",
         "provisional_card_link": "",
         "is_provisional": False,

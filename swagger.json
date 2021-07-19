@@ -3389,8 +3389,18 @@
             "type": "string"
           },
           "status": {
-            "description": "status B means blocked and status L means that the card is not blocked",
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "active",
+              "temporary_block",
+              "overdue_alert",
+              "limit_alert",
+              "security_lock",
+              "blocked_client",
+              "audit",
+              "legal",
+              "blocked"
+            ]
           },
           "password_created": {
             "description": "card password created",
