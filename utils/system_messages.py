@@ -106,3 +106,4 @@ INVOICE_ACQUIRED = {
     'code': 'I034',
     'message': 'Ecoinvoice acquired!'
 }
+INVALID_PAYLOAD = {"code": "E002", "message": "Invalid payload"}

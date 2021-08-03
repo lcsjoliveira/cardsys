@@ -3,6 +3,10 @@ All notable changes to CardSys project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Release [0.21.0] - 2021-07-13
+### Changed
+- Add ecoinvoice email update [Hugo Silva](https://github.com/hugoferreiras)
+
 ## Release [0.20.13] - 2021-07-16
 ### Changed
 - Change in endpoint integration validate password with proxy API [Lucas Oliveira](https://github.com/lcsjoliveira)
@@ -16,6 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Error code correction [Lucas Oliveira](https://github.com/lcsjoliveira)
 
 ## Release [0.20.10] - 2021-07-06
+
 ### Changed
 - Update swagger [Mateus Souza](https://github.com/mateusmsouza)
 
