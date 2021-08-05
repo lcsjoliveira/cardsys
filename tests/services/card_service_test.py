@@ -1,5 +1,6 @@
-import unittest
 import json
+import unittest
+
 import pytest
 from requests import Response
 from utilslib.connections.base_request import Requests
@@ -196,10 +197,10 @@ class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
     def test_temporary_password_already_sent(self):
         response = Response()
         response.status_code = 200
-        response._content = json.dumps({
+        response._content = json.dumps({  # pylint: disable=protected-access
             'status': False,
             'mensagem': 'A contra-senha já foi enviada. \n'
-            'Caso não tenha recebido, entre em contato com o 0800 702 5004'
+                        'Caso não tenha recebido, entre em contato com o 0800 702 5004'
         }, indent=2).encode('utf-8')
         card_mock = self.mocker.patch.object(
             Requests,
@@ -223,7 +224,7 @@ class CardServiceTest(unittest.TestCase):  # pylint: disable=R0904
     def test_temporary_password_successfully_sent(self):
         response = Response()
         response.status_code = 200
-        response._content = json.dumps({
+        response._content = json.dumps({  # pylint: disable=protected-access
             'status': True,
             'mensagem': 'Caso não receba a contra-senha em até 10 minutos, entre em contato com o nosso SAC pelo chat.'
         }, indent=2).encode('utf-8')
