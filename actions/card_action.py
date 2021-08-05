@@ -3,9 +3,10 @@ import logging
 import traceback
 from datetime import datetime
 
-from starlette.responses import JSONResponse
 from authlib.authlib import require_authentication
+from starlette.responses import JSONResponse
 from utilslib import response_generator
+from utilslib.exceptions.database import RedisConnectionError
 from utilslib.exceptions.server import (
     RequestError,
     ServerException
@@ -15,7 +16,6 @@ from utilslib.exceptions.validations import (
     RequiredFieldsError
 )
 
-from utilslib.exceptions.database import RedisConnectionError
 from exceptions.card import RetrieveCardFailedException, DoesNotBelongException, TokenSmsExpiredException
 from exceptions.dmcard import (
     RecentlyChangedDueDate,
