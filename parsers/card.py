@@ -11,13 +11,22 @@ from utils.system_messages import (
 )
 
 TEMPORARY_BLOCK = "temporary_block"
-INACTIVE = "inactive"
 BLOCKED = "blocked"
 ACTIVE = "active"
 LEGAL_CARD_STATUS = 'legal'
 AUDITION_CARD_STATUS = 'audit'
 BLOCKED_CLIENT = 'blocked_client'
 CANCELED_CARD_STATUS = 'canceled'
+OVERDUE_ALERT = 'overdue_alert'
+LIMIT_ALERT = 'limit_alert'
+SECURITY_LOCK = 'security_lock'
+
+CLIENT_BLOCKED_REASONS_CODE = {
+    TEMPORARY_BLOCK: [100, 102],
+    OVERDUE_ALERT: [2, 4, 5],
+    LIMIT_ALERT: [3],
+    SECURITY_LOCK: [6, 16, 17, 18, 19, 20]
+}
 
 CARD_STATUS_TO_HIDE = [CANCELED_CARD_STATUS]
 
@@ -162,12 +171,18 @@ class CardParser:
 
         elif client_status == BLOCKED_CLIENT_STATUS:
             LOGGER.info('Client blocked')
-            if client_status_reason in [100, 102]:
+            if client_status_reason in CLIENT_BLOCKED_REASONS_CODE[TEMPORARY_BLOCK]:
                 LOGGER.debug('Temporary block')
                 parsed_status = TEMPORARY_BLOCK
-            elif client_status_reason == 103:
-                LOGGER.debug('Inactive block')
-                parsed_status = INACTIVE
+            elif client_status_reason in CLIENT_BLOCKED_REASONS_CODE[OVERDUE_ALERT]:
+                LOGGER.debug('Overdue alert')
+                parsed_status = OVERDUE_ALERT
+            elif client_status_reason in CLIENT_BLOCKED_REASONS_CODE[LIMIT_ALERT]:
+                LOGGER.debug('Limit alert')
+                parsed_status = LIMIT_ALERT
+            elif client_status_reason in CLIENT_BLOCKED_REASONS_CODE[SECURITY_LOCK]:
+                LOGGER.debug('security_lock')
+                parsed_status = SECURITY_LOCK
             else:
                 LOGGER.debug('Blocked with no reason handle')
                 parsed_status = BLOCKED_CLIENT

@@ -369,7 +369,7 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
         """
         try:
             LOGGER.debug('Validate card password')
-            response = self.get(
+            response = self.post(
                 url=f'{settings.DM_CARD_PROXY_API_5_URL}/associados/{tax_id}/cartoes/{card_id}/validarsenha',
                 json=payload
             )
@@ -505,4 +505,33 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
 
         except Exception as error:
             LOGGER.critical("Unkown error on DMCard Api proxy subscribe ecoinvoice endpoint")
+            raise ServerException from error
+
+    def update_email(self, tax_id: str, card_id: str, email: str) -> bool:
+        """
+        Exceptions:
+            - utilslib.exceptions.server.RequestError: Raises when response is different of the expected
+            - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
+        """
+        try:
+            LOGGER.debug(f'Updatting card {card_id} email')
+
+            self.put(
+                url=f'{settings.DM_CARD_PROXY_API_3_URL}/associados/{tax_id}/cartoes/{card_id}/alteraremail',
+                json={
+                    "Email": email
+                }
+            )
+
+            return True
+
+        except RequestError as error:
+            raise error
+
+        except ServerException as error:
+            LOGGER.debug("DMCard Api proxy to update ecoinvoice email endpoint is off")
+            raise error
+
+        except Exception as error:
+            LOGGER.critical("Unkown error on DMCard Api proxy update ecoinvoice email endpoint")
             raise ServerException from error

@@ -1,3 +1,4 @@
+import re
 from utilslib.exceptions.validations import InvalidFieldValueError
 from utilslib.validations.base_validations import BaseValidations
 
@@ -85,4 +86,12 @@ class PayloadValidation:
         if invalid_fields:
             raise InvalidFieldValueError(invalid_fields)
 
+        return True
+
+    @staticmethod
+    def check_email(email: str):
+        email_regex = re.compile(r'^[a-zA-Z0-9+._%\-+]{1,256}@[a-zA-Z0-9][a-zA-Z0-9\-]{0,64}'
+                                 r'(\.[a-zA-Z0-9][a-zA-Z0-9\-]{0,25})+')
+        if not bool(email_regex.match(email)):
+            raise InvalidFieldValueError()
         return True

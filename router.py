@@ -102,5 +102,10 @@ class Router:
                 f'{BASE_PATH}/card/{{card_id}}/ecoinvoice',
                 CardAction().subscribe_ecoinvoice,
                 methods=['POST']
+            ),
+            Route(
+                f'{BASE_PATH}/card/{{card_id}}/email',
+                CardAction().update_email,
+                methods=['PATCH']
             )
         ]

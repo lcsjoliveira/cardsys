@@ -368,27 +368,29 @@ INVOICE_CARDS = [
     }
 ]
 
+CARD_CLIENT_Q = {
+    "account_id": 2618783,
+    "card_type": "PL",
+    "provisional_card_link": "https://www.cachemonet.com",
+    "invoice_expiration_date": "11/06",
+    "closing_invoice_date": "27/05",
+    "id": "8350367:2533563",
+    "card": "7733 **** **** 4137",
+    "created_at": "2021-04-09T15:01:25.939Z",
+    "better_shop_day": 8,
+    "total_limit": 600,
+    "used_limit": 100,
+    "company_id": 525,
+    "company_name": "DISCO SUPERMERCADOS",
+    "status": "L",
+    "client_status": "Q",
+    "client_status_reason": 9,
+    "is_provisional": False,
+    "expiration_date": "1250"
+}
+
 CARD_LIST_CLIENT_Q = [
-    {
-        "account_id": 2618783,
-        "card_type": "PL",
-        "provisional_card_link": "https://www.cachemonet.com",
-        "invoice_expiration_date": "11/06",
-        "closing_invoice_date": "27/05",
-        "id": "8350367:2533563",
-        "card": "7733 **** **** 4137",
-        "created_at": "2021-04-09T15:01:25.939Z",
-        "better_shop_day": 8,
-        "total_limit": 600,
-        "used_limit": 100,
-        "company_id": 525,
-        "company_name": "DISCO SUPERMERCADOS",
-        "status": "L",
-        "client_status": "Q",
-        "client_status_reason": 9,
-        "is_provisional": False,
-        "expiration_date": "1250"
-    }
+    CARD_CLIENT_Q
 ]
 
 DETAILS_EXPECTED = {

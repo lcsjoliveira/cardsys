@@ -45,7 +45,7 @@ PASSWORD_BLOCKED_TOO_MANY_ATTEMPTS = {'code': 'E254', 'message': 'Password block
                                                                  'attempts'}
 TEMPORARY_PASSWORD_SUCCESSFULLY_SENT = {'code': 'I030', 'message': 'Temporary password successfully sent'}
 TEMPORARY_PASSWORD_ALREADY_SENT = {'code': 'I031', 'message': 'Temporary password already sent'}
-INVALID_VALUE = {'code': 'E153', 'message': 'Invalid value to key'}
+INVALID_VALUE = {'code': 'E075', 'message': 'Invalid value to key'}
 MISSING_REQUIRED_FIELDS = {'code': 'E019', 'message': 'Missing required field'}
 CARD_CONTACT_NOT_FOUND = {'code': 'E245', 'message': 'Card contact data not found'}
 UNABLE_TO_CHANGE_PASSWORD = {'code': 'E246', 'message': 'Unable to change password'}
@@ -106,3 +106,4 @@ INVOICE_ACQUIRED = {
     'code': 'I034',
     'message': 'Ecoinvoice acquired!'
 }
+INVALID_PAYLOAD = {"code": "E002", "message": "Invalid payload"}

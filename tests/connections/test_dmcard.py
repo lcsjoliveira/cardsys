@@ -98,6 +98,18 @@ class DmCardConnectionTest(unittest.TestCase):
                 tax_id=tax_id
             )
 
+    def test_update_email_success(self):
+        self.mocker.patch.object(DMCardConnection, 'put', return_value={})
+
+        dmcard_connection = DMCardConnection(host=settings.DM_CARD_PROXY_API_URL)
+        updated_email = dmcard_connection.update_email(
+            tax_id="vamosrezaropainosso",
+            card_id="cartão de brinks",
+            email="xaolincurandeirodeporco@imeio.com",
+        )
+
+        assert updated_email is True
+
     def test_subscrive_ecoinvoice_success(self):
         self.mocker.patch.object(DMCardConnection, 'put', return_value={})
 

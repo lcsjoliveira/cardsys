@@ -799,6 +799,9 @@
                   "type": "string"
                 }
               },
+              "required": [
+                "token"
+              ],
               "type": "object"
             }
           }
@@ -1056,6 +1059,10 @@
                   "type": "string"
                 }
               },
+              "required": [
+                "card_end",
+                "expiration_date"
+              ],
               "type": "object"
             }
           }
@@ -1827,7 +1834,7 @@
               "properties": {
                 "invoice_expiration": {
                   "example": 13,
-                  "type": "number"
+                  "type": "integer"
                 }
               },
               "required": [
@@ -1850,7 +1857,7 @@
                   "properties": {
                     "invoice_expiration": {
                       "description": "invoice expiration",
-                      "type": "number",
+                      "type": "integer",
                       "example": 15
                     }
                   }
@@ -2339,6 +2346,7 @@
             "name": "body",
             "required": true,
             "schema": {
+              "type": "object",
               "properties": {
                 "new_password": {
                   "example": "325445",
@@ -2349,7 +2357,10 @@
                   "type": "string"
                 }
               },
-              "type": "object"
+              "required": [
+                "new_password",
+                "current_password"
+              ]
             }
           }
         ],
@@ -2542,9 +2553,17 @@
                 },
                 "type": {
                   "example": "sms",
-                  "type": "string"
+                  "type": "string",
+                  "enum": [
+                    "sms",
+                    "email"
+                  ]
                 }
-              }
+              },
+              "required": [
+                "card_end",
+                "type"
+              ]
             }
           }
         ],
@@ -2699,7 +2718,10 @@
                   "example": "123123",
                   "type": "string"
                 }
-              }
+              },
+              "required": [
+                "password"
+              ]
             }
           }
         ],
@@ -2969,6 +2991,7 @@
                   "properties": {
                     "value": {
                       "type": "number",
+                      "format": "float",
                       "example": 200
                     }
                   }
@@ -3012,7 +3035,7 @@
                   "type": "object",
                   "properties": {
                     "days": {
-                      "type": "number",
+                      "type": "integer",
                       "example": 90
                     }
                   }
@@ -3157,21 +3180,25 @@
           "total": {
             "description": "total invoice",
             "type": "number",
+            "format": "float",
             "example": 263.88
           },
           "paid": {
             "description": "paid invoice",
             "type": "number",
-            "example": 123
+            "format": "float",
+            "example": 123.23
           },
           "minimum": {
             "description": "minimun invoice",
             "type": "number",
+            "format": "float",
             "example": 83.2
           },
           "amount_due": {
             "description": "amount due invoice",
             "type": "number",
+            "format": "float",
             "example": 123.45
           },
           "status": {
@@ -3209,6 +3236,27 @@
             "type": "array",
             "items": {
               "type": "object",
+              "properties": {
+                "card": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "number",
+                  "format": "float"
+                },
+                "invoice_code": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": "string"
+                }
+              },
               "example": {
                 "card": "9666",
                 "type": "c",
@@ -3231,11 +3279,11 @@
         },
         "total_time": {
           "description": "total time",
-          "type": "number"
+          "type": "integer"
         },
         "time_left": {
           "description": "time left",
-          "type": "number"
+          "type": "integer"
         }
       },
       "example": {
@@ -3251,17 +3299,17 @@
         "properties": {
           "invoice_expiration": {
             "description": "invoice expiration",
-            "type": "number",
+            "type": "integer",
             "example": 15
           },
           "better_shop_day": {
             "description": "best day to buy",
-            "type": "number",
+            "type": "integer",
             "example": 5
           },
           "invoice_closing": {
             "description": "card invoice closing",
-            "type": "number",
+            "type": "integer",
             "example": 10
           },
           "invoice_expiration_editing": {
@@ -3317,28 +3365,42 @@
           },
           "better_shop_day": {
             "description": "best day to buy",
-            "type": "number",
+            "type": "integer",
             "example": 3
           },
           "total_limit": {
             "description": "card total limit",
-            "type": "number"
+            "type": "number",
+            "format": "float",
+            "example": 2.32
           },
           "used_limit": {
             "description": "card limit already used",
-            "type": "number"
+            "type": "number",
+            "format": "float",
+            "example": 23.43
           },
           "company_id": {
             "description": "company id that the belongs to",
-            "type": "number"
+            "type": "integer"
           },
           "company_name": {
             "description": "company name that the belongs to",
             "type": "string"
           },
           "status": {
-            "description": "status B means blocked and status L means that the card is not blocked",
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "active",
+              "temporary_block",
+              "overdue_alert",
+              "limit_alert",
+              "security_lock",
+              "blocked_client",
+              "audit",
+              "legal",
+              "blocked"
+            ]
           },
           "password_created": {
             "description": "card password created",
@@ -3395,20 +3457,24 @@
         },
         "better_shop_day": {
           "description": "best day to buy",
-          "type": "number",
+          "type": "integer",
           "example": 3
         },
         "total_limit": {
           "description": "card total limit",
-          "type": "number"
+          "type": "number",
+          "format": "float",
+          "example": 20.03
         },
         "used_limit": {
           "description": "card limit already used",
-          "type": "number"
+          "type": "number",
+          "format": "float",
+          "example": 34
         },
         "company_id": {
           "description": "company id that the belongs to",
-          "type": "number"
+          "type": "integer"
         },
         "company_name": {
           "description": "company name that the belongs to",

@@ -304,3 +304,20 @@ class CardService:  # pylint: disable=R0904
             'blocked_password': False
         }
         return CardParser().get_details(response=response, contact=contact)
+
+    def update_email(self, card_id: str, tax_id: str, email: str) -> dict:
+        PayloadValidation.check_email(email=str(email))
+        card_list = self.get_customer_cards_by_tax_id(tax_id=tax_id)
+        card_ids = {card.get('id') for card in card_list}
+        if card_id not in card_ids:
+            raise DoesNotBelongException
+
+        card_id = DMParser().card_id_to_dmcard(card_id=card_id)
+
+        dmcard_connection = DMCardConnection(settings.DM_CARD_PROXY_API_URL)
+
+        dmcard_connection.update_email(
+            card_id=card_id,
+            tax_id=tax_id,
+            email=email,
+        )
