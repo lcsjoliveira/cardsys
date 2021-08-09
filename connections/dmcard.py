@@ -323,7 +323,7 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
                 return response_body.get('status')
             LOGGER.error('Unexpected response from DMCard Api proxy temporary password')
             LOGGER.debug(response_body)
-            raise RequestError(code=200, body=response_body)
+            raise RequestError(code=response.status_code, body=response_body)
 
         except RequestError as error:
             raise error
