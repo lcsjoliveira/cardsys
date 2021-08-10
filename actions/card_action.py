@@ -820,6 +820,17 @@ class CardAction:
                 token=account_data.get('token')
             )
 
+        except RequestError as error:
+            LOGGER.warning('DMCard server respond with a error')
+            message, data = DMCardParser.error_message(error.body)
+
+            return response_generator.generate(
+                data=data,
+                message=[message],
+                status_code=422,
+                token=account_data.get('token')
+            )
+
         except ServerException:
             LOGGER.critical('The server card get contact or subscribe ecoinvoice is currently unavailable')
             return response_generator.generate(
