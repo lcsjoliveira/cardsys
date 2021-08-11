@@ -24,7 +24,8 @@ from utils.system_messages import (
     UNBLOCK_PERMANENT_ONE_ATTEMPT,
     UNBLOCK_PERMANENT_TWO_ATTEMPTS,
     UNBLOCK_TOKEN_TOO_MANY_ATTEMPTS,
-    UNBLOCK_INVALID_DATA_CARD
+    UNBLOCK_INVALID_DATA_CARD,
+    ECOINVOICE_NOT_POSSIBLE
 )
 
 LOGGER = logging.getLogger("sLogger")
@@ -328,5 +329,15 @@ class ErrorMessage:  # pylint: disable=R0904
             if re.match(regex, message.get("Message")):
                 LOGGER.debug("Unblock token invalid card data")
                 return UNBLOCK_INVALID_DATA_CARD, {}
+
+        return None, None
+
+    def ecoinvoice_not_possible(self, message: dict) -> (dict, dict):
+        LOGGER.debug("Checking if the error is in ecoinvoice")
+        if message.get("Message"):
+            regex = re.compile(r"No momento não foi possível aderir a ecofatura.")
+            if re.match(regex, message.get("Message")):
+                LOGGER.debug("Ecoinvoice not possible")
+                return ECOINVOICE_NOT_POSSIBLE, {}
 
         return None, None

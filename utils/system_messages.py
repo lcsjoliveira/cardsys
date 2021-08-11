@@ -107,3 +107,4 @@ INVOICE_ACQUIRED = {
     'message': 'Ecoinvoice acquired!'
 }
 INVALID_PAYLOAD = {"code": "E002", "message": "Invalid payload"}
+ECOINVOICE_NOT_POSSIBLE = {'code': 'E295', 'message': 'Unable to join eco-invoice'}
