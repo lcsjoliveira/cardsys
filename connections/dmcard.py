@@ -1,3 +1,4 @@
+import json
 import logging
 from typing import List, Dict
 
@@ -11,9 +12,8 @@ import settings
 from exceptions.dmcard import RecentlyChangedDueDate
 from parsers.dmcard.error import ErrorMessage
 
+STATUS_CODE_OK = 200
 LOGGER = logging.getLogger('sLogger')
-SUCCESSFULLY = 'Caso não receba a contra-senha em até 10 minutos, entre em contato com o nosso SAC pelo chat.'
-ALREADY = 'A contra-senha já foi enviada. \nCaso não tenha recebido, entre em contato com o 0800 702 5004'
 RESULT_DESCRIPTION_START = 'Parabéns! O aumento de limite do seu cartão foi aprovado e você recebeu um acréscimo de R$'
 EXPIRATION_DAY_DESCRIPTION = 'Seu vencimento já foi alterado recentemente. Você poderá alterar novamente a partir do ' \
                              'dia '
@@ -314,14 +314,16 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
             LOGGER.debug('Card temporary password')
             response = self.get(
                 url=f'{self.host}/associados/{tax_id}/cartoes/{card_id}/contrasenha',
-                json=payload
+                json=payload,
+                format_response=False
             )
-            if response.get('mensagem') == SUCCESSFULLY or response.get('mensagem') == ALREADY:
+            response_body = json.loads(response.text)
+            if response.status_code == STATUS_CODE_OK:
                 LOGGER.debug('Temporary password at DMCard Api proxy successfully')
-                return response.get('status')
+                return response_body.get('status')
             LOGGER.error('Unexpected response from DMCard Api proxy temporary password')
-            LOGGER.debug(response)
-            raise RequestError(code=200, body=response)
+            LOGGER.debug(response_body)
+            raise RequestError(code=response.status_code, body=response_body)
 
         except RequestError as error:
             raise error
