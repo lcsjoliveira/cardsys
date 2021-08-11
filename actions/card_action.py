@@ -48,7 +48,8 @@ from utils.system_messages import (
     PASSWORD_VALIDATION_IS_REQUIRED,
     TOKEN_SMS_EXPIRED,
     TOKEN_SMS_SENT,
-    INVOICE_ACQUIRED
+    INVOICE_ACQUIRED,
+    INVALID_PAYLOAD
 )
 
 LOGGER = logging.getLogger('sLogger')
@@ -953,7 +954,7 @@ class CardAction:
                 status_code=200,
                 token=account_data.get('token')
             )
-        except InvalidFieldValueError as error:
+        except InvalidFieldValueError:
             LOGGER.info("Invalid value to field email")
             return response_generator.generate(
                 message=[INVALID_PAYLOAD],
