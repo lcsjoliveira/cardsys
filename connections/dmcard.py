@@ -371,6 +371,8 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
         """
         try:
             LOGGER.debug('Validate card password')
+            LOGGER.debug(payload)
+            LOGGER.debug('Validate card password')
             response = self.post(
                 url=f'{settings.DM_CARD_PROXY_API_5_URL}/associados/{tax_id}/cartoes/{card_id}/validarsenha',
                 json=payload
