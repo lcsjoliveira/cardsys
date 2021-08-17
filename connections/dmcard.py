@@ -322,7 +322,6 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
                 LOGGER.debug('Temporary password at DMCard Api proxy successfully')
                 return response_body.get('status')
             LOGGER.error('Unexpected response from DMCard Api proxy temporary password')
-            LOGGER.debug(response_body)
             raise RequestError(code=response.status_code, body=response_body)
 
         except RequestError as error:
@@ -370,9 +369,6 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
             - utilslib.exceptions.server.ServerException: Raises when fails to connect of the server
         """
         try:
-            LOGGER.debug('Validate card password')
-            LOGGER.debug(payload)
-            LOGGER.debug('Validate card password')
             response = self.post(
                 url=f'{settings.DM_CARD_PROXY_API_5_URL}/associados/{tax_id}/cartoes/{card_id}/validarsenha',
                 json=payload
