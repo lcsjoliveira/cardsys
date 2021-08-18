@@ -81,6 +81,7 @@ class DMCardParser:
             'validade': unblock_values.get('expiration_date'),
             'token': payload.get('token')
         }
+        LOGGER.debug(f"unblock_permanent_payload: {payload}")
         return payload
 
     def unblock_token_payload(self, payload: dict) -> dict:
