@@ -3,9 +3,10 @@ import logging
 import traceback
 from datetime import datetime
 
-from starlette.responses import JSONResponse
 from authlib.authlib import require_authentication
+from starlette.responses import JSONResponse
 from utilslib import response_generator
+from utilslib.exceptions.database import RedisConnectionError
 from utilslib.exceptions.server import (
     RequestError,
     ServerException
@@ -15,7 +16,6 @@ from utilslib.exceptions.validations import (
     RequiredFieldsError
 )
 
-from utilslib.exceptions.database import RedisConnectionError
 from exceptions.card import RetrieveCardFailedException, DoesNotBelongException, TokenSmsExpiredException
 from exceptions.dmcard import (
     RecentlyChangedDueDate,
@@ -48,7 +48,8 @@ from utils.system_messages import (
     PASSWORD_VALIDATION_IS_REQUIRED,
     TOKEN_SMS_EXPIRED,
     TOKEN_SMS_SENT,
-    INVOICE_ACQUIRED
+    INVOICE_ACQUIRED,
+    INVALID_PAYLOAD
 )
 
 LOGGER = logging.getLogger('sLogger')
@@ -820,6 +821,17 @@ class CardAction:
                 token=account_data.get('token')
             )
 
+        except RequestError as error:
+            LOGGER.warning('DMCard server respond with a error')
+            message, data = DMCardParser.error_message(error.body)
+
+            return response_generator.generate(
+                data=data,
+                message=[message],
+                status_code=422,
+                token=account_data.get('token')
+            )
+
         except ServerException:
             LOGGER.critical('The server card get contact or subscribe ecoinvoice is currently unavailable')
             return response_generator.generate(
@@ -953,7 +965,7 @@ class CardAction:
                 status_code=200,
                 token=account_data.get('token')
             )
-        except InvalidFieldValueError as error:
+        except InvalidFieldValueError:
             LOGGER.info("Invalid value to field email")
             return response_generator.generate(
                 message=[INVALID_PAYLOAD],

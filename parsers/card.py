@@ -20,7 +20,7 @@ CANCELED_CARD_STATUS = 'canceled'
 OVERDUE_ALERT = 'overdue_alert'
 LIMIT_ALERT = 'limit_alert'
 SECURITY_LOCK = 'security_lock'
-
+HIDDEN_CARD_NUMBER = '**** **** **** ****'
 CLIENT_BLOCKED_REASONS_CODE = {
     TEMPORARY_BLOCK: [100, 102],
     OVERDUE_ALERT: [2, 4, 5],
@@ -57,7 +57,6 @@ class CardParser:
             cards_parsed = self.__ordered_cards(cards_parsed)
             cards_parsed = self.__drop_duplicated_cards(cards_parsed)
             return cards_parsed
-
         return cards_parsed
 
     def __drop_duplicated_cards(self, cards_parsed: List[Dict]) -> List[Dict]:
@@ -113,10 +112,10 @@ class CardParser:
         LOGGER.debug('Response to from card dmcard')
 
         status = self.__get_status(card)
-
+        card_number = self.__hide_number_when_blocked(status, card)
         return {
             "id": self.card_id_to_response(card.get("id")),
-            "card": card.get("card"),
+            "card": card_number,
             "password_created": card.get("password_created"),
             "created_at": card.get("created_at"),
             "better_shop_day": card.get("better_shop_day"),
@@ -229,3 +228,10 @@ class CardParser:
             'blocked_password': response.get('blocked_password'),
             'contact': contact
         }
+
+    @staticmethod
+    def __hide_number_when_blocked(status: str, card: dict):
+        card_number = card.get("card")
+        if status == BLOCKED:
+            card_number = HIDDEN_CARD_NUMBER
+        return card_number

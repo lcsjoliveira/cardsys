@@ -1,3 +1,46 @@
+CARD_TO_HIDE_NUMBERS_AFTER_PARSE = {
+    "account_id": 1231212,
+    "id": "3232323:5331311",
+    "card": "6048 **** **** 6654",
+    "password_created": True,
+    "created_at": "2018-10-22T00:00:00",
+    "better_shop_day": 2,
+    "total_limit": 1000.00,
+    "used_limit": 0.00,
+    "company_id": 169,
+    "company_name": "MERCADINHO",
+    "status": "B",
+    "expiration_date": "1023",
+    "card_type": "PL",
+    "is_provisional": False,
+    "provisional_card_link": "",
+    "client_status": "L",
+    "client_status_reason": 8,
+    "invoice_expiration_date": "16/06",
+    "closing_invoice_date": "01/06"
+}
+
+CARD_BLOCKED_WITH_CLIENT_JURIDIC = {
+    "account_id": 1231212,
+    "id": "2959477:5331311",
+    "card": "6048 **** **** 3119",
+    "password_created": True,
+    "created_at": "2018-10-22T00:00:00",
+    "better_shop_day": 2,
+    "total_limit": 1000.00,
+    "used_limit": 0.00,
+    "company_id": 170,
+    "company_name": "SPANI ATACADISTA",
+    "status": "B",
+    "expiration_date": "1023",
+    "card_type": "PL",
+    "is_provisional": False,
+    "provisional_card_link": "",
+    "client_status": "J",
+    "client_status_reason": 103,
+    "invoice_expiration_date": "16/06",
+    "closing_invoice_date": "01/06"
+}
 CARD_LIST = [
     {
         "id": "2550567:4533769",
@@ -61,48 +104,8 @@ CARD_LIST = [
         "invoice_expiration_date": "16/06",
         "closing_invoice_date": "01/06"
     },
-    {
-        "account_id": 1231212,
-        "id": "3232323:5331311",
-        "card": "6048 **** **** 6654",
-        "password_created": True,
-        "created_at": "2018-10-22T00:00:00",
-        "better_shop_day": 2,
-        "total_limit": 1000.00,
-        "used_limit": 0.00,
-        "company_id": 169,
-        "company_name": "MERCADINHO",
-        "status": "B",
-        "expiration_date": "1023",
-        "card_type": "PL",
-        "is_provisional": False,
-        "provisional_card_link": "",
-        "client_status": "L",
-        "client_status_reason": 8,
-        "invoice_expiration_date": "16/06",
-        "closing_invoice_date": "01/06"
-    },
-    {
-        "account_id": 1231212,
-        "id": "2959477:5331311",
-        "card": "6048 **** **** 3119",
-        "password_created": True,
-        "created_at": "2018-10-22T00:00:00",
-        "better_shop_day": 2,
-        "total_limit": 1000.00,
-        "used_limit": 0.00,
-        "company_id": 170,
-        "company_name": "SPANI ATACADISTA",
-        "status": "B",
-        "expiration_date": "1023",
-        "card_type": "PL",
-        "is_provisional": False,
-        "provisional_card_link": "",
-        "client_status": "J",
-        "client_status_reason": 103,
-        "invoice_expiration_date": "16/06",
-        "closing_invoice_date": "01/06"
-    },
+    CARD_TO_HIDE_NUMBERS_AFTER_PARSE,
+    CARD_BLOCKED_WITH_CLIENT_JURIDIC,
     {
         "account_id": 2959477,
         "id": "2959477:5330239",
@@ -210,6 +213,11 @@ CARD_LIST = [
     }
 ]
 
+CARD_LIST_HIDDEN_BLOCK_CARD_NUMBER = [
+    CARD_TO_HIDE_NUMBERS_AFTER_PARSE,
+    CARD_BLOCKED_WITH_CLIENT_JURIDIC
+]
+
 ORDERED_RESULT = [
     {
         "id": "3513440_6402310",
@@ -289,7 +297,7 @@ ORDERED_RESULT = [
     },
     {
         "id": "3232323_5331311",
-        "card": "6048 **** **** 6654",
+        "card": "**** **** **** ****",
         "password_created": True,
         "created_at": "2018-10-22T00:00:00",
         "better_shop_day": 2,
