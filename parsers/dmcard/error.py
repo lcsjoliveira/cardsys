@@ -25,7 +25,8 @@ from utils.system_messages import (
     UNBLOCK_PERMANENT_TWO_ATTEMPTS,
     UNBLOCK_TOKEN_TOO_MANY_ATTEMPTS,
     UNBLOCK_INVALID_DATA_CARD,
-    ECOINVOICE_NOT_POSSIBLE
+    ECOINVOICE_NOT_POSSIBLE,
+    INVALID_EMAIL
 )
 
 LOGGER = logging.getLogger("sLogger")
@@ -339,5 +340,15 @@ class ErrorMessage:  # pylint: disable=R0904
             if re.match(regex, message.get("Message")):
                 LOGGER.debug("Ecoinvoice not possible")
                 return ECOINVOICE_NOT_POSSIBLE, {}
+
+        return None, None
+
+    def invalid_email(self, message: dict) -> (dict, dict):
+        LOGGER.debug("Checking if the error is in update email")
+        if message.get("Message"):
+            regex = re.compile(r"O e-mail informado é inválido. Informe um e-mail válido.")
+            if re.match(regex, message.get("Message")):
+                LOGGER.debug("Update email not possible")
+                return INVALID_EMAIL, {}
 
         return None, None
