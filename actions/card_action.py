@@ -967,6 +967,7 @@ class CardAction:
             )
 
         except RequestError as error:
+            LOGGER.debug(traceback.format_exc())
             LOGGER.warning('DMCard server respond with a error')
             message, data = DMCardParser.error_message(error.body)
 
