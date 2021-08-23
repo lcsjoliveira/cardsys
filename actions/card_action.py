@@ -965,6 +965,19 @@ class CardAction:
                 status_code=200,
                 token=account_data.get('token')
             )
+
+        except RequestError as error:
+            LOGGER.debug(traceback.format_exc())
+            LOGGER.warning('DMCard server respond with a error')
+            message, data = DMCardParser.error_message(error.body)
+
+            return response_generator.generate(
+                data=data,
+                message=[message],
+                status_code=422,
+                token=account_data.get('token')
+            )
+
         except InvalidFieldValueError:
             LOGGER.info("Invalid value to field email")
             return response_generator.generate(
