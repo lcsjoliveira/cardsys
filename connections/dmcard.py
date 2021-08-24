@@ -491,7 +491,8 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
 
             self.put(
                 url=f'{settings.DM_CARD_PROXY_API_3_URL}/associados/{tax_id}/cartoes/{card_id}/aderirecofatura',
-                json=payload
+                json=payload,
+                format_response=False
             )
 
             return True
