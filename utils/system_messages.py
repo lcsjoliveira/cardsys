@@ -50,7 +50,8 @@ MISSING_REQUIRED_FIELDS = {'code': 'E019', 'message': 'Missing required field'}
 CARD_CONTACT_NOT_FOUND = {'code': 'E245', 'message': 'Card contact data not found'}
 UNABLE_TO_CHANGE_PASSWORD = {
     'code': 'E246',
-    'message': 'It was not possible to change your password because your card is blocked'}
+    'message': 'It was not possible to change your password because your card is blocked'
+}
 INCREASE_LIMIT = {'code': 'I032', 'message': 'Limit increased by {value}'}
 UNABLE_TO_INCREASE_LIMIT_RECENT_REQUEST = {
     'code': 'E248',
