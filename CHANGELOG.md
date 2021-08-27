@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ## Release [0.21.5] - 2021-08-24
 ### Fixed
 - Json decode when subscreibe ecoinvoice [Hugo Silva](https://github.com/hugoferreiras)
+- Handle duplicated email at ecoinvoice [Hugo Silva](https://github.com/hugoferreiras)
 
 ## Release [0.21.4] - 2021-08-20
 ### Fixed
