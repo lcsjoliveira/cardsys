@@ -89,7 +89,7 @@ MUST_RENEW_PASSWORD_REGISTRATION = {
     'message': 'Dear customer, it is necessary to go to the store to perform (re) registration of your password. '
                'Any questions in contact with the SAC'
 }
-INVALID_CARD_PASSWORD = {'code': 'I033', 'message': 'Invalid password'}
+INVALID_CARD_PASSWORD = {'code': 'E156', 'message': 'Invalid password'}
 ONLY_ADMIN_ALLOWED = {'code': 'E247', 'message': 'Only administrator is allowed'}
 PASSWORD_VALIDATION_IS_REQUIRED = {
     'code': 'E261',
