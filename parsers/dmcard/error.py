@@ -26,7 +26,8 @@ from utils.system_messages import (
     UNBLOCK_TOKEN_TOO_MANY_ATTEMPTS,
     UNBLOCK_INVALID_DATA_CARD,
     ECOINVOICE_NOT_POSSIBLE,
-    INVALID_EMAIL
+    INVALID_EMAIL,
+    EMAIL_IS_ALREADY_IN_USE
 )
 
 LOGGER = logging.getLogger("sLogger")
@@ -350,5 +351,16 @@ class ErrorMessage:  # pylint: disable=R0904
             if re.match(regex, message.get("Message")):
                 LOGGER.debug("Update email not possible")
                 return INVALID_EMAIL, {}
+
+        return None, None
+
+    def in_use_email(self, message: dict) -> (dict, dict):
+        LOGGER.debug("Checking email already is used")
+        if message.get("Message"):
+            regex = re.compile(
+                r"O e-mail informado já encontra-se cadastrado em outro CPF, por gentileza informe outro e-mail.")
+            if re.match(regex, message.get("Message")):
+                LOGGER.debug("Update email not possible")
+                return EMAIL_IS_ALREADY_IN_USE, {}
 
         return None, None

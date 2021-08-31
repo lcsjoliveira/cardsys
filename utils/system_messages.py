@@ -112,3 +112,4 @@ INVOICE_ACQUIRED = {
 INVALID_PAYLOAD = {"code": "E002", "message": "Invalid payload"}
 ECOINVOICE_NOT_POSSIBLE = {'code': 'E295', 'message': 'Unable to join eco-invoice'}
 INVALID_EMAIL = {'code': 'E275', 'message': 'Email is invalid'}
+EMAIL_IS_ALREADY_IN_USE = {'code': 'E298', 'message': 'This email is used by another user, try with another email'}
