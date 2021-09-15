@@ -48,7 +48,10 @@ TEMPORARY_PASSWORD_ALREADY_SENT = {'code': 'I031', 'message': 'Temporary passwor
 INVALID_VALUE = {'code': 'E075', 'message': 'Invalid value to key'}
 MISSING_REQUIRED_FIELDS = {'code': 'E019', 'message': 'Missing required field'}
 CARD_CONTACT_NOT_FOUND = {'code': 'E245', 'message': 'Card contact data not found'}
-UNABLE_TO_CHANGE_PASSWORD = {'code': 'E246', 'message': 'Unable to change password'}
+UNABLE_TO_CHANGE_PASSWORD = {
+    'code': 'E246',
+    'message': 'It was not possible to change your password because your card is blocked'
+}
 INCREASE_LIMIT = {'code': 'I032', 'message': 'Limit increased by {value}'}
 UNABLE_TO_INCREASE_LIMIT_RECENT_REQUEST = {
     'code': 'E248',
@@ -86,7 +89,7 @@ MUST_RENEW_PASSWORD_REGISTRATION = {
     'message': 'Dear customer, it is necessary to go to the store to perform (re) registration of your password. '
                'Any questions in contact with the SAC'
 }
-INVALID_CARD_PASSWORD = {'code': 'I033', 'message': 'Invalid password'}
+INVALID_CARD_PASSWORD = {'code': 'E156', 'message': 'Invalid password'}
 ONLY_ADMIN_ALLOWED = {'code': 'E247', 'message': 'Only administrator is allowed'}
 PASSWORD_VALIDATION_IS_REQUIRED = {
     'code': 'E261',
@@ -108,3 +111,5 @@ INVOICE_ACQUIRED = {
 }
 INVALID_PAYLOAD = {"code": "E002", "message": "Invalid payload"}
 ECOINVOICE_NOT_POSSIBLE = {'code': 'E295', 'message': 'Unable to join eco-invoice'}
+INVALID_EMAIL = {'code': 'E275', 'message': 'Email is invalid'}
+EMAIL_IS_ALREADY_IN_USE = {'code': 'E298', 'message': 'This email is used by another user, try with another email'}

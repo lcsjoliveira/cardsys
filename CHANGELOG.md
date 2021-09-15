@@ -3,6 +3,27 @@ All notable changes to CardSys project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Release [0.21.8] - 2021-09-01
+### Fixed
+- Swagger update [Allan Santos](https://github.com/allsou)
+
+## Release [0.21.7] - 2021-08-26
+### Fixed
+- Correction in password change message [Lucas Oliveira](https://github.com/lcsjoliveira)
+
+## Release [0.21.6] - 2021-08-25
+### Fixed
+- Error code change to update email [Lucas Oliveira](https://github.com/lcsjoliveira)
+
+## Release [0.21.5] - 2021-08-24
+### Fixed
+- Json decode when subscreibe ecoinvoice [Hugo Silva](https://github.com/hugoferreiras)
+- Handle duplicated email at ecoinvoice [Hugo Silva](https://github.com/hugoferreiras)
+
+## Release [0.21.4] - 2021-08-20
+### Fixed
+- Error mapped to invalid email [Lucas Oliveira](https://github.com/lcsjoliveira)
+
 ## Release [0.21.3] - 2021-08-10
 ### Fixed
 - Error mapped when trying to join eco-invoice [Lucas Oliveira](https://github.com/lcsjoliveira)
