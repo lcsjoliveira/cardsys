@@ -27,7 +27,8 @@ from utils.system_messages import (
     UNBLOCK_INVALID_DATA_CARD,
     ECOINVOICE_NOT_POSSIBLE,
     INVALID_EMAIL,
-    EMAIL_IS_ALREADY_IN_USE
+    EMAIL_IS_ALREADY_IN_USE,
+    FAILED_TO_CHANGE_INVOICE_EXPIRE_DAY
 )
 
 LOGGER = logging.getLogger("sLogger")
@@ -362,5 +363,16 @@ class ErrorMessage:  # pylint: disable=R0904
             if re.match(regex, message.get("Message")):
                 LOGGER.debug("Update email not possible")
                 return EMAIL_IS_ALREADY_IN_USE, {}
+
+        return None, None
+
+    def failed_to_change_card_invoice_expire_day(self, message: dict) -> (dict, dict):
+        LOGGER.debug("Checking for failed to change invoice expire day error")
+        if message.get("descricao"):
+            regex = re.compile(
+                r"Erro na alteração do vencimento. Tente novamente mas tarde")
+            if re.match(regex, message.get("descricao")):
+                LOGGER.debug("Failed to change card invoice expire day")
+                return FAILED_TO_CHANGE_INVOICE_EXPIRE_DAY, {}
 
         return None, None
