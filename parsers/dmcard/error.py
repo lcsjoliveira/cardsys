@@ -1,6 +1,7 @@
 import logging
 import re
 from datetime import datetime, timedelta, date
+from typing import Tuple, Dict
 
 from utils.system_messages import (
     INVALID_PASSWORD,
@@ -37,7 +38,8 @@ LOGGER = logging.getLogger("sLogger")
 class ErrorMessage:  # pylint: disable=R0904
 
     @staticmethod
-    def __get_error_message_by_prefix(message: dict, message_prefix: str, messages_translated: dict) -> (dict, dict):
+    def __get_error_message_by_prefix(message: dict, message_prefix: str,
+                                      messages_translated: dict) -> Tuple[Dict, Dict] or Tuple[None, None]:
         if message.get("Message") and isinstance(message.get("Message"), str):
             if message.get('Message').startswith(message_prefix):
                 value_match = re.search(r'[0-9]', message.get('Message'))
@@ -50,23 +52,26 @@ class ErrorMessage:  # pylint: disable=R0904
                         LOGGER.debug('Was not possible to cast matched number')
         return None, None
 
-    def change_password_invalid_password_attempts_left(self, message: dict) -> (dict, dict):
+    @staticmethod
+    def change_password_invalid_password_attempts_left(message: dict) -> Tuple[Dict, Dict] or Tuple[None, None]:
         LOGGER.debug("Checking if the error is invalid password with attempts left")
         message_prefix = 'Contra-senha inválida!'
-        message_translated, _ = self.__get_error_message_by_prefix(
+        message_translated, _ = ErrorMessage.__get_error_message_by_prefix(
             message=message, message_prefix=message_prefix, messages_translated=INVALID_PASSWORD
         )
         return message_translated, _
 
-    def change_password_invalid_current_password_attempts_left(self, message: dict) -> (dict, dict):
+    @staticmethod
+    def change_password_invalid_current_password_attempts_left(message: dict) -> Tuple[Dict, Dict] or Tuple[None, None]:
         LOGGER.debug("Checking if the error is invalid current password with attempts left")
         message_prefix = 'Senha atual inválida!'
-        message_translated, _ = self.__get_error_message_by_prefix(
+        message_translated, _ = ErrorMessage.__get_error_message_by_prefix(
             message=message, message_prefix=message_prefix, messages_translated=INVALID_CURRENT_PASSWORD
         )
         return message_translated, _
 
-    def change_password_invalid_password_too_many_attempts(self, message: dict) -> (dict, dict):
+    @staticmethod
+    def change_password_invalid_password_too_many_attempts(message: dict) -> Tuple[Dict, Dict] or Tuple[None, None]:
         LOGGER.debug("Checking if the error is invalid password with too many attempts")
         if message.get("Message"):
             regex = re.compile(
@@ -77,7 +82,8 @@ class ErrorMessage:  # pylint: disable=R0904
 
         return None, None
 
-    def change_password_new_password_cannot_be_birth_date(self, message: dict) -> (dict, dict):
+    @staticmethod
+    def change_password_new_password_cannot_be_birth_date(message: dict) -> Tuple[Dict, Dict] or Tuple[None, None]:
         LOGGER.debug("Checking if the error is new password cannot be birth date")
         if message.get("Message"):
             regex = re.compile(
@@ -89,7 +95,9 @@ class ErrorMessage:  # pylint: disable=R0904
 
         return None, None
 
-    def change_password_new_password_cannot_be_the_same_as_the_current(self, message: dict) -> (dict, dict):
+    @staticmethod
+    def change_password_new_password_cannot_be_the_same_as_the_current(
+            message: dict) -> Tuple[Dict, Dict] or Tuple[None, None]:
         LOGGER.debug("Checking if the error is new password cannot be the same as the current")
         if message.get("Message"):
             regex_1 = re.compile(r"Nova senha deve ser diferente da atual!")
@@ -100,7 +108,8 @@ class ErrorMessage:  # pylint: disable=R0904
 
         return None, None
 
-    def change_password_new_password_is_invalid(self, message: dict) -> (dict, dict):
+    @staticmethod
+    def change_password_new_password_is_invalid(message: dict) -> Tuple[Dict, Dict] or Tuple[None, None]:
         LOGGER.debug("Checking if the error is new password is invalid")
         if message.get("Message"):
             regex = re.compile(r"Nova senha informada inválida!")
@@ -110,7 +119,8 @@ class ErrorMessage:  # pylint: disable=R0904
 
         return None, None
 
-    def unable_to_change_password(self, message: dict) -> (dict, dict):
+    @staticmethod
+    def unable_to_change_password(message: dict) -> Tuple[Dict, Dict] or Tuple[None, None]:
         LOGGER.debug("Checking if the error is unable to change password")
         if message.get("Message"):
             regex_1 = re.compile(r"Ação não permitida. Por favor entre em contato com o SAC.")
@@ -121,7 +131,8 @@ class ErrorMessage:  # pylint: disable=R0904
 
         return None, None
 
-    def cannot_change_expire_invoice_due_recent_changes(self, message: dict) -> (dict, dict):
+    @staticmethod
+    def cannot_change_expire_invoice_due_recent_changes(message: dict) -> Tuple[Dict, Dict] or Tuple[None, None]:
         LOGGER.debug('Checking if is error because recent changes was made in card invoice expire')
         if message.get("Message"):
             regex = re.compile(r'Seu vencimento já foi alterado recentemente. '
@@ -136,7 +147,8 @@ class ErrorMessage:  # pylint: disable=R0904
 
         return None, None
 
-    def unable_to_increase_limit_recent_request(self, message: dict) -> (dict, dict):
+    @staticmethod
+    def unable_to_increase_limit_recent_request(message: dict) -> Tuple[Dict, Dict] or Tuple[None, None]:
         LOGGER.debug('Checking if is error because increase limit now due to recent request')
         if message.get('ResultDescription'):
             regex = re.compile(r'Fizemos uma alteração no seu limite há pouco tempo. Pedimos que espere um pouco para '
@@ -156,7 +168,8 @@ class ErrorMessage:  # pylint: disable=R0904
 
         return None, None
 
-    def unable_to_increase_limit_recent_created_card(self, message: dict) -> (dict, dict):
+    @staticmethod
+    def unable_to_increase_limit_recent_created_card(message: dict) -> Tuple[Dict, Dict] or Tuple[None, None]:
         LOGGER.debug('Checking if is error because increase limit now due to recently created card')
         if message.get('ResultDescription'):
             regex = re.compile(r'Você fez seu cartão recentemente. Pedimos para que espere um pouco para solicitar '
@@ -175,7 +188,8 @@ class ErrorMessage:  # pylint: disable=R0904
 
         return None, None
 
-    def unable_to_increase_limit_user_only_paid(self, message: dict) -> (dict, dict):
+    @staticmethod
+    def unable_to_increase_limit_user_only_paid(message: dict) -> Tuple[Dict, Dict] or Tuple[None, None]:
         LOGGER.debug('Checking if is error because increase limit now, user only paid')
         if message.get('ResultDescription'):
             regex = re.compile(r'Neste momento não conseguimos aumentar seu limite além do que já está disponível '
@@ -192,7 +206,8 @@ class ErrorMessage:  # pylint: disable=R0904
 
         return None, None
 
-    def unable_to_increase_limit_user_no_paid(self, message: dict) -> (dict, dict):
+    @staticmethod
+    def unable_to_increase_limit_user_no_paid(message: dict) -> Tuple[Dict, Dict] or Tuple[None, None]:
         LOGGER.debug('Checking if is error because increase limit now, user no paid')
         if message.get('ResultDescription'):
             regex = re.compile(r'Neste momento não conseguimos aumentar seu limite além do que já está disponível '
@@ -209,7 +224,8 @@ class ErrorMessage:  # pylint: disable=R0904
 
         return None, None
 
-    def unable_to_increase_limit_ninety_days(self, message: dict) -> (dict, dict):
+    @staticmethod
+    def unable_to_increase_limit_ninety_days(message: dict) -> Tuple[Dict, Dict] or Tuple[None, None]:
         LOGGER.debug('Checking if is error because increase limit now, ninety days')
         if message.get('ResultDescription'):
             regex = re.compile(r'Neste momento não conseguimos aumentar seu '
@@ -224,7 +240,8 @@ class ErrorMessage:  # pylint: disable=R0904
 
         return None, None
 
-    def unable_to_increase_limit_reached_maximum(self, message: dict) -> (dict, dict):
+    @staticmethod
+    def unable_to_increase_limit_reached_maximum(message: dict) -> Tuple[Dict, Dict] or Tuple[None, None]:
         LOGGER.debug('Checking if is error because increase limit now, reached the maximum available limit')
         message_prefix = 'Neste momento não conseguimos aumentar seu limite além do que já está disponível '
         if message.get('ResultDescription') and isinstance(message.get('ResultDescription'), str):
@@ -236,7 +253,8 @@ class ErrorMessage:  # pylint: disable=R0904
 
         return None, None
 
-    def establishment_does_not_allow_limit_increase(self, message: dict) -> (dict, dict):
+    @staticmethod
+    def establishment_does_not_allow_limit_increase(message: dict) -> Tuple[Dict, Dict] or Tuple[None, None]:
         LOGGER.debug('Checking if is error because es tabilishment doest nos allow limit increase')
         if message.get('ResultDescription'):
             regex = re.compile(r'No momento o cartão ([\w ]+) não está avaliando pedidos de aumento de limite.')
@@ -250,7 +268,8 @@ class ErrorMessage:  # pylint: disable=R0904
 
         return None, None
 
-    def validate_password_invalid_card(self, message: dict) -> (dict, dict):
+    @staticmethod
+    def validate_password_invalid_card(message: dict) -> Tuple[Dict, Dict] or Tuple[None, None]:
         LOGGER.debug("Checking if the error is invalid card")
         if message.get("Message"):
             regex = re.compile(r"Cartão inválido! Entre em contato com o SAC.")
@@ -260,7 +279,8 @@ class ErrorMessage:  # pylint: disable=R0904
 
         return None, None
 
-    def validate_password_card_canceled(self, message: dict) -> (dict, dict):
+    @staticmethod
+    def validate_password_card_canceled(message: dict) -> Tuple[Dict, Dict] or Tuple[None, None]:
         LOGGER.debug("Checking if the error is canceled card")
         if message.get("Message"):
             regex = re.compile(r"Cartão cancelado! Entre em contato com o SAC.")
@@ -270,7 +290,8 @@ class ErrorMessage:  # pylint: disable=R0904
 
         return None, None
 
-    def validate_password_renew_registration(self, message: dict) -> (dict, dict):
+    @staticmethod
+    def validate_password_renew_registration(message: dict) -> Tuple[Dict, Dict] or Tuple[None, None]:
         LOGGER.debug("Checking if the error is necessary to re-register your password")
         if message.get("Message"):
             regex = re.compile(r"Prezado cliente, é necessário dirigir-se a loja para realizar \(re\)cadastramento "
@@ -281,7 +302,8 @@ class ErrorMessage:  # pylint: disable=R0904
 
         return None, None
 
-    def unblock_permanent_invalid_too_many_attempts(self, message: dict) -> (dict, dict):
+    @staticmethod
+    def unblock_permanent_invalid_too_many_attempts(message: dict) -> Tuple[Dict, Dict] or Tuple[None, None]:
         LOGGER.debug("Checking if the error is unblock permanent invalid too many attempts")
         if message.get("Message"):
             regex_1 = re.compile(r"Cartão excedeu numero de tentativas.")
@@ -295,7 +317,8 @@ class ErrorMessage:  # pylint: disable=R0904
 
         return None, None
 
-    def unblock_permanent_invalid_one_attempt_left(self, message: dict) -> (dict, dict):
+    @staticmethod
+    def unblock_permanent_invalid_one_attempt_left(message: dict) -> Tuple[Dict, Dict] or Tuple[None, None]:
         LOGGER.debug("Checking if the error is unblock permanent invalid with one attempt left")
         if message.get("Message"):
             regex = re.compile(r"Dados inválidos, 1 tentativa restante")
@@ -305,7 +328,8 @@ class ErrorMessage:  # pylint: disable=R0904
 
         return None, None
 
-    def unblock_permanent_invalid_two_attempts_left(self, message: dict) -> (dict, dict):
+    @staticmethod
+    def unblock_permanent_invalid_two_attempts_left(message: dict) -> Tuple[Dict, Dict] or Tuple[None, None]:
         LOGGER.debug("Checking if the error is unblock permanent invalid with two attempts left")
         if message.get("Message"):
             regex = re.compile(r"Dados inválidos, 2 tentativas restantes")
@@ -315,7 +339,8 @@ class ErrorMessage:  # pylint: disable=R0904
 
         return None, None
 
-    def unblock_token_invalid_too_many_attempts(self, message: dict) -> (dict, dict):
+    @staticmethod
+    def unblock_token_invalid_too_many_attempts(message: dict) -> Tuple[Dict, Dict] or Tuple[None, None]:
         LOGGER.debug("Checking if the error is unblock token invalid too many attempts")
         if message.get("Message"):
             regex = re.compile(r"Você excedeu o número de tentativas, favor entrar em contato com nosso SAC.")
@@ -325,7 +350,8 @@ class ErrorMessage:  # pylint: disable=R0904
 
         return None, None
 
-    def unblock_token_invalid_card_data(self, message: dict) -> (dict, dict):
+    @staticmethod
+    def unblock_token_invalid_card_data(message: dict) -> Tuple[Dict, Dict] or Tuple[None, None]:
         LOGGER.debug("Checking if the error is unblock token invalid card data")
         if message.get("Message"):
             regex = re.compile(r"Dados do cartão não encontrado")
@@ -335,7 +361,8 @@ class ErrorMessage:  # pylint: disable=R0904
 
         return None, None
 
-    def ecoinvoice_not_possible(self, message: dict) -> (dict, dict):
+    @staticmethod
+    def ecoinvoice_not_possible(message: dict) -> Tuple[Dict, Dict] or Tuple[None, None]:
         LOGGER.debug("Checking if the error is in ecoinvoice")
         if message.get("Message"):
             regex = re.compile(r"No momento não foi possível aderir a ecofatura.")
@@ -345,7 +372,8 @@ class ErrorMessage:  # pylint: disable=R0904
 
         return None, None
 
-    def invalid_email(self, message: dict) -> (dict, dict):
+    @staticmethod
+    def invalid_email(message: dict) -> Tuple[Dict, Dict] or Tuple[None, None]:
         LOGGER.debug("Checking if the error is in update email")
         if message.get("Message"):
             regex = re.compile(r"O e-mail informado é inválido. Informe um e-mail válido.")
@@ -355,7 +383,8 @@ class ErrorMessage:  # pylint: disable=R0904
 
         return None, None
 
-    def in_use_email(self, message: dict) -> (dict, dict):
+    @staticmethod
+    def in_use_email(message: dict) -> Tuple[Dict, Dict] or Tuple[None, None]:
         LOGGER.debug("Checking email already is used")
         if message.get("Message"):
             regex = re.compile(
@@ -366,7 +395,8 @@ class ErrorMessage:  # pylint: disable=R0904
 
         return None, None
 
-    def failed_to_change_card_invoice_expire_day(self, message: dict) -> (dict, dict):
+    @staticmethod
+    def failed_to_change_card_invoice_expire_day(message: dict) -> Tuple[Dict, Dict] or Tuple[None, None]:
         LOGGER.debug("Checking for failed to change invoice expire day error")
         if message.get("descricao"):
             regex = re.compile(
