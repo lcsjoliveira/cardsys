@@ -611,6 +611,7 @@ class CardAction:
             return response_generator.generate(
                 data=data,
                 message=[message],
+                status_code=422,
                 token=account_data.get('token')
             )
 
