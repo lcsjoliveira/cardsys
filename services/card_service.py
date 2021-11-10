@@ -60,9 +60,6 @@ class CardService:  # pylint: disable=R0904
         if not card_end:
             raise DoesNotBelongException
 
-        if card_end == '****':
-            LOGGER.debug(f"card list debug - {card_list}")
-
         parsed_payload = CardParser().change_password_card(
             payload=payload,
             card_end=card_end
