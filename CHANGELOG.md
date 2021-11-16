@@ -3,6 +3,14 @@ All notable changes to CardSys project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Release [0.21.12] - 2021-11-11
+### Fixed
+- Added option to mask sensitive data on get cards [Leonardo Said](https://github.com/leonardosaid)
+
+## Release [0.21.11] - 2021-10-26
+### Fixed
+- Fixed "status code at card return" error [George Matheus](https://github.com/georgematheuslima)
+
 ## Release [0.21.10] - 2021-10-20
 ### Fixed
 - Mapped "failed to change card invoice expire day" error [Leonardo Said](https://github.com/leonardosaid)

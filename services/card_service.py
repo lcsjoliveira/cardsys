@@ -27,7 +27,7 @@ FORBIDDEN_PERIOD_END_TIME = time(6)
 class CardService:  # pylint: disable=R0904
     """Class service to external card service"""
 
-    def get_customer_cards_by_tax_id(self, tax_id: str) -> list:
+    def get_customer_cards_by_tax_id(self, tax_id: str, mask_sensitive_data: bool = False) -> list:
         """
         Raises:
             RetrieveCardFailedException: raise if external call fails or tax_id retrieved from token is invalid
@@ -40,7 +40,8 @@ class CardService:  # pylint: disable=R0904
         response = dmcard_connection.get_cards(tax_id=tax_id)
 
         return CardParser().cards_list(
-            card_list=response
+            card_list=response,
+            mask_sensitive_data=mask_sensitive_data
         )
 
     def update_card_password(self, payload: dict, card_id: str, tax_id: str) -> bool:
