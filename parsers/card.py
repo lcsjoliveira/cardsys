@@ -40,16 +40,21 @@ LOGGER = logging.getLogger('sLogger')
 
 class CardParser:
 
-    def cards_list(self, card_list: List[Dict]) -> List[Dict]:
+    def cards_list(self, card_list: List[Dict], mask_sensitive_data: bool = False) -> List[Dict]:
         cards_parsed = []
 
         for card in card_list:
             try:
                 card_parsed = self.__card_from_dmcard_to_response(card)
+                if mask_sensitive_data and card_parsed.get('status') == BLOCKED:
+                    card_parsed['card'] = HIDDEN_CARD_NUMBER
+
                 if card_parsed.get('status') in CARD_STATUS_TO_HIDE:
                     LOGGER.debug(f"Card status is {card_parsed.get('status')}, omitting it from list")
+
                 else:
                     cards_parsed.append(card_parsed)
+
             except InvalidCardStatusException:
                 LOGGER.debug("Card discarded")
 
@@ -105,10 +110,9 @@ class CardParser:
         LOGGER.debug('Response to from card dmcard')
 
         status = self.__get_status(card)
-        card_number = self.__hide_number_when_blocked(status, card)
         return {
             "id": self.card_id_to_response(card.get("id")),
-            "card": card_number,
+            "card": card.get("card"),
             "password_created": card.get("password_created"),
             "created_at": card.get("created_at"),
             "better_shop_day": card.get("better_shop_day"),
@@ -221,10 +225,3 @@ class CardParser:
             'blocked_password': response.get('blocked_password'),
             'contact': contact
         }
-
-    @staticmethod
-    def __hide_number_when_blocked(status: str, card: dict):
-        card_number = card.get("card")
-        if status == BLOCKED:
-            card_number = HIDDEN_CARD_NUMBER
-        return card_number

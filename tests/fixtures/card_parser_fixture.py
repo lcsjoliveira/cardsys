@@ -297,7 +297,7 @@ ORDERED_RESULT = [
     },
     {
         "id": "3232323_5331311",
-        "card": "**** **** **** ****",
+        "card": "6048 **** **** 6654",
         "password_created": True,
         "created_at": "2018-10-22T00:00:00",
         "better_shop_day": 2,

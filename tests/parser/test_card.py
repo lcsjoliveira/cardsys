@@ -87,7 +87,6 @@ class CardParserTest(unittest.TestCase):  # pylint: disable=R0904
     def test_card_blocked_without_identifying_the_reason(self):
         cards = self.card_parser.cards_list(
             card_list=CARD_LIST_CLIENT_Q
-
         )
 
         assert cards[0]["status"] == 'blocked_client'
@@ -95,7 +94,6 @@ class CardParserTest(unittest.TestCase):  # pylint: disable=R0904
     def test_cards_list_order(self):
         cards = self.card_parser.cards_list(
             card_list=CARD_LIST
-
         )
 
         assert cards == ORDERED_RESULT
@@ -154,6 +152,9 @@ class CardParserTest(unittest.TestCase):  # pylint: disable=R0904
         assert details == DETAILS_EXPECTED
 
     def test_cards_list_returns_hidden_card_number_to_blocked_card(self):
-        cards = self.card_parser.cards_list(card_list=CARD_LIST_HIDDEN_BLOCK_CARD_NUMBER)
+        cards = self.card_parser.cards_list(
+            card_list=CARD_LIST_HIDDEN_BLOCK_CARD_NUMBER,
+            mask_sensitive_data=True
+        )
 
         self.assertEqual(cards[0].get('card'), HIDDEN_CARD_NUMBER)

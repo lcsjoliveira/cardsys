@@ -65,7 +65,10 @@ class CardAction:
             tax_id = account_data["account"]["tax_id"]
 
             card_interface = CardService()
-            customer_cards_retrieved = card_interface.get_customer_cards_by_tax_id(tax_id=tax_id)
+            customer_cards_retrieved = card_interface.get_customer_cards_by_tax_id(
+                tax_id=tax_id,
+                mask_sensitive_data=True
+            )
 
             LOGGER.debug('Cards obtained successfully, checking DMCard response')
             if not isinstance(customer_cards_retrieved, list):
