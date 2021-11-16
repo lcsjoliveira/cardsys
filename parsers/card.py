@@ -68,8 +68,15 @@ class CardParser:
         cards_to_remove_ids = []
         for card in cards_parsed:
             for card_to_compare in cards_parsed:
+                card_to_remove = None
                 if card['company_id'] == card_to_compare['company_id'] and card['id'] != card_to_compare['id']:
-                    cards_to_remove_ids.append(card['id'] if not card['is_provisional'] else card_to_compare['id'])
+                    if card.get('is_provisional'):
+                        card_to_remove = card_to_compare.get('id')
+                    elif card.get('status') is not ACTIVE:
+                        card_to_remove = card.get('id')
+
+                    if card_to_remove:
+                        cards_to_remove_ids.append(card_to_remove)
 
         return [card for card in cards_parsed if card['id'] not in cards_to_remove_ids]
 

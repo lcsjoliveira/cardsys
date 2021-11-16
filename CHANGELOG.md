@@ -72,6 +72,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Changed
 - Update swagger [Mateus Souza](https://github.com/mateusmsouza)
 
+## Release [0.20.11] - 2021-07-28
+### Fixed
+- Adjust not to return empty cards [Lucas Oliveira](https://github.com/lcsjoliveira)
+
+## Release [0.20.10] - 2021-07-15
+### Fixed
+- Change log level in increase limit endpoint [Carlos Oliveira](https://github.com/CarlosEDSO)
+
 ## Release [0.20.9] - 2021-07-06
 ### Fixed
 - Change to return empty string when receiving zero card on invoice [Lucas Oliveira](https://github.com/lcsjoliveira)

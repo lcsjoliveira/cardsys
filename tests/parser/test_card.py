@@ -148,7 +148,9 @@ class CardParserTest(unittest.TestCase):  # pylint: disable=R0904
                 'email': 'and************@gm***.com'
             }
         )
-
+        print(details)
+        print("aaaaaaaaaaaa")
+        print(DETAILS_EXPECTED)
         assert details == DETAILS_EXPECTED
 
     def test_cards_list_returns_hidden_card_number_to_blocked_card(self):
