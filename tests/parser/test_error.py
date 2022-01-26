@@ -5,6 +5,7 @@ from parsers.dmcard.dmcard import DMCardParser
 from parsers.dmcard.error import ErrorMessage
 from tests.fixtures.errors_fixture import MESSAGES, ERRORS_RESULT
 from utils.system_messages import (
+    CARD_NOT_UNBLOCKED,
     UNABLE_TO_INCREASE_LIMIT_RECENT_REQUEST,
     UNABLE_TO_INCREASE_LIMIT_RECENT_CREATED_CARD,
     UNABLE_TO_INCREASE_LIMIT_USER_ONLY_PAID,
@@ -270,6 +271,16 @@ class CardErrorMessageTest(unittest.TestCase):  # pylint: disable=R0904
         }
         msg, data = ErrorMessage().unblock_token_invalid_too_many_attempts(message=message)
         assert msg == UNBLOCK_TOKEN_TOO_MANY_ATTEMPTS
+        assert data == {}
+
+    def test_card_not_unblocked(self):
+        message = {
+            'Message': 'ERRO:DESBLOQUEIO NÃO REALIZADO - CLIENTE DEVE CONTATAR O SAC DESCRIÇÃO:Para realizar '
+            'desbloqueio deste cartão é necessário que o cliente entre em contato com o nosso Serviço de Atendimento '
+            'ao Cliente (SAC).'
+        }
+        msg, data = ErrorMessage().card_not_unblocked(message=message)
+        assert msg == CARD_NOT_UNBLOCKED
         assert data == {}
 
     def test_all_error_messages(self):

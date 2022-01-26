@@ -4,6 +4,7 @@ from datetime import datetime, timedelta, date
 from typing import Tuple, Dict
 
 from utils.system_messages import (
+    CARD_NOT_UNBLOCKED,
     INVALID_PASSWORD,
     PASSWORD_BLOCKED_TOO_MANY_ATTEMPTS,
     CANNOT_CHANGE_CARD_INVOICE_EXPIRATION,
@@ -404,5 +405,19 @@ class ErrorMessage:  # pylint: disable=R0904
             if re.match(regex, message.get("descricao")):
                 LOGGER.debug("Failed to change card invoice expire day")
                 return FAILED_TO_CHANGE_INVOICE_EXPIRE_DAY, {}
+
+        return None, None
+
+    @staticmethod
+    def card_not_unblocked(message: dict) -> Tuple[Dict, Dict] or Tuple[None, None]:
+        LOGGER.debug("Checking if error is card not yet unblocked")
+        if message.get("Message"):
+            regex = re.compile(
+                r"ERRO:DESBLOQUEIO NÃO REALIZADO - CLIENTE DEVE CONTATAR O SAC DESCRIÇÃO:Para realizar desbloqueio "
+                r"deste cartão é necessário que o cliente entre em contato com o nosso Serviço de Atendimento "
+                r"ao Cliente \(SAC\).")
+            if re.match(regex, message.get("Message")):
+                LOGGER.debug("Card still blocked")
+                return CARD_NOT_UNBLOCKED, {}
 
         return None, None
