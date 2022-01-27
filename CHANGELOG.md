@@ -3,6 +3,10 @@ All notable changes to CardSys project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Release [0.21.13] - 2022-01-26
+### Fix
+- Mapped "Card not yet unblocked" error [Daniel Delgado](https://github.com/aerosdan)
+
 ## Release [0.21.12] - 2021-11-11
 ### Fixed
 - Added option to mask sensitive data on get cards [Leonardo Said](https://github.com/leonardosaid)
