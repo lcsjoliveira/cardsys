@@ -30,7 +30,8 @@ from utils.system_messages import (
     ECOINVOICE_NOT_POSSIBLE,
     INVALID_EMAIL,
     EMAIL_IS_ALREADY_IN_USE,
-    FAILED_TO_CHANGE_INVOICE_EXPIRE_DAY
+    FAILED_TO_CHANGE_INVOICE_EXPIRE_DAY,
+    NOT_POSSIBLE_CHANGE_DUE_DATE
 )
 
 LOGGER = logging.getLogger("sLogger")
@@ -419,5 +420,17 @@ class ErrorMessage:  # pylint: disable=R0904
             if re.match(regex, message.get("Message")):
                 LOGGER.debug("Card still blocked")
                 return CARD_NOT_UNBLOCKED, {}
+
+        return None, None
+
+    @staticmethod
+    def could_not_change_due_date(message: dict) -> Tuple[Dict, Dict] or Tuple[None, None]:
+        LOGGER.debug("Checking if it was possible to change the due date, due to overdue invoice")
+        if message.get("Message"):
+            regex = re.compile(
+                r"Não é possível alterar a data de vencimento pois existe uma fatura em atraso para este associado. ")
+            if re.match(regex, message.get("Message")):
+                LOGGER.debug("Unable to change due date as there is an overdue invoice for this member")
+                return NOT_POSSIBLE_CHANGE_DUE_DATE, {}
 
         return None, None

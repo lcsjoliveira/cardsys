@@ -20,7 +20,8 @@ from exceptions.card import RetrieveCardFailedException, DoesNotBelongException,
 from exceptions.dmcard import (
     RecentlyChangedDueDate,
     IncreasePeriodNotAllowed,
-    PasswordValidationIsRequired
+    PasswordValidationIsRequired,
+    NotPossibleChangeDueDate
 )
 from exceptions.invoice import CardDoesNotBelongToClient
 from parsers.dmcard.dmcard import DMCardParser
@@ -285,6 +286,15 @@ class CardAction:
 
         except RecentlyChangedDueDate as exception:
             LOGGER.debug('Recently changed due date')
+            return response_generator.generate(
+                data=exception.data,
+                message=[exception.messages],
+                status_code=422,
+                token=account_data.get('token')
+            )
+
+        except NotPossibleChangeDueDate as exception:
+            LOGGER.debug('It is not possible to change the due date as there is an overdue invoice')
             return response_generator.generate(
                 data=exception.data,
                 message=[exception.messages],

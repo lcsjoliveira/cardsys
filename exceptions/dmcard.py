@@ -41,3 +41,11 @@ class IncreasePeriodNotAllowed(Exception):
 
 class PasswordValidationIsRequired(Exception):
     """ Raised when password has not been validated """
+
+
+class NotPossibleChangeDueDate(Exception):
+    """ Raise when trying to change due date with overdue invoice """
+
+    def __init__(self, messages, data):
+        self.messages = messages
+        self.data = data
