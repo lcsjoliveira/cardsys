@@ -115,4 +115,6 @@ INVALID_EMAIL = {'code': 'E275', 'message': 'Email is invalid'}
 EMAIL_IS_ALREADY_IN_USE = {'code': 'E298', 'message': 'This email is used by another user, try with another email'}
 FAILED_TO_CHANGE_INVOICE_EXPIRE_DAY = {'code': 'E303', 'message': 'Failed to change card invoice expire day'}
 CARD_NOT_UNBLOCKED = {'code': 'E311', 'message': 'Card not yet unblocked. Please contact Customer Service (SAC).'}
-NOT_POSSIBLE_CHANGE_DUE_DATE = {'code': 'E320', 'message': 'It is not possible to change the due date as there is an exist in delay invoice'}
+NOT_POSSIBLE_CHANGE_DUE_DATE = {
+    'code': 'E320',
+    'message': 'It is not possible to change the due date as there is an exist in delay invoice'}

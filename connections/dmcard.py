@@ -17,7 +17,8 @@ LOGGER = logging.getLogger('sLogger')
 RESULT_DESCRIPTION_START = 'Parabéns! O aumento de limite do seu cartão foi aprovado e você recebeu um acréscimo de R$'
 EXPIRATION_DAY_DESCRIPTION = 'Seu vencimento já foi alterado recentemente. Você poderá alterar novamente a partir do ' \
                              'dia '
-OVERDUE_INVOICE_FOR_THE_MEMBER = 'Não é possível alterar a data de vencimento pois existe uma fatura em atraso para este associado.'
+OVERDUE_INVOICE_FOR_THE_MEMBER = 'Não é possível alterar a data de vencimento ' \
+    'pois existe uma fatura em atraso para este associado.'
 GET_DETAILS_KEYS = {'always_bill_by_email', 'bill_by_email_active', 'blocked_password'}
 
 
