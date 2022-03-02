@@ -428,7 +428,7 @@ class ErrorMessage:  # pylint: disable=R0904
         LOGGER.debug("Checking if it was possible to change the due date, due to overdue invoice")
         if message.get("Message"):
             regex = re.compile(
-                r"Não é possível alterar a data de vencimento pois existe uma fatura em atraso para este associado. ")
+                r"Não é possível alterar a data de vencimento pois existe uma fatura em atraso para este associado.")
             if re.match(regex, message.get("Message")):
                 LOGGER.debug("Unable to change due date as there is an overdue invoice for this member")
                 return NOT_POSSIBLE_CHANGE_DUE_DATE, {}
