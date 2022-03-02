@@ -9,7 +9,7 @@ from utilslib.exceptions.server import (
 )
 
 import settings
-from exceptions.dmcard import RecentlyChangedDueDate
+from exceptions.dmcard import RecentlyChangedDueDate, NotPossibleChangeDueDate
 from parsers.dmcard.error import ErrorMessage
 
 STATUS_CODE_OK = 200
@@ -17,6 +17,8 @@ LOGGER = logging.getLogger('sLogger')
 RESULT_DESCRIPTION_START = 'Parabéns! O aumento de limite do seu cartão foi aprovado e você recebeu um acréscimo de R$'
 EXPIRATION_DAY_DESCRIPTION = 'Seu vencimento já foi alterado recentemente. Você poderá alterar novamente a partir do ' \
                              'dia '
+OVERDUE_INVOICE_FOR_THE_MEMBER = 'Não é possível alterar a data de vencimento ' \
+    'pois existe uma fatura em atraso para este associado.'
 GET_DETAILS_KEYS = {'always_bill_by_email', 'bill_by_email_active', 'blocked_password'}
 
 
@@ -79,11 +81,25 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
                     messages=messages,
                     data=data
                 )
+            elif response.get('descricao') and response.get('descricao').startswith(OVERDUE_INVOICE_FOR_THE_MEMBER):
+                message = response.get('descricao')
+                messages, data = ErrorMessage().could_not_change_due_date(
+                    message={"Message": message}
+                )
+                raise NotPossibleChangeDueDate(
+                    messages=messages,
+                    data=data
+                )
+
             LOGGER.debug('Unexpected response from DMCard update card invoice expiration')
             raise RequestError(code=200, body=response)
 
         except RecentlyChangedDueDate as error:
             LOGGER.debug("Error because recent changes was made in card invoice expire")
+            raise error
+
+        except NotPossibleChangeDueDate as error:
+            LOGGER.debug("Error when trying to change date due to delay overdue invoice ")
             raise error
 
         except RequestError as error:
