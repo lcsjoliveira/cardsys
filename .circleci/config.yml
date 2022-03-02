@@ -4,11 +4,32 @@ orbs:
   aws-ecr: circleci/aws-ecr@6.15.3
   aws-eks: circleci/aws-eks@0.2.6
   slack: circleci/slack@3.4.2
+  kubernetes: circleci/kubernetes@1.0.0
+
+parameters:
+  kubectl-version: 
+    default: "v1.19.13"
+    type: string
+  iam-authentication-version:
+    default: "v0.5.3"
+    type: string
+  service-name:
+    default: "card"
+    type: string
+  service-namespace:
+    default: "default"
+    type: string    
+
 
 docker: &docker
   working_directory: ~/card
   docker:
     - image: 879473356390.dkr.ecr.sa-east-1.amazonaws.com/gypz-generics:latest
+
+dockerpython3: &dockerpython3
+  docker: 
+    - image: circleci/python:3
+
 
 slack-fail-post-step: &slack-fail-post-step
   post-steps:
@@ -112,6 +133,34 @@ jobs:
             ssh -A -o "StrictHostKeyChecking no" ${USER}@${DIGITAL_ACCOUNT_HOST} "/bin/bash -c 'cd env_config && git checkout master && bash deploy.sh card staging'"
             aws ec2 revoke-security-group-ingress --group-name digital-account --protocol tcp --port 22 --cidr "$host_ip/32"
 
+  deploy-prod:
+    <<: *dockerpython3
+    steps:
+      - kubernetes/install-kubectl:
+          kubectl-version: << pipeline.parameters.kubectl-version >>
+      - aws-eks/install-aws-iam-authenticator:
+          release-tag: << pipeline.parameters.iam-authentication-version >>
+      - aws-eks/update-kubeconfig-with-authenticator:
+          cluster-name: ${EKS_CLUSTER_NAME}
+          aws-region: ${AWS_REGION}
+          aws-profile: ${AWS_PROFILE}
+          install-kubectl: false 
+          verbose: true
+      - run:
+          name: get-version-kubectl
+          command: |
+            kubectl version --short=true
+      - run: 
+          name: set-context-kubectl
+          command: |
+            kubectl config set-context --current --namespace=<< pipeline.parameters.service-namespace >>      
+      - run:
+          name: set-image-kubectl
+          command: |
+           kubectl set image deployments/<< pipeline.parameters.service-name >> \
+                            << pipeline.parameters.service-name >>=${ECR_ACCOUNT_URL}/<< pipeline.parameters.service-name >>:${CIRCLE_SHA1}
+           kubectl rollout status deployments/<< pipeline.parameters.service-name >>       
+
 workflows:
   card:
     jobs:
@@ -155,21 +204,30 @@ workflows:
               only:
                 - develop
                 - integration
-          context: DEPLOY_STAGING
-      - aws-eks/update-container-image:
+          context: DEPLOY_STAGING   
+      - deploy-prod:
           <<: *slack-final-post-step
           requires:
             - aws-ecr/build-and-push-image
+          context: AWS_EKS 
           filters:
             branches:
               only:
-                - master
-          context: AWS_EKS
-          aws-profile: ${AWS_PROFILE}
-          aws-region: ${AWS_REGION}
-          cluster-name: ${EKS_CLUSTER_NAME}
-          container-image-updates: "card=${ECR_ACCOUNT_URL}/card:${CIRCLE_SHA1}"
-          get-rollout-status: true
-          namespace: "default"
-          resource-name: "deployment/card"
-          show-kubectl-command: true
+                - master            
+      #- aws-eks/update-container-image:
+      #    <<: *slack-final-post-step
+      #    requires:
+      #      - aws-ecr/build-and-push-image
+      #    filters:
+      #      branches:
+      #        only:
+      #          - master
+      #    context: AWS_EKS
+      #    aws-profile: ${AWS_PROFILE}
+      #    aws-region: ${AWS_REGION}
+      #    cluster-name: ${EKS_CLUSTER_NAME}
+      #    container-image-updates: "card=${ECR_ACCOUNT_URL}/card:${CIRCLE_SHA1}"
+      #    get-rollout-status: true
+      #    namespace: "default"
+      #    resource-name: "deployment/card"
+      #    show-kubectl-command: true
