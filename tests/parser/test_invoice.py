@@ -83,13 +83,6 @@ class DMCardInvoiceParserTest(unittest.TestCase):  # pylint: disable=R0904
 
         assert status == 'closed'
 
-    def test_get_closing_invoice_date(self):
-        result = DMCardInvoicesParser().get_closing_invoice_date(
-            due_date='18/03/2021',
-            days=15
-        )
-        assert result == '03/03/2021'
-
     def test_invoices_parser_with_revolved_invoice(self):
         data = DMCardInvoicesParser().invoices_parser(invoices=DMCARD_INVOICES_RESPONSE_REVOLVED)
 

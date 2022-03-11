@@ -155,7 +155,8 @@ DMCARD_INVOICES_RESPONSE = [
         "layoutTipo": 1,
         "cod_Fatura": 57670687,
         "vencimento": "2020-09-16T00:00:00",
-        "fechado": "S"
+        "fechado": "S",
+        "fechamento": "01/09/2020"
     },
     None,
     None,
@@ -535,7 +536,8 @@ DMCARD_INVOICES_RESPONSE_REVOLVED = [
         "cod_Fatura": 12345678,
         "vencimento": "2021-01-08T00:00:00",
         "fechado": "S",
-        "mesano": "122020"
+        "mesano": "122020",
+        "fechamento": "24/12/2020"
     },
     {
         "lancamentos": [
@@ -623,7 +625,8 @@ DMCARD_INVOICES_RESPONSE_REVOLVED = [
         "cod_Fatura": 12345678,
         "vencimento": "2020-12-08T00:00:00",
         "fechado": "S",
-        "mesano": "112020"
+        "mesano": "112020",
+        "fechamento": "23/11/2020"
     }
 ]
 
