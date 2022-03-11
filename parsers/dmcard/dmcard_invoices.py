@@ -84,10 +84,7 @@ class DMCardInvoicesParser:
             ),
             'digitable': self.sanitize_digitable(digitable=invoice.get('linhaDigitavel')),
             'due_date': self.format_due_date(invoice.get('vencimento')),
-            'closing_invoice_date': self.get_closing_invoice_date(
-                due_date=self.format_due_date(invoice.get('vencimento')),
-                days=15
-            ),
+            'closing_invoice_date': invoice.get('fechamento'),
             'invoice_code': str(invoice.get('cod_Fatura')),
             'pdf_url': invoice.get('linkPagamento'),
             'transactions': self.transactions_parser(transactions=invoice.get('lancamentos'))
@@ -133,8 +130,3 @@ class DMCardInvoicesParser:
         elif status == 'S' and paid < minimum:
             result = 'closed'
         return result
-
-    def get_closing_invoice_date(self, due_date: str, days: int) -> str:
-        due_date = datetime.strptime(due_date, '%d/%m/%Y')
-        closing_invoice_date = due_date.date() - timedelta(days=days)
-        return closing_invoice_date.strftime('%d/%m/%Y')
