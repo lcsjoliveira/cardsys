@@ -305,7 +305,6 @@ class DMCardConnection(Requests):  # pylint: disable=R0904
 
             if response and (response[0].get('vencimento') or response[0].get('lancamentos')):
                 LOGGER.debug('Invoices at DMCard Api proxy successfully')
-                LOGGER.debug(response)
                 return response
             LOGGER.error('Unexpected response from DMCard Api proxy invoices')
             raise RequestError(code=200, body=response)
